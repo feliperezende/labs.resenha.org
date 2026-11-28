@@ -378,38 +378,6 @@
           "group": null
         },
         {
-          "id": "dexter-ressurreicao",
-          "kind": "series",
-          "type": "series",
-          "seasons": 2,
-          "titlePt": "Dexter: Ressurreição",
-          "titleOriginal": "Dexter: Resurrection",
-          "year": "2025–",
-          "imdbId": "tt33043892",
-          "imdbRating": 9,
-          "imdbVotesLabel": "169 mil",
-          "imdbFetchedAt": "2026-11-28",
-          "imdbSource": "https://www.justwatch.com/us/tv-show/dexter-resurrection",
-          "poster": null,
-          "synopsisPt": "Dexter Morgan acorda de um coma e vai a Nova York atrás do filho Harrison. Quando Angel Batista, da polícia de Miami, chega com perguntas, o passado alcança Dexter.",
-          "synopsisEn": "Dexter Morgan awakens from a coma and sets out for New York City to find his son Harrison. When Miami Metro's Angel Batista arrives with questions, Dexter's past catches up with him.",
-          "cast": [
-            "Michael C. Hall",
-            "Uma Thurman",
-            "Ntare Guma Mbaho Mwine"
-          ],
-          "releaseDate": "2025-07-11",
-          "runtimeMinutes": 50,
-          "whereToWatch": [
-            {
-              "name": "Paramount+",
-              "kind": "stream"
-            }
-          ],
-          "reason": "O serial killer de volta. Suspense para quem já gosta da mitologia e quer a continuação.",
-          "group": null
-        },
-        {
           "id": "a-odisseia",
           "kind": "film",
           "type": "movie",
