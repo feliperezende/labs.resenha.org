@@ -183,6 +183,41 @@
       "status": "to-watch",
       "myRating": null,
       "opinion": null
+    },
+    {
+      "id": "paradise",
+      "kind": "series",
+      "type": "series",
+      "seasons": 2,
+      "episodes": 16,
+      "titlePt": "Paradise",
+      "titleOriginal": "Paradise",
+      "year": "2025–",
+      "imdbId": "tt27444205",
+      "imdbRating": 7.9,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Um agente do Serviço Secreto investiga a morte de um ex-presidente numa comunidade que parece pacífica.",
+      "synopsisEn": "A Secret Service agent investigates the murder of a former president in a seemingly peaceful community.",
+      "cast": [
+        "Sterling K. Brown",
+        "James Marsden",
+        "Julianne Nicholson",
+        "Sarah Shahi"
+      ],
+      "runtimeMinutes": 52,
+      "whereToWatch": [
+        {
+          "name": "Disney+",
+          "kind": "stream"
+        }
+      ],
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "releaseDate": "2025-01-26",
+      "imdbFetchedAt": "2026-11-28",
+      "imdbSource": "https://v3-cinemeta.strem.io"
     }
   ],
   "weeks": [
