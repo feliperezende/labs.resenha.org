@@ -1,0 +1,685 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-11-28",
+  "taste": "documentários true crime, horror, suspense e ação. favoritos: a bruxa de blair, matrix, a odisseia, inception, tarantino, nolan.",
+  "watchlist": [
+    {
+      "id": "a-bola-preta",
+      "kind": "film",
+      "titlePt": "A Bola Preta",
+      "titleOriginal": "La bola negra",
+      "year": 2026,
+      "imdbId": "tt35511966",
+      "imdbRating": 8.2,
+      "imdbVotesLabel": "17 mil",
+      "imdbFetchedAt": "2026-11-28",
+      "imdbSource": "https://www.justwatch.com/us/movie/la-bola-negra",
+      "poster": null,
+      "synopsisPt": "Em 1932, 1937 e 2017, três existências se cruzam por sexualidade, desejo, dor e pela herança do que a história apagou. No centro está a peça inacabada de Federico García Lorca que dá nome ao filme.",
+      "synopsisEn": "Explores what it means to be gay throughout different eras, focusing on three existences connected through sexuality, desire, pain, and inheritance.",
+      "cast": [
+        "Penélope Cruz",
+        "Glenn Close",
+        "Guitarricadelafuente",
+        "Miguel Bernardeau"
+      ],
+      "directors": [
+        "Javier Ambrossi",
+        "Javier Calvo"
+      ],
+      "releaseDate": "2026-12-02",
+      "runtimeMinutes": 159,
+      "whereToWatch": [
+        {
+          "name": "Cinemas",
+          "kind": "theatrical",
+          "detail": "estreia no Brasil em 14 jan 2027; algumas fontes ainda citam 21 jan. sem streaming no Brasil"
+        }
+      ],
+      "recommendation": {
+        "by": "Sean",
+        "on": "2026-11-28",
+        "channel": null
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null
+    },
+    {
+      "id": "tudo-pode-ser-visto",
+      "kind": "documentary",
+      "titlePt": "Tudo Pode Ser Visto",
+      "titleOriginal": "You Can See Everything",
+      "year": 2026,
+      "imdbId": "tt45368240",
+      "imdbRating": 8.9,
+      "imdbVotesLabel": "52 mil",
+      "imdbFetchedAt": "2026-11-28",
+      "imdbSource": "https://www.justwatch.com/us/movie/you-can-see-everything",
+      "poster": null,
+      "synopsisPt": "Trinta e quatro dias antes de ir para a prisão, Elizabeth Holmes, fundadora da Theranos, convida uma equipe cética para registrar cada passo. O que começa como um retrato íntimo vira uma jornada de três anos.",
+      "synopsisEn": "Thirty-four days before she's sent to prison, Theranos founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait becomes a three-year journey.",
+      "cast": [
+        "Elizabeth Holmes",
+        "Billy Evans",
+        "Nathan Fielder",
+        "Amanda Seyfried",
+        "Christopher Abbott"
+      ],
+      "castLabel": "com",
+      "directors": [
+        "Nathan Fielder",
+        "Lance Oppenheim"
+      ],
+      "releaseDate": "2026-10-16",
+      "runtimeMinutes": 174,
+      "whereToWatch": [
+        {
+          "name": "Cinemas",
+          "kind": "theatrical",
+          "detail": "em cartaz no Brasil desde 26 nov 2026"
+        }
+      ],
+      "recommendation": {
+        "by": "Sean",
+        "on": "2026-11-28",
+        "channel": null
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null
+    },
+    {
+      "id": "dinheiro-facil",
+      "kind": "film",
+      "titlePt": "Dinheiro Fácil",
+      "titleOriginal": "Dumb Money",
+      "year": 2023,
+      "imdbId": "tt13957560",
+      "imdbRating": 6.8,
+      "imdbVotesLabel": "65 mil",
+      "imdbFetchedAt": "2026-11-28",
+      "imdbSource": "https://www.justwatch.com/us/movie/dumb-money",
+      "poster": null,
+      "synopsisPt": "Keith Gill aposta as economias na GameStop e publica isso na internet. Investidores comuns se juntam a ele contra os fundos de Wall Street que apostavam na queda da varejista.",
+      "synopsisEn": "When Keith Gill stakes his savings on GameStop and posts about it online, everyday investors rally behind him, taking on the powerful Wall Street hedge funds betting against the struggling retailer.",
+      "cast": [
+        "Paul Dano",
+        "Pete Davidson",
+        "America Ferrera",
+        "Seth Rogen"
+      ],
+      "directors": [
+        "Craig Gillespie"
+      ],
+      "releaseDate": "2023-09-29",
+      "runtimeMinutes": 105,
+      "whereToWatch": [
+        {
+          "name": "Netflix",
+          "kind": "stream",
+          "detail": "Brasil"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-11-28",
+        "channel": "TikTok"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null
+    },
+    {
+      "id": "sem-limites",
+      "kind": "film",
+      "titlePt": "Sem Limites",
+      "titleOriginal": "Limitless",
+      "year": 2011,
+      "imdbId": "tt1219289",
+      "imdbRating": 7.4,
+      "imdbVotesLabel": "658 mil",
+      "imdbFetchedAt": "2026-11-28",
+      "imdbSource": "https://www.justwatch.com/us/movie/limitless",
+      "poster": null,
+      "synopsisPt": "Uma pílula misteriosa permite acessar 100% do cérebro e transforma um escritor em dificuldade num prodígio das finanças. O novo mundo vem cheio de perigos.",
+      "synopsisEn": "A mysterious pill that enables the user to access 100% of his brain's abilities transforms a struggling writer into a financial wizard, but it also puts him in a new world with many dangers.",
+      "cast": [
+        "Bradley Cooper",
+        "Robert De Niro",
+        "Abbie Cornish"
+      ],
+      "directors": [
+        "Neil Burger"
+      ],
+      "releaseDate": "2011-03-18",
+      "runtimeMinutes": 105,
+      "whereToWatch": [
+        {
+          "name": "Netflix",
+          "kind": "stream",
+          "detail": "Brasil"
+        },
+        {
+          "name": "Prime Video",
+          "kind": "stream",
+          "detail": "Brasil"
+        },
+        {
+          "name": "HBO Max",
+          "kind": "stream",
+          "detail": "Brasil"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-11-28",
+        "channel": "TikTok"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null
+    }
+  ],
+  "weeks": [
+    {
+      "weekOf": "2026-11-28",
+      "picks": [
+        {
+          "id": "noturno",
+          "kind": "series",
+          "titlePt": "Noturno",
+          "titleOriginal": "Nocturne",
+          "year": 2026,
+          "imdbId": "tt26598805",
+          "imdbRating": 7.4,
+          "imdbVotesLabel": "5,7 mil",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://www.justwatch.com/us/tv-show/nocturne",
+          "poster": null,
+          "synopsisPt": "Uma vítima do serial killer Jurek Walter reaparece viva. O detetive Jonah Lynn corre para achar quem ainda está desaparecido, enquanto a protegida Saga Bauer se infiltra para tirar respostas do próprio assassino.",
+          "synopsisEn": "When a victim of serial killer Jurek Walter turns up alive, detective Jonah Lynn races to find the one person still missing, while his protégé Saga Bauer goes undercover for answers from the killer himself.",
+          "cast": [
+            "Liev Schreiber",
+            "Zazie Beetz",
+            "Stephen Graham"
+          ],
+          "releaseDate": "2026-10-30",
+          "runtimeLabel": "45–62 min",
+          "whereToWatch": [
+            {
+              "name": "Apple TV",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Suspense policial: a vítima de um serial killer reaparece e a investigação vira infiltração. É a tensão que ele procura em true crime.",
+          "group": null
+        },
+        {
+          "id": "obsessao",
+          "kind": "film",
+          "titlePt": "Obsession: A Felicidade é Relativa",
+          "titleOriginal": "Obsession",
+          "aka": [
+            "Obsessão"
+          ],
+          "year": 2026,
+          "imdbId": "tt37287335",
+          "imdbRating": 7.8,
+          "imdbVotesLabel": "442 mil",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://www.justwatch.com/us/movie/obsession-2026",
+          "poster": null,
+          "synopsisPt": "Depois de quebrar o misterioso Salgueiro de Um Desejo para conquistar a paixão, um romântico vê o pedido se realizar e descobre que alguns desejos têm um preço sinistro.",
+          "synopsisEn": "After breaking the mysterious One Wish Willow to win his crush's heart, a hopeless romantic gets exactly what he asked for and discovers that some desires come at a dark, sinister price.",
+          "cast": [
+            "Michael Johnston",
+            "Inde Navarrette",
+            "Cooper Tomlinson"
+          ],
+          "directors": [
+            "Curry Barker"
+          ],
+          "releaseDate": "2026-05-15",
+          "runtimeMinutes": 109,
+          "whereToWatch": [
+            {
+              "name": "Prime Video",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Terror sobrenatural: um desejo romântico vira pesadelo. Horror direto, do jeito que a lista pede.",
+          "group": null
+        },
+        {
+          "id": "backrooms",
+          "kind": "film",
+          "titlePt": "Backrooms: O Labirinto",
+          "titleOriginal": "Backrooms",
+          "aka": [
+            "Backrooms: Um Não-Lugar"
+          ],
+          "year": 2026,
+          "imdbId": "tt26657236",
+          "imdbRating": 6.7,
+          "imdbVotesLabel": "257 mil",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://www.justwatch.com/us/movie/backrooms",
+          "poster": null,
+          "synopsisPt": "Clark, dono de uma loja de móveis à beira do fechamento, descobre uma fenda luminosa no porão: uma porta para um labirinto de espaços vazios. A psicóloga Mary entra nesse desconhecido atrás dele. O filme mistura a narrativa com trechos em found footage.",
+          "synopsisEn": "Furniture-store owner Clark finds a glowing rift in his basement, a door into a maze of empty rooms. His psychologist Mary follows him in. The film mixes the story with found-footage passages.",
+          "cast": [
+            "Chiwetel Ejiofor",
+            "Renate Reinsve",
+            "Mark Duplass"
+          ],
+          "directors": [
+            "Kane Parsons"
+          ],
+          "releaseDate": "2026-05-29",
+          "runtimeMinutes": 110,
+          "whereToWatch": [
+            {
+              "name": "Disney+",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Terror com trechos em found footage, no espírito de A Bruxa de Blair — um dos favoritos — dentro da lenda dos backrooms.",
+          "group": null
+        },
+        {
+          "id": "o-crime-de-pazos",
+          "kind": "miniseries",
+          "titlePt": "O Crime de Pazos",
+          "titleOriginal": "El crimen de Pazos",
+          "aka": [
+            "Murder in Galicia"
+          ],
+          "year": 2026,
+          "imdbId": "tt38707741",
+          "imdbRating": 6.4,
+          "imdbVotesLabel": "779",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://www.justwatch.com/us/tv-show/el-crimen-de-pazos",
+          "poster": null,
+          "synopsisPt": "Numa vila quieta, Irene é atacada durante um suposto roubo. Enquanto ela luta pela vida, o sargento Elías, da Guarda Civil, desconfia do marido, Aniceto, e esbarra num sistema que não quer ouvi-lo. Minissérie baseada em fatos reais.",
+          "synopsisEn": "In a quiet town, Irene is brutally attacked during an alleged robbery. As she fights for her life, Civil Guard sergeant Elías suspects her husband Aniceto and runs into a system that will not listen. Based on a true case.",
+          "cast": [
+            "Tristán Ulloa",
+            "Verónica Sánchez",
+            "Miguel Borines"
+          ],
+          "directors": [
+            "Carlos Sedes"
+          ],
+          "creators": [
+            "Ramón Campos",
+            "Gema R. Neira",
+            "David Orea"
+          ],
+          "releaseDate": "2026-11-13",
+          "runtimeMinutes": 45,
+          "whereToWatch": [
+            {
+              "name": "Netflix",
+              "kind": "stream"
+            }
+          ],
+          "reason": "True crime espanhol, em três episódios: um ataque numa vila e um sargento que não acredita no marido.",
+          "group": null
+        },
+        {
+          "id": "natalee-holloway",
+          "kind": "docuseries",
+          "titlePt": "Vida Interrompida: O Caso Natalee Holloway",
+          "titleOriginal": "Taken: Natalee Holloway",
+          "year": 2026,
+          "imdbId": "tt43681696",
+          "imdbRating": 6.6,
+          "imdbVotesLabel": "2,4 mil",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://www.justwatch.com/us/tv-show/taken-natalee-holloway",
+          "poster": null,
+          "synopsisPt": "Em 2005, Natalee Holloway, de 18 anos, desaparece em Aruba na viagem de formatura. A série documental acompanha a busca de duas décadas da mãe, Beth, até o confronto com o suspeito.",
+          "synopsisEn": "In 2005, 18-year-old Natalee Holloway vanishes in Aruba on a graduation trip. The documentary follows her mother Beth's two-decade search, up to the confrontation with the suspect.",
+          "cast": [
+            "Beth Holloway",
+            "Natalee Holloway"
+          ],
+          "castLabel": "com",
+          "directors": [
+            "Dani Sloane",
+            "Matthew Galkin"
+          ],
+          "releaseDate": "2026-11-04",
+          "runtimeMinutes": 40,
+          "whereToWatch": [
+            {
+              "name": "Netflix",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Documentário true crime. O desaparecimento de Natalee Holloway contado pela mãe, vinte anos depois.",
+          "group": null
+        },
+        {
+          "id": "dexter-ressurreicao",
+          "kind": "series",
+          "titlePt": "Dexter: Ressurreição",
+          "titleOriginal": "Dexter: Resurrection",
+          "year": "2025–",
+          "imdbId": "tt33043892",
+          "imdbRating": 9,
+          "imdbVotesLabel": "169 mil",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://www.justwatch.com/us/tv-show/dexter-resurrection",
+          "poster": null,
+          "synopsisPt": "Dexter Morgan acorda de um coma e vai a Nova York atrás do filho Harrison. Quando Angel Batista, da polícia de Miami, chega com perguntas, o passado alcança Dexter.",
+          "synopsisEn": "Dexter Morgan awakens from a coma and sets out for New York City to find his son Harrison. When Miami Metro's Angel Batista arrives with questions, Dexter's past catches up with him.",
+          "cast": [
+            "Michael C. Hall",
+            "Uma Thurman",
+            "Ntare Guma Mbaho Mwine"
+          ],
+          "releaseDate": "2025-07-11",
+          "runtimeMinutes": 50,
+          "whereToWatch": [
+            {
+              "name": "Paramount+",
+              "kind": "stream"
+            }
+          ],
+          "reason": "O serial killer de volta. Suspense para quem já gosta da mitologia e quer a continuação.",
+          "group": null
+        },
+        {
+          "id": "a-odisseia",
+          "kind": "film",
+          "titlePt": "A Odisseia",
+          "titleOriginal": "The Odyssey",
+          "year": 2026,
+          "imdbId": "tt33764258",
+          "imdbRating": 8.3,
+          "imdbVotesLabel": "598 mil",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://www.justwatch.com/us/movie/the-odyssey-2026",
+          "poster": null,
+          "synopsisPt": "Depois da Guerra de Troia, Odisseu tenta voltar a Ítaca e cruza com o ciclope Polifemo, as sereias e Calipso. Épico de Christopher Nolan a partir de Homero.",
+          "synopsisEn": "After the Trojan War, Odysseus sails back to Ithaca and meets the Cyclops Polyphemus, the Sirens and Calypso. Christopher Nolan's epic from Homer.",
+          "cast": [
+            "Matt Damon",
+            "Tom Holland",
+            "Anne Hathaway",
+            "Zendaya",
+            "Charlize Theron"
+          ],
+          "directors": [
+            "Christopher Nolan"
+          ],
+          "releaseDate": "2026-07-17",
+          "runtimeMinutes": 172,
+          "whereToWatch": [
+            {
+              "name": "Apple TV",
+              "kind": "buy",
+              "detail": "somente compra · R$ 49,90"
+            },
+            {
+              "name": "Amazon",
+              "kind": "buy",
+              "detail": "somente compra · R$ 49,90"
+            }
+          ],
+          "reason": "Nolan, um dos favoritos, numa epopeia de ação. A Odisseia está no centro do gosto dele.",
+          "group": null
+        },
+        {
+          "id": "blade-runner-2099",
+          "kind": "miniseries",
+          "titlePt": "Blade Runner 2099",
+          "titleOriginal": "Blade Runner 2099",
+          "year": 2026,
+          "imdbId": "tt18224594",
+          "imdbRating": 5.6,
+          "imdbVotesLabel": "3,5 mil",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://www.justwatch.com/us/tv-show/blade-runner-2099",
+          "poster": null,
+          "synopsisPt": "Cinquenta anos depois de Blade Runner 2049. Série limitada sobre um futuro que já não se controla.",
+          "synopsisEn": "Set fifty years after Blade Runner 2049. A limited series about a future we no longer control.",
+          "cast": [
+            "Michelle Yeoh",
+            "Hunter Schafer",
+            "Sheila Atim"
+          ],
+          "creators": [
+            "Silka Luisa"
+          ],
+          "releaseDate": "2026-11-24",
+          "runtimeMinutes": 57,
+          "whereToWatch": [
+            {
+              "name": "Prime Video",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Ficção científica de ação no universo de Blade Runner, cinquenta anos depois de 2049.",
+          "group": null
+        },
+        {
+          "id": "cidade-de-deus",
+          "kind": "series",
+          "titlePt": "Cidade de Deus: A Luta Não Para",
+          "titleOriginal": "City of God: The Fight Rages On",
+          "year": "2024–",
+          "imdbId": "tt27535062",
+          "imdbRating": 7.1,
+          "imdbVotesLabel": "2,2 mil",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://www.justwatch.com/us/tv-show/city-of-god-the-fight-rages-on",
+          "poster": null,
+          "synopsisPt": "Cerca de vinte anos depois do filme, Buscapé conta como o conflito entre polícia, tráfico e milícia continua pesando sobre a Cidade de Deus.",
+          "synopsisEn": "About twenty years after the film, Rocket recounts how the conflict between police, traffickers and militias still weighs on City of God.",
+          "cast": [
+            "Alexandre Rodrigues",
+            "Roberta Rodrigues",
+            "Andréia Horta",
+            "Matheus Nachtergaele"
+          ],
+          "directors": [
+            "Aly Muritiba"
+          ],
+          "releaseDate": "2024-08-25",
+          "runtimeMinutes": 48,
+          "whereToWatch": [
+            {
+              "name": "HBO Max",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Crime brasileiro, ação e tensão. A continuação de Cidade de Deus, com tráfico, polícia e milícia.",
+          "group": null
+        },
+        {
+          "id": "quasimodo",
+          "kind": "film",
+          "titlePt": "Quasímodo: A Alma de Paris",
+          "titleOriginal": "Quasimodo, l'âme de Paris",
+          "aka": [
+            "The Hunchback, Soul of Paris"
+          ],
+          "year": 2026,
+          "imdbId": "tt37267166",
+          "imdbRating": null,
+          "imdbVotesLabel": null,
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://www.justwatch.com/us/movie/the-hunchback-soul-of-paris",
+          "poster": null,
+          "synopsisPt": "Paris, 1830. Com o cólera ameaçando a cidade, um corcunda caçado para experimentos médicos fica entre o caos político e um amor impossível.",
+          "synopsisEn": "Paris, 1830. As cholera threatens the city, a hunchback hunted for medical experiments is caught between political turmoil and an impossible love.",
+          "cast": [
+            "Vincent Cassel",
+            "Karim Leklou",
+            "Daphné Patakia",
+            "Benjamin Voisin"
+          ],
+          "directors": [
+            "Jean-François Richet"
+          ],
+          "releaseDate": "2026-11-27",
+          "runtimeMinutes": 106,
+          "whereToWatch": [
+            {
+              "name": "Netflix",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Releitura sombria e gótica do Corcunda. Mais suspense de época do que conto infantil — o lado escuro da semana.",
+          "group": null
+        },
+        {
+          "id": "homem-aranha",
+          "kind": "film",
+          "titlePt": "Homem-Aranha: Um Novo Dia",
+          "titleOriginal": "Spider-Man: Brand New Day",
+          "year": 2026,
+          "imdbId": "tt22084616",
+          "imdbRating": 7.9,
+          "imdbVotesLabel": "397 mil",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://www.justwatch.com/us/movie/spider-man-brand-new-day",
+          "poster": null,
+          "synopsisPt": "Quatro anos depois de Sem Volta para Casa, Peter vive sozinho numa Nova York que não lembra quem ele é. Ser o Homem-Aranha em tempo integral dispara uma mudança que ele talvez não controle, e uma ameaça que ninguém consegue ver.",
+          "synopsisEn": "Four years after No Way Home, Peter lives alone in a New York that has forgotten him. Being Spider-Man full time sparks a change he may not control, and a threat no one can see.",
+          "cast": [
+            "Tom Holland",
+            "Zendaya",
+            "Jacob Batalon",
+            "Mark Ruffalo",
+            "Jon Bernthal",
+            "Sadie Sink"
+          ],
+          "directors": [
+            "Destin Daniel Cretton"
+          ],
+          "releaseDate": "2026-07-31",
+          "runtimeMinutes": 145,
+          "whereToWatch": [
+            {
+              "name": "HBO Max",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Ação em escala grande. Peter sozinho numa cidade que esqueceu o nome dele, contra uma ameaça invisível.",
+          "group": null
+        },
+        {
+          "id": "mickey-esqueceram-de-mim",
+          "kind": "special",
+          "titlePt": "Mickey: Esqueceram de Mim",
+          "titleOriginal": "Mickey's Home Alone",
+          "year": 2026,
+          "imdbId": "tt43589736",
+          "imdbRating": 6.3,
+          "imdbVotesLabel": null,
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://www.justwatch.com/us/movie/mickeys-home-alone",
+          "poster": null,
+          "synopsisPt": "Mickey e Pluto ficam sozinhos em casa no Natal, por engano, e precisam proteger a ceia de um guaxinim e de uma doninha. Enquanto isso, Minnie corre de volta.",
+          "synopsisEn": "Mickey and Pluto are left home alone at Christmas by mistake and have to protect the feast from a raccoon and a weasel, while Minnie races back.",
+          "cast": [
+            "Brett Iwan",
+            "Kaitlyn Robrock",
+            "Bill Farmer",
+            "Tony Anselmo"
+          ],
+          "castLabel": "vozes",
+          "directors": [
+            "Shane Prigmore"
+          ],
+          "releaseDate": "2026-11-27",
+          "runtimeMinutes": 30,
+          "whereToWatch": [
+            {
+              "name": "Disney+",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Sessão com o filho. Especial de Natal do Mickey, curto, no Disney+.",
+          "group": "familia"
+        },
+        {
+          "id": "enfeiticadas",
+          "kind": "film",
+          "titlePt": "Enfeitiçadas: Bem-vindos a Hexe",
+          "titleOriginal": "Hexed",
+          "year": 2026,
+          "imdbId": "tt38077943",
+          "imdbRating": 6.7,
+          "imdbVotesLabel": "1 mil",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://www.justwatch.com/us/movie/hexed-2026",
+          "poster": null,
+          "synopsisPt": "Billie, uma adolescente que nunca se encaixou, descobre que é uma bruxa. Com a mãe, Alice, ela vai parar em Hexe, um reino mágico, para resolver mistérios da família.",
+          "synopsisEn": "Billie, a teenager who never quite fit in, learns she is a witch. With her mother Alice she ends up in Hexe, a magical realm, to untangle a family mystery.",
+          "cast": [
+            "Hailee Steinfeld",
+            "Rashida Jones",
+            "Jodie Foster",
+            "Walton Goggins"
+          ],
+          "castLabel": "vozes",
+          "directors": [
+            "Jason Hand",
+            "Fawn Veerasunthorn",
+            "Josie Trinidad"
+          ],
+          "releaseDate": "2026-11-26",
+          "runtimeMinutes": 103,
+          "whereToWatch": [
+            {
+              "name": "Cinemas",
+              "kind": "theatrical",
+              "detail": "em cartaz no Brasil desde 26 nov 2026"
+            }
+          ],
+          "reason": "Sessão com o filho. Animação da Disney nos cinemas: uma adolescente descobre que é bruxa.",
+          "group": "familia"
+        },
+        {
+          "id": "o-pequeno-guerreiro",
+          "kind": "film",
+          "titlePt": "O Pequeno Guerreiro",
+          "titleOriginal": "Way of the Warrior Kid",
+          "year": 2026,
+          "imdbId": "tt32213169",
+          "imdbRating": 6.5,
+          "imdbVotesLabel": "1,4 mil",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://www.justwatch.com/us/movie/way-of-the-warrior-kid",
+          "poster": null,
+          "synopsisPt": "Marc apanha na escola e se sente atrás em tudo. No verão, o tio Jake, um Navy SEAL, monta a Operação Warrior Kid: em vez de ensinar briga, mostra o que é coragem.",
+          "synopsisEn": "Bullied and behind at everything, Marc spends the summer with his uncle Jake, a Navy SEAL. Operation Warrior Kid is not about fighting. It is about courage.",
+          "cast": [
+            "Chris Pratt",
+            "Jude Hill",
+            "Linda Cardellini"
+          ],
+          "directors": [
+            "McG"
+          ],
+          "releaseDate": "2026-11-25",
+          "runtimeMinutes": 106,
+          "whereToWatch": [
+            {
+              "name": "Apple TV",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Sessão com o filho. O tio, um Navy SEAL, ensina coragem a um menino que apanha na escola.",
+          "group": "familia"
+        }
+      ]
+    }
+  ]
+}

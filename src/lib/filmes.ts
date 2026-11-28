@@ -1,0 +1,202 @@
+// Helpers for src/data/filmes.json. The page imports these at build time.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { withBase } from '../config/site';
+
+export type TitleKind =
+  | 'film'
+  | 'series'
+  | 'miniseries'
+  | 'documentary'
+  | 'docuseries'
+  | 'special';
+
+export type WatchStatus = 'to-watch' | 'watched';
+export type WhereKind = 'stream' | 'theatrical' | 'buy';
+
+export interface WhereToWatch {
+  name: string;
+  kind: WhereKind;
+  /** Free text already in pt-BR: a date, a price, "sem streaming". */
+  detail?: string;
+}
+
+export interface Recommendation {
+  /** Person who recommended it. Null when the source is a channel. */
+  by?: string | null;
+  /** ISO date, YYYY-MM-DD. */
+  on: string;
+  /** Where it was seen, when nobody in particular recommended it. e.g. "TikTok". */
+  channel?: string | null;
+}
+
+export interface TitleEntry {
+  id: string;
+  kind: TitleKind;
+  titlePt: string;
+  titleOriginal: string;
+  /** Release year. A trailing en dash marks a series still running: "2025–". */
+  year: number | string;
+  imdbId: string;
+  /** Null when IMDb has no score yet. Never invent one. */
+  imdbRating?: number | null;
+  /** Display label as published, already in pt-BR. e.g. "17 mil", "779". */
+  imdbVotesLabel?: string | null;
+  imdbFetchedAt?: string;
+  /** Page the score was read from. The card still links to IMDb. */
+  imdbSource?: string;
+  /**
+   * Null uses public/filmes/{imdbId}.jpg.
+   * A path is passed through withBase(); an http(s) URL is used as-is.
+   */
+  poster?: string | null;
+  synopsisPt: string;
+  synopsisEn?: string | null;
+  cast: string[];
+  /** Overrides the cast heading. "elenco" by default, "vozes" or "com" for docs. */
+  castLabel?: string | null;
+  directors?: string[];
+  creators?: string[];
+  /** ISO date of the primary release. Brazil-specific dates live in whereToWatch. */
+  releaseDate?: string | null;
+  /** Feature length, or a typical episode length for series. */
+  runtimeMinutes?: number | null;
+  /** Used instead of runtimeMinutes when the length is a range. e.g. "45–62 min". */
+  runtimeLabel?: string | null;
+  whereToWatch: WhereToWatch[];
+  recommendation?: Recommendation | null;
+  status?: WatchStatus;
+  /** Felipe's own score, 0–10, filled in after he watches it. */
+  myRating?: number | null;
+  opinion?: string | null;
+  /** Why this week's pick fits. Required on weekly picks. */
+  reason?: string | null;
+  /** "familia" groups the pick under "com o filho". */
+  group?: string | null;
+  /** Other titles in circulation, shown under the main one. */
+  aka?: string[];
+}
+
+export interface Week {
+  weekOf: string;
+  picks: TitleEntry[];
+}
+
+export interface FilmesData {
+  schemaVersion: number;
+  updated: string;
+  taste: string;
+  watchlist: TitleEntry[];
+  weeks: Week[];
+}
+
+const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+
+const KIND_LABEL: Record<TitleKind, string> = {
+  film: 'filme',
+  series: 'série',
+  miniseries: 'minissérie',
+  documentary: 'documentário',
+  docuseries: 'série documental',
+  special: 'especial',
+};
+
+const EPISODIC = new Set<TitleKind>(['series', 'miniseries', 'docuseries']);
+
+export function kindLabel(kind: TitleKind): string {
+  return KIND_LABEL[kind] ?? kind;
+}
+
+export function formatDate(iso: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!match) return iso;
+  const [, year, month, day] = match;
+  return `${Number(day)} ${MONTHS[Number(month) - 1]} ${year}`;
+}
+
+export function formatRating(rating: number): string {
+  return rating.toFixed(1).replace('.', ',');
+}
+
+export function formatRuntime(minutes: number): string {
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  if (hours && mins) return `${hours}h ${String(mins).padStart(2, '0')}min`;
+  if (hours) return `${hours}h`;
+  return `${mins} min`;
+}
+
+export function runtimeText(title: TitleEntry): string | null {
+  if (title.runtimeLabel) return title.runtimeLabel;
+  if (title.runtimeMinutes == null) return null;
+  const formatted = formatRuntime(title.runtimeMinutes);
+  return EPISODIC.has(title.kind) ? `${formatted}/ep` : formatted;
+}
+
+export function imdbUrl(imdbId: string): string {
+  return `https://www.imdb.com/title/${imdbId}/`;
+}
+
+export function posterSrc(title: TitleEntry): string {
+  if (title.poster) {
+    if (/^https?:\/\//.test(title.poster)) return title.poster;
+    return withBase(title.poster);
+  }
+  const file = join(process.cwd(), 'public', 'filmes', `${title.imdbId}.jpg`);
+  if (!existsSync(file)) {
+    throw new Error(
+      `Pôster ausente para ${title.imdbId} (${title.titlePt}). ` +
+        `Salve em public/filmes/${title.imdbId}.jpg ou rode npm run enrich.`,
+    );
+  }
+  return withBase(`/filmes/${title.imdbId}.jpg`);
+}
+
+export function recommendationText(rec: Recommendation): string {
+  const when = formatDate(rec.on);
+  if (rec.by) return `indicado por ${rec.by} · ${when}`;
+  if (rec.channel) return `visto no ${rec.channel} · ${when}`;
+  return when;
+}
+
+export function statusLabel(status: WatchStatus): string {
+  return status === 'watched' ? 'assistido' : 'a assistir';
+}
+
+export function assertFilmes(data: FilmesData): void {
+  if (data.schemaVersion !== 1) {
+    throw new Error(`filmes.json: schemaVersion deve ser 1 (veio ${data.schemaVersion})`);
+  }
+  const all = [...data.watchlist, ...data.weeks.flatMap((week) => week.picks)];
+  const ids = new Set<string>();
+  for (const title of all) {
+    if (!/^tt\d{7,8}$/.test(title.imdbId)) {
+      throw new Error(`filmes.json: imdbId inválido em ${title.id}: ${title.imdbId}`);
+    }
+    if (ids.has(title.id)) throw new Error(`filmes.json: id duplicado: ${title.id}`);
+    ids.add(title.id);
+    if (!title.titlePt || !title.synopsisPt) {
+      throw new Error(`filmes.json: título ou sinopse vazios em ${title.id}`);
+    }
+    if (!title.whereToWatch?.length) {
+      throw new Error(`filmes.json: whereToWatch vazio em ${title.id}`);
+    }
+    if (title.imdbRating != null && (title.imdbRating < 0 || title.imdbRating > 10)) {
+      throw new Error(`filmes.json: nota fora de 0–10 em ${title.id}`);
+    }
+    posterSrc(title);
+  }
+  for (const title of data.watchlist) {
+    if (title.status !== 'to-watch' && title.status !== 'watched') {
+      throw new Error(`filmes.json: status inválido em ${title.id}`);
+    }
+  }
+  for (const week of data.weeks) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(week.weekOf)) {
+      throw new Error(`filmes.json: weekOf inválido: ${week.weekOf}`);
+    }
+    for (const pick of week.picks) {
+      if (!pick.reason) throw new Error(`filmes.json: reason ausente em ${pick.id}`);
+    }
+  }
+}

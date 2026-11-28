@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "new:entry": "node scripts/new_entry.mjs",
+    "enrich": "node scripts/enrich.mjs",
     "astro": "astro"
   },
   "dependencies": {

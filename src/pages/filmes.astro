@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TitleCard from '../components/TitleCard.astro';
+import data from '../data/filmes.json';
+import { assertFilmes, formatDate, type FilmesData } from '../lib/filmes';
+
+const filmes = data as FilmesData;
+assertFilmes(filmes);
+
+const weeks = [...filmes.weeks].sort((a, b) => b.weekOf.localeCompare(a.weekOf));
+const pickCount = weeks.reduce((sum, week) => sum + week.picks.length, 0);
+---
+
+<Layout
+  title="filmes"
+  description="Lista pessoal de filmes e séries do Felipe: o que indicaram para ele e as recomendações da semana."
+>
+  <header class="t-fade">
+    <h1 class="t-h1"><span class="text-terminal-green">❯</span> filmes</h1>
+    <p class="t-sub">lista pessoal · atualizada em {formatDate(filmes.updated)}</p>
+    <p class="text-dim text-[13px] mt-1">{filmes.watchlist.length} na lista · {pickCount} na semana</p>
+  </header>
+
+  <section class="t-section t-fade">
+    <p class="text-[12px] text-dim leading-6">
+      <span class="text-terminal-green">//</span> gosto: {filmes.taste}
+    </p>
+  </section>
+
+  <section class="t-section t-fade" style="animation-delay: 80ms;">
+    <span class="t-label">## minha lista</span>
+    <p class="text-dim text-[12px] -mt-2 mb-2">o que indicaram, e o que ele ainda vai ver.</p>
+    {filmes.watchlist.length === 0 ? (
+      <p class="text-mid text-[13px]">nada por aqui.</p>
+    ) : (
+      filmes.watchlist.map((title) => <TitleCard title={title} />)
+    )}
+  </section>
+
+  <section class="t-fade" style="animation-delay: 160ms;">
+    <span class="t-label">## recomendações da semana</span>
+    {weeks.length === 0 ? (
+      <p class="text-mid text-[13px]">nenhuma semana ainda.</p>
+    ) : (
+      weeks.map((week) => {
+        const main = week.picks.filter((pick) => pick.group !== 'familia');
+        const family = week.picks.filter((pick) => pick.group === 'familia');
+        return (
+          <div class="mb-4">
+            <p class="text-[12px] text-amber mb-1">semana de {formatDate(week.weekOf)}</p>
+            {main.map((title) => <TitleCard title={title} />)}
+            {family.length > 0 && (
+              <div class="mt-8">
+                <span class="t-label">## com o filho</span>
+                {family.map((title) => <TitleCard title={title} />)}
+              </div>
+            )}
+          </div>
+        );
+      })
+    )}
+  </section>
+
+  <p class="text-dim text-[11px] mt-10 leading-5">
+    notas do IMDb lidas em {formatDate(filmes.updated)}. pôsteres ficam no repositório.
+    para incluir um título, edite <span class="text-mid">src/data/filmes.json</span>.
+  </p>
+</Layout>

@@ -1,0 +1,296 @@
+#!/usr/bin/env node
+// Fill empty metadata on src/data/filmes.json.
+//
+//   npm run enrich                 # every title that still has gaps
+//   npm run enrich -- tt1234567    # one IMDb id already in the file
+//   npm run enrich -- --add tt1234567
+//       append a stub to the watchlist, then fill what the sources know
+//   npm run enrich -- --refresh
+//       also replace ratings the file already has
+//
+// No key required. Two public sources:
+//   - Cinemeta (https://v3-cinemeta.strem.io) for plot, cast, directors,
+//     runtime, year and a cached IMDb rating
+//   - IMDb's suggestion API for the official poster, saved to
+//     public/filmes/{imdbId}.jpg
+//
+// Optional, closer to the live IMDb record:
+//   OMDB_API_KEY  (free key from https://www.omdbapi.com/apikey.aspx)
+//   When set, empty rating / votes / plot / cast / runtime / year / poster
+//   prefer OMDb. The key is read from the environment, never from argv.
+//
+// Hand-written fields are left alone: synopsisPt, whereToWatch, titlePt,
+// recommendation, status, myRating, opinion, reason, group, aka, id.
+// A rating is written only when a source returns a number. Missing stays null.
+
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const dataPath = join(root, 'src', 'data', 'filmes.json');
+const posterDir = join(root, 'public', 'filmes');
+
+const args = process.argv.slice(2);
+const refresh = args.includes('--refresh');
+const add = args.includes('--add');
+const onlyId = args.find((arg) => /^tt\d{7,8}$/.test(arg));
+
+const data = JSON.parse(readFileSync(dataPath, 'utf8'));
+const omdbKey = process.env.OMDB_API_KEY || '';
+
+function allTitles() {
+  return [...data.watchlist, ...data.weeks.flatMap((week) => week.picks)];
+}
+
+function empty(value) {
+  return value == null || value === '' || (Array.isArray(value) && value.length === 0);
+}
+
+function decode(text) {
+  return String(text)
+    .replace(/&apos;/g, "'")
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+}
+
+async function getJson(url) {
+  const response = await fetch(url, {
+    headers: { 'user-agent': 'labs.resenha.org enrich (personal site)', accept: 'application/json' },
+  });
+  if (!response.ok) throw new Error(`${response.status} ${url}`);
+  return response.json();
+}
+
+function fold(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '');
+}
+
+function sameTitle(a, b) {
+  const left = fold(a);
+  const right = fold(b);
+  if (!left || !right) return false;
+  return left === right || left.includes(right) || right.includes(left);
+}
+
+async function imdbSuggestion(imdbId) {
+  const body = await getJson(`https://v3.sg.media-imdb.com/suggestion/x/${imdbId}.json`);
+  return body.d?.find((item) => item.id === imdbId) || body.d?.[0] || null;
+}
+
+// Cinemeta's /movie/ route sometimes returns a different film for a series id
+// (same imdb id, wrong name). Only keep a record whose name matches the IMDb
+// suggestion or the title already in the file.
+async function fromCinemeta(imdbId, acceptedNames) {
+  const found = [];
+  for (const type of ['movie', 'series']) {
+    try {
+      const body = await getJson(`https://v3-cinemeta.strem.io/meta/${type}/${imdbId}.json`);
+      const meta = body.meta;
+      if (meta?.name && (meta.imdb_id === imdbId || meta.id === imdbId)) found.push(meta);
+    } catch {
+      // the other type may still exist
+    }
+  }
+  const names = acceptedNames.filter(Boolean);
+  const match = found.find((meta) => names.some((name) => sameTitle(meta.name, name)));
+  if (match) return match;
+  if (found.length > 0) {
+    console.warn(`  cinemeta ignorado (${found.map((meta) => meta.name).join(' / ')}) — não bate com o título do IMDb`);
+  }
+  return null;
+}
+
+async function fromOmdb(imdbId) {
+  if (!omdbKey) return null;
+  const url = `https://www.omdbapi.com/?i=${imdbId}&apikey=${encodeURIComponent(omdbKey)}&plot=full`;
+  const body = await getJson(url);
+  if (body.Response === 'False') {
+    console.warn(`  omdb: ${body.Error || 'sem resultado'}`);
+    return null;
+  }
+  return body;
+}
+
+function posterFromSuggestion(hit) {
+  const image = hit?.i?.imageUrl;
+  if (!image) return null;
+  return image.replace(/\._V1_.*\.(jpg|png)$/i, '._V1_SX500.jpg');
+}
+
+async function downloadPoster(imdbId, hit) {
+  const dest = join(posterDir, `${imdbId}.jpg`);
+  if (existsSync(dest) && !refresh) return false;
+  const url = posterFromSuggestion(hit) || posterFromSuggestion(await imdbSuggestion(imdbId));
+  if (!url) {
+    console.warn(`  pôster: suggestion API não trouxe imagem para ${imdbId}`);
+    return false;
+  }
+  const response = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0', referer: 'https://www.imdb.com/' } });
+  if (!response.ok) throw new Error(`pôster ${response.status} ${url}`);
+  const bytes = Buffer.from(await response.arrayBuffer());
+  if (bytes.length < 1000 || bytes[0] !== 0xff || bytes[1] !== 0xd8) {
+    throw new Error(`pôster de ${imdbId} não é um JPEG (${bytes.length} bytes)`);
+  }
+  mkdirSync(posterDir, { recursive: true });
+  writeFileSync(dest, bytes);
+  console.log(`  pôster: public/filmes/${imdbId}.jpg (${bytes.length} bytes)`);
+  return true;
+}
+
+function fill(title, key, value) {
+  if (value == null || value === '' || (Array.isArray(value) && value.length === 0)) return false;
+  // A fresh --add stub uses kind "film" as a placeholder before we know the type.
+  const placeholderKind = key === 'kind' && title.kind === 'film' && empty(title.titlePt);
+  if (!refresh && !empty(title[key]) && !placeholderKind) return false;
+  title[key] = value;
+  console.log(`  ${key}`);
+  return true;
+}
+
+function kindFrom(meta, omdb) {
+  const type = (omdb?.Type || meta?.type || '').toLowerCase();
+  if (type === 'series' || type === 'episode') return 'series';
+  return 'film';
+}
+
+function votesLabel(votes) {
+  const n = Number(String(votes).replace(/,/g, ''));
+  if (!Number.isFinite(n) || n <= 0) return null;
+  if (n >= 1000) {
+    const mil = n / 1000;
+    const digits = mil >= 10 ? 0 : 1;
+    return `${mil.toFixed(digits).replace('.', ',')} mil`;
+  }
+  return String(n);
+}
+
+async function enrich(title) {
+  console.log(`${title.imdbId}  ${title.titlePt || title.titleOriginal || '(sem título)'}`);
+  const hit = await imdbSuggestion(title.imdbId);
+  const accepted = [hit?.l, title.titleOriginal, title.titlePt];
+  const [meta, omdb] = await Promise.all([
+    fromCinemeta(title.imdbId, accepted),
+    fromOmdb(title.imdbId),
+  ]);
+  if (!meta && !omdb) console.warn('  nenhuma fonte devolveu ficha');
+
+  fill(title, 'titleOriginal', omdb?.Title || meta?.name);
+  fill(title, 'year', omdb?.Year || meta?.year);
+  fill(title, 'kind', meta || omdb ? kindFrom(meta, omdb) : null);
+  fill(title, 'synopsisEn', omdb?.Plot && omdb.Plot !== 'N/A' ? omdb.Plot : meta?.description && decode(meta.description));
+
+  const cast = omdb?.Actors && omdb.Actors !== 'N/A'
+    ? omdb.Actors.split(',').map((name) => name.trim()).filter(Boolean)
+    : (meta?.cast || []).map(decode);
+  fill(title, 'cast', cast);
+
+  const directors = omdb?.Director && omdb.Director !== 'N/A'
+    ? omdb.Director.split(',').map((name) => name.trim()).filter(Boolean)
+    : (meta?.director || []).map(decode);
+  fill(title, 'directors', directors);
+
+  const runtime = omdb?.Runtime && omdb.Runtime !== 'N/A'
+    ? Number.parseInt(omdb.Runtime, 10)
+    : Number.parseInt(meta?.runtime || '', 10);
+  if (!title.runtimeLabel) {
+    fill(title, 'runtimeMinutes', Number.isFinite(runtime) ? runtime : null);
+  }
+
+  const released = omdb?.Released && omdb.Released !== 'N/A' ? omdb.Released : meta?.released;
+  if (released) {
+    const parsed = omdb?.Released && omdb.Released !== 'N/A'
+      ? new Date(omdb.Released)
+      : new Date(meta.released);
+    if (!Number.isNaN(parsed.getTime())) {
+      fill(title, 'releaseDate', parsed.toISOString().slice(0, 10));
+    }
+  }
+
+  const ratingRaw = omdb?.imdbRating && omdb.imdbRating !== 'N/A' ? omdb.imdbRating : meta?.imdbRating;
+  const rating = ratingRaw == null || ratingRaw === '' ? null : Number(ratingRaw);
+  if (rating != null && Number.isFinite(rating)) {
+    const wrote = fill(title, 'imdbRating', rating);
+    if (wrote || refresh) {
+      title.imdbFetchedAt = new Date().toISOString().slice(0, 10);
+      title.imdbSource = omdb ? 'https://www.omdbapi.com/' : 'https://v3-cinemeta.strem.io';
+    }
+  } else if (empty(title.imdbRating)) {
+    console.log('  imdbRating: fonte sem nota — deixado vazio');
+  }
+
+  const votes = omdb?.imdbVotes && omdb.imdbVotes !== 'N/A' ? votesLabel(omdb.imdbVotes) : null;
+  fill(title, 'imdbVotesLabel', votes);
+
+  try {
+    await downloadPoster(title.imdbId, hit);
+  } catch (error) {
+    console.warn(`  pôster: ${error.message}`);
+  }
+}
+
+function stub(imdbId) {
+  return {
+    id: imdbId,
+    kind: 'film',
+    titlePt: '',
+    titleOriginal: '',
+    year: '',
+    imdbId,
+    imdbRating: null,
+    imdbVotesLabel: null,
+    poster: null,
+    synopsisPt: '',
+    synopsisEn: null,
+    cast: [],
+    directors: [],
+    releaseDate: null,
+    runtimeMinutes: null,
+    whereToWatch: [],
+    recommendation: null,
+    status: 'to-watch',
+    myRating: null,
+    opinion: null,
+  };
+}
+
+if (add) {
+  if (!onlyId) {
+    console.error('usage: npm run enrich -- --add tt1234567');
+    process.exit(1);
+  }
+  if (allTitles().some((title) => title.imdbId === onlyId)) {
+    console.error(`${onlyId} já está no arquivo`);
+    process.exit(1);
+  }
+  data.watchlist.push(stub(onlyId));
+  console.log(`acrescentado à minha lista: ${onlyId}`);
+}
+
+const targets = allTitles().filter((title) => !onlyId || title.imdbId === onlyId);
+if (targets.length === 0) {
+  console.error(onlyId ? `${onlyId} não está em src/data/filmes.json` : 'nenhum título');
+  process.exit(1);
+}
+
+let failed = 0;
+for (const title of targets) {
+  try {
+    await enrich(title);
+  } catch (error) {
+    failed += 1;
+    console.error(`  erro: ${error.message}`);
+  }
+}
+
+writeFileSync(dataPath, `${JSON.stringify(data, null, 2)}\n`);
+console.log(`\ngravado ${dataPath}`);
+if (!omdbKey) {
+  console.log('OMDB_API_KEY não está definida — notas vieram do cache do Cinemeta, quando ele tinha.');
+}
+if (failed) process.exit(1);
