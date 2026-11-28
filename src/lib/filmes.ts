@@ -11,6 +11,9 @@ export type TitleKind =
   | 'docuseries'
   | 'special';
 
+/** Coarse type used by the Todos / Filmes / Séries filter. */
+export type MediaType = 'movie' | 'series';
+
 export type WatchStatus = 'to-watch' | 'watched';
 export type WhereKind = 'stream' | 'theatrical' | 'buy';
 
@@ -33,6 +36,12 @@ export interface Recommendation {
 export interface TitleEntry {
   id: string;
   kind: TitleKind;
+  /** `movie` or `series`. Documentaries and one-off specials are movies. */
+  type: MediaType;
+  /** Season count. Required when type is series. */
+  seasons?: number | null;
+  /** Episode count for the run, when the full order is known. */
+  episodes?: number | null;
   titlePt: string;
   titleOriginal: string;
   /** Release year. A trailing en dash marks a series still running: "2025–". */
@@ -59,9 +68,9 @@ export interface TitleEntry {
   creators?: string[];
   /** ISO date of the primary release. Brazil-specific dates live in whereToWatch. */
   releaseDate?: string | null;
-  /** Feature length, or a typical episode length for series. */
+  /** Feature length for a movie, or a typical episode length for a series. */
   runtimeMinutes?: number | null;
-  /** Used instead of runtimeMinutes when the length is a range. e.g. "45–62 min". */
+  /** Episode-length range for a series, used instead of runtimeMinutes. e.g. "45–62 min". */
   runtimeLabel?: string | null;
   whereToWatch: WhereToWatch[];
   recommendation?: Recommendation | null;
@@ -101,8 +110,6 @@ const KIND_LABEL: Record<TitleKind, string> = {
   special: 'especial',
 };
 
-const EPISODIC = new Set<TitleKind>(['series', 'miniseries', 'docuseries']);
-
 export function kindLabel(kind: TitleKind): string {
   return KIND_LABEL[kind] ?? kind;
 }
@@ -126,11 +133,24 @@ export function formatRuntime(minutes: number): string {
   return `${mins} min`;
 }
 
-export function runtimeText(title: TitleEntry): string | null {
+/** Movie runtime, or seasons plus episode length for a series. */
+export function lengthText(title: TitleEntry): string | null {
+  if (title.type === 'series') {
+    const parts: string[] = [];
+    if (title.seasons != null) {
+      parts.push(title.seasons === 1 ? '1 temporada' : `${title.seasons} temporadas`);
+    }
+    if (title.episodes != null) {
+      parts.push(title.episodes === 1 ? '1 episódio' : `${title.episodes} episódios`);
+    }
+    const episode =
+      title.runtimeLabel ?? (title.runtimeMinutes != null ? formatRuntime(title.runtimeMinutes) : null);
+    if (episode) parts.push(`${episode}/ep`);
+    return parts.length ? parts.join(' · ') : null;
+  }
   if (title.runtimeLabel) return title.runtimeLabel;
   if (title.runtimeMinutes == null) return null;
-  const formatted = formatRuntime(title.runtimeMinutes);
-  return EPISODIC.has(title.kind) ? `${formatted}/ep` : formatted;
+  return formatRuntime(title.runtimeMinutes);
 }
 
 export function imdbUrl(imdbId: string): string {
@@ -164,8 +184,8 @@ export function statusLabel(status: WatchStatus): string {
 }
 
 export function assertFilmes(data: FilmesData): void {
-  if (data.schemaVersion !== 1) {
-    throw new Error(`filmes.json: schemaVersion deve ser 1 (veio ${data.schemaVersion})`);
+  if (data.schemaVersion !== 2) {
+    throw new Error(`filmes.json: schemaVersion deve ser 2 (veio ${data.schemaVersion})`);
   }
   const all = [...data.watchlist, ...data.weeks.flatMap((week) => week.picks)];
   const ids = new Set<string>();
@@ -175,6 +195,17 @@ export function assertFilmes(data: FilmesData): void {
     }
     if (ids.has(title.id)) throw new Error(`filmes.json: id duplicado: ${title.id}`);
     ids.add(title.id);
+    if (title.type !== 'movie' && title.type !== 'series') {
+      throw new Error(`filmes.json: type deve ser "movie" ou "series" em ${title.id}`);
+    }
+    if (title.type === 'series') {
+      if (!Number.isInteger(title.seasons) || (title.seasons ?? 0) < 1) {
+        throw new Error(`filmes.json: seasons obrigatório em ${title.id}`);
+      }
+      if (title.runtimeMinutes == null && !title.runtimeLabel) {
+        throw new Error(`filmes.json: duração do episódio ausente em ${title.id}`);
+      }
+    }
     if (!title.titlePt || !title.synopsisPt) {
       throw new Error(`filmes.json: título ou sinopse vazios em ${title.id}`);
     }

@@ -6,7 +6,7 @@ import {
   kindLabel,
   posterSrc,
   recommendationText,
-  runtimeText,
+  lengthText,
   statusLabel,
   type TitleEntry,
 } from '../lib/filmes';
@@ -17,7 +17,7 @@ interface Props {
 
 const { title } = Astro.props;
 const sameName = title.titleOriginal.localeCompare(title.titlePt, 'pt', { sensitivity: 'accent' }) === 0;
-const runtime = runtimeText(title);
+const runtime = lengthText(title);
 const castHeading = title.castLabel || 'elenco';
 const people = [
   title.directors?.length ? `direção: ${title.directors.join(', ')}` : null,
@@ -25,7 +25,7 @@ const people = [
 ].filter(Boolean);
 ---
 
-<article id={title.id} class="border-b border-line py-6">
+<article id={title.id} data-type={title.type} class="border-b border-line py-6">
   <div class="flex items-start gap-3 sm:gap-5">
     <img
       src={posterSrc(title)}

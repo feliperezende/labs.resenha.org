@@ -39,7 +39,11 @@ src/data/filmes.json
 Posters live in `public/filmes/{imdbId}.jpg` (downloaded, so the page makes no
 third-party image request). Adding a title is appending an object and pushing.
 
-### Schema (`schemaVersion: 1`)
+The page title is "filmes & séries". Movies and series share Minha lista and
+Recomendações da semana. A chip row filters both: Todos, Filmes, Séries.
+`?tipo=filme` and `?tipo=serie` select the same filter; no param is Todos.
+
+### Schema (`schemaVersion: 2`)
 
 Top level: `updated` (`YYYY-MM-DD`), `taste` (one line, shown as a note),
 `watchlist` (Minha lista), `weeks` (Recomendações da semana, rendered newest
@@ -53,6 +57,9 @@ A title:
 | --- | --- | --- |
 | `id` | yes | unique slug, used as the anchor |
 | `kind` | yes | `film`, `series`, `miniseries`, `documentary`, `docuseries`, `special` |
+| `type` | yes | `movie` or `series`. Drives the filter. A feature documentary or a one-off special is `movie`; a miniseries or docuseries is `series` |
+| `seasons` | series | season count, integer ≥ 1. The card shows this instead of a movie runtime |
+| `episodes` | no | episode count when the full order is known |
 | `titlePt` | yes | name shown on the card |
 | `titleOriginal` | yes | hidden when it matches `titlePt` |
 | `year` | yes | number, or `"2025–"` while a series is still running |
@@ -67,7 +74,7 @@ A title:
 | `poster` | no | `null` uses `public/filmes/{imdbId}.jpg`. A path or `https://` URL overrides it |
 | `directors`, `creators` | no | string arrays |
 | `releaseDate` | no | `YYYY-MM-DD`. Brazil-only dates belong in `whereToWatch.detail` |
-| `runtimeMinutes` | no | feature length, or a typical episode. `runtimeLabel` replaces it (a range) |
+| `runtimeMinutes` | series | movie length, or a typical episode length. `runtimeLabel` replaces it when the episode length is a range (e.g. `"45–62 min"`). A series needs one of the two |
 | `recommendation` | watchlist | `{ "by", "on", "channel" }`. `by` is a person; `channel` is e.g. `"TikTok"` |
 | `myRating`, `opinion` | no | filled in after he watches it. `myRating` is 0–10 |
 | `reason` | picks | why it fits, pt-BR |
@@ -82,7 +89,9 @@ for a series id. Set `OMDB_API_KEY`
 (https://www.omdbapi.com/apikey.aspx) and the same command prefers OMDb for
 rating, votes, plot, cast and runtime. It does not overwrite `synopsisPt`,
 `whereToWatch`, `titlePt`, `recommendation`, `status`, `myRating`, `opinion`,
-`reason` or `group`. `--refresh` replaces ratings too. `--add tt1234567`
+`reason`, `group`, `type`, `seasons` or `episodes`. It sets `type` from `kind`
+when `type` is still empty, and it does not invent a season count. `--refresh`
+replaces ratings too. `--add tt1234567`
 appends a stub to the watchlist first. A source with no score leaves
 `imdbRating` null.
 

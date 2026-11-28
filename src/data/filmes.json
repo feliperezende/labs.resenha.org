@@ -1,11 +1,12 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "updated": "2026-11-28",
   "taste": "documentários true crime, horror, suspense e ação. favoritos: a bruxa de blair, matrix, a odisseia, inception, tarantino, nolan.",
   "watchlist": [
     {
       "id": "a-bola-preta",
       "kind": "film",
+      "type": "movie",
       "titlePt": "A Bola Preta",
       "titleOriginal": "La bola negra",
       "year": 2026,
@@ -48,6 +49,7 @@
     {
       "id": "tudo-pode-ser-visto",
       "kind": "documentary",
+      "type": "movie",
       "titlePt": "Tudo Pode Ser Visto",
       "titleOriginal": "You Can See Everything",
       "year": 2026,
@@ -92,6 +94,7 @@
     {
       "id": "dinheiro-facil",
       "kind": "film",
+      "type": "movie",
       "titlePt": "Dinheiro Fácil",
       "titleOriginal": "Dumb Money",
       "year": 2023,
@@ -133,6 +136,7 @@
     {
       "id": "sem-limites",
       "kind": "film",
+      "type": "movie",
       "titlePt": "Sem Limites",
       "titleOriginal": "Limitless",
       "year": 2011,
@@ -188,6 +192,9 @@
         {
           "id": "noturno",
           "kind": "series",
+          "type": "series",
+          "seasons": 1,
+          "episodes": 10,
           "titlePt": "Noturno",
           "titleOriginal": "Nocturne",
           "year": 2026,
@@ -218,6 +225,7 @@
         {
           "id": "obsessao",
           "kind": "film",
+          "type": "movie",
           "titlePt": "Obsession: A Felicidade é Relativa",
           "titleOriginal": "Obsession",
           "aka": [
@@ -254,6 +262,7 @@
         {
           "id": "backrooms",
           "kind": "film",
+          "type": "movie",
           "titlePt": "Backrooms: O Labirinto",
           "titleOriginal": "Backrooms",
           "aka": [
@@ -290,6 +299,9 @@
         {
           "id": "o-crime-de-pazos",
           "kind": "miniseries",
+          "type": "series",
+          "seasons": 1,
+          "episodes": 3,
           "titlePt": "O Crime de Pazos",
           "titleOriginal": "El crimen de Pazos",
           "aka": [
@@ -331,6 +343,9 @@
         {
           "id": "natalee-holloway",
           "kind": "docuseries",
+          "type": "series",
+          "seasons": 1,
+          "episodes": 3,
           "titlePt": "Vida Interrompida: O Caso Natalee Holloway",
           "titleOriginal": "Taken: Natalee Holloway",
           "year": 2026,
@@ -365,6 +380,8 @@
         {
           "id": "dexter-ressurreicao",
           "kind": "series",
+          "type": "series",
+          "seasons": 2,
           "titlePt": "Dexter: Ressurreição",
           "titleOriginal": "Dexter: Resurrection",
           "year": "2025–",
@@ -395,6 +412,7 @@
         {
           "id": "a-odisseia",
           "kind": "film",
+          "type": "movie",
           "titlePt": "A Odisseia",
           "titleOriginal": "The Odyssey",
           "year": 2026,
@@ -436,6 +454,9 @@
         {
           "id": "blade-runner-2099",
           "kind": "miniseries",
+          "type": "series",
+          "seasons": 1,
+          "episodes": 8,
           "titlePt": "Blade Runner 2099",
           "titleOriginal": "Blade Runner 2099",
           "year": 2026,
@@ -469,6 +490,8 @@
         {
           "id": "cidade-de-deus",
           "kind": "series",
+          "type": "series",
+          "seasons": 2,
           "titlePt": "Cidade de Deus: A Luta Não Para",
           "titleOriginal": "City of God: The Fight Rages On",
           "year": "2024–",
@@ -503,6 +526,7 @@
         {
           "id": "quasimodo",
           "kind": "film",
+          "type": "movie",
           "titlePt": "Quasímodo: A Alma de Paris",
           "titleOriginal": "Quasimodo, l'âme de Paris",
           "aka": [
@@ -540,6 +564,7 @@
         {
           "id": "homem-aranha",
           "kind": "film",
+          "type": "movie",
           "titlePt": "Homem-Aranha: Um Novo Dia",
           "titleOriginal": "Spider-Man: Brand New Day",
           "year": 2026,
@@ -574,8 +599,281 @@
           "group": null
         },
         {
+          "id": "terra-de-bandidos",
+          "kind": "series",
+          "type": "series",
+          "seasons": 2,
+          "episodes": 20,
+          "titlePt": "Terra de Bandidos",
+          "titleOriginal": "MobLand",
+          "aka": [
+            "Terra da Máfia"
+          ],
+          "year": "2025–",
+          "imdbId": "tt31510819",
+          "imdbRating": 8.4,
+          "imdbVotesLabel": "149 mil",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://br.justwatch.com/br/serie/terra-da-mafia",
+          "poster": null,
+          "synopsisPt": "Duas famílias do crime de Londres entram em guerra e o império de Conrad Harrigan ameaça ruir. No meio está Harry Da Souza, o homem chamado quando a lealdade acaba em bala.",
+          "synopsisEn": "Two London crime families clash and Conrad Harrigan's empire starts to crack. In the middle is Harry Da Souza, the fixer called when loyalty turns into gunfire.",
+          "cast": [
+            "Tom Hardy",
+            "Pierce Brosnan",
+            "Helen Mirren",
+            "Paddy Considine"
+          ],
+          "releaseDate": "2025-03-30",
+          "runtimeMinutes": 47,
+          "whereToWatch": [
+            {
+              "name": "Paramount+",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Crime e ação de gângster, no espírito de Tarantino: lealdade, traição e bala. Nota alta e em alta no Paramount+.",
+          "group": null
+        },
+        {
+          "id": "yellowjackets",
+          "kind": "series",
+          "type": "series",
+          "seasons": 4,
+          "episodes": 39,
+          "titlePt": "Yellowjackets",
+          "titleOriginal": "Yellowjackets",
+          "year": "2021–",
+          "imdbId": "tt11041332",
+          "imdbRating": 7.7,
+          "imdbVotesLabel": "120 mil",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://br.justwatch.com/br/serie/yellowjackets",
+          "poster": null,
+          "synopsisPt": "Um time de futebol feminino do ensino médio sobrevive a um acidente de avião numa floresta remota. A série conta o que aconteceu lá e o que restou delas 25 anos depois.",
+          "synopsisEn": "A high-school girls' soccer team survives a plane crash in remote woods. The show follows what happened there and what was left of them 25 years later.",
+          "cast": [
+            "Melanie Lynskey",
+            "Tawny Cypress",
+            "Sophie Nélisse",
+            "Jasmin Savoy Brown"
+          ],
+          "releaseDate": "2021-11-14",
+          "runtimeMinutes": 57,
+          "whereToWatch": [
+            {
+              "name": "Paramount+",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Terror de sobrevivência: isolamento, paranoia e o que a fome faz com um grupo. O lado A Bruxa de Blair da semana.",
+          "group": null
+        },
+        {
+          "id": "karen-read",
+          "kind": "docuseries",
+          "type": "series",
+          "seasons": 1,
+          "episodes": 3,
+          "titlePt": "Os Julgamentos de Karen Read",
+          "titleOriginal": "The Trials of Karen Read",
+          "year": 2026,
+          "imdbId": "tt33004920",
+          "imdbRating": 6.2,
+          "imdbVotesLabel": "230",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://br.justwatch.com/br/serie/the-trials-of-karen-read",
+          "poster": null,
+          "synopsisPt": "Um acidente, uma briga fatal ou uma armação? A série documental acompanha os julgamentos de Karen Read, acusada da morte do namorado policial, e as teorias que viralizaram o caso.",
+          "synopsisEn": "An accident, a deadly fight or a cover-up? This documentary follows the murder trials of Karen Read and the conspiracies that went viral around the case.",
+          "cast": [
+            "Karen Read",
+            "Jennifer McCabe",
+            "Michael Proctor"
+          ],
+          "castLabel": "com",
+          "directors": [
+            "Danielle Johnson Cutts"
+          ],
+          "releaseDate": "2026-11-23",
+          "runtimeMinutes": 48,
+          "whereToWatch": [
+            {
+              "name": "Netflix",
+              "kind": "stream"
+            }
+          ],
+          "reason": "True crime curto, três episódios, caso real de tribunal. É o formato de documentário que ele mais procura.",
+          "group": null
+        },
+        {
+          "id": "from",
+          "kind": "series",
+          "type": "series",
+          "seasons": 4,
+          "episodes": 40,
+          "titlePt": "From: A Origem do Mal",
+          "titleOriginal": "From",
+          "year": "2022–",
+          "imdbId": "tt9813792",
+          "imdbRating": 7.7,
+          "imdbVotesLabel": "217 mil",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://br.justwatch.com/br/serie/from",
+          "poster": null,
+          "synopsisPt": "Numa cidade isolada, a noite traz criaturas que não deixam ninguém sair. Os moradores tentam manter a rotina enquanto tentam entender o que os prende ali.",
+          "synopsisEn": "In an isolated town, night brings creatures and no one can leave. The residents try to keep a routine while figuring out what is holding them there.",
+          "cast": [
+            "Harold Perrineau",
+            "Catalina Sandino Moreno",
+            "David Alpay"
+          ],
+          "releaseDate": "2022-02-20",
+          "runtimeMinutes": 51,
+          "whereToWatch": [
+            {
+              "name": "Globoplay",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Horror de cidade presa, noite após noite. Tensão constante e uma das mais bem avaliadas do gênero.",
+          "group": null
+        },
+        {
+          "id": "pinguim",
+          "kind": "miniseries",
+          "type": "series",
+          "seasons": 1,
+          "episodes": 8,
+          "titlePt": "Pinguim",
+          "titleOriginal": "The Penguin",
+          "year": 2024,
+          "imdbId": "tt15435876",
+          "imdbRating": 8.6,
+          "imdbVotesLabel": "255 mil",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://br.justwatch.com/br/serie/the-penguin",
+          "poster": null,
+          "synopsisPt": "Depois de The Batman, Oz Cobb, o Pinguim, tenta tomar as rédeas do crime em Gotham.",
+          "synopsisEn": "After The Batman, Oz Cobb, the Penguin, makes a play to seize the crime world in Gotham.",
+          "cast": [
+            "Colin Farrell",
+            "Cristin Milioti",
+            "Rhenzy Feliz"
+          ],
+          "releaseDate": "2024-09-19",
+          "runtimeMinutes": 57,
+          "whereToWatch": [
+            {
+              "name": "HBO Max",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Crime e ação: um vilão subindo no império. Minissérie curta, nota alta, no HBO Max.",
+          "group": null
+        },
+        {
+          "id": "slow-horses",
+          "kind": "series",
+          "type": "series",
+          "seasons": 6,
+          "episodes": 36,
+          "titlePt": "Slow Horses",
+          "titleOriginal": "Slow Horses",
+          "year": "2022–",
+          "imdbId": "tt5875444",
+          "imdbRating": 8.4,
+          "imdbVotesLabel": "172 mil",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://br.justwatch.com/br/serie/slow-horses",
+          "poster": null,
+          "synopsisPt": "Um time disfuncional do MI5, os rejeitados do serviço, atravessa a fumaça da espionagem para defender o Reino Unido.",
+          "synopsisEn": "A dysfunctional team of MI5 rejects navigates the smoke and mirrors of espionage to defend the UK.",
+          "cast": [
+            "Gary Oldman",
+            "Jack Lowden",
+            "Kristin Scott Thomas"
+          ],
+          "releaseDate": "2022-04-01",
+          "runtimeMinutes": 46,
+          "whereToWatch": [
+            {
+              "name": "Apple TV",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Suspense de espionagem, das mais bem avaliadas. Espiões falhos, trama fria, no espírito de Nolan.",
+          "group": null
+        },
+        {
+          "id": "black-doves",
+          "kind": "series",
+          "type": "series",
+          "seasons": 2,
+          "episodes": 12,
+          "titlePt": "Black Doves",
+          "titleOriginal": "Black Doves",
+          "year": "2024–",
+          "imdbId": "tt27995113",
+          "imdbRating": 7.2,
+          "imdbVotesLabel": "83 mil",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://br.justwatch.com/br/serie/black-doves",
+          "poster": null,
+          "synopsisPt": "Uma espiã, publicamente a esposa do secretário de Defesa britânico, perde o amante para o submundo de Londres. Um velho amigo da agência entra para protegê-la.",
+          "synopsisEn": "A spy, publicly the wife of the British defence secretary, loses her lover to London's underworld. An old friend from the agency steps in to protect her.",
+          "cast": [
+            "Keira Knightley",
+            "Ben Whishaw"
+          ],
+          "releaseDate": "2024-12-05",
+          "runtimeMinutes": 53,
+          "whereToWatch": [
+            {
+              "name": "Netflix",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Suspense e ação de espionagem, identidades duplas em Londres. A segunda temporada está na Netflix.",
+          "group": null
+        },
+        {
+          "id": "crystal-lake",
+          "kind": "series",
+          "type": "series",
+          "seasons": 1,
+          "episodes": 8,
+          "titlePt": "Crystal Lake",
+          "titleOriginal": "Crystal Lake",
+          "year": "2026–",
+          "imdbId": "tt23148340",
+          "imdbRating": 7.6,
+          "imdbVotesLabel": "31 mil",
+          "imdbFetchedAt": "2026-11-28",
+          "imdbSource": "https://br.justwatch.com/br/serie/crystal-lake",
+          "poster": null,
+          "synopsisPt": "Prequela de Sexta-Feira 13. Numa cidade pequena condenada, os monitores de um acampamento começam a morrer.",
+          "synopsisEn": "A Friday the 13th prequel. In a doomed small town, camp counselors start to die.",
+          "cast": [
+            "Linda Cardellini",
+            "William Catlett"
+          ],
+          "releaseDate": "2026-10-15",
+          "runtimeMinutes": 50,
+          "whereToWatch": [
+            {
+              "name": "Universal+",
+              "kind": "stream",
+              "detail": "canal da Amazon"
+            }
+          ],
+          "reason": "Terror de acampamento, a origem de Jason. Horror direto, do tipo que ele já separa na lista.",
+          "group": null
+        },
+        {
           "id": "mickey-esqueceram-de-mim",
           "kind": "special",
+          "type": "movie",
           "titlePt": "Mickey: Esqueceram de Mim",
           "titleOriginal": "Mickey's Home Alone",
           "year": 2026,
@@ -611,6 +909,7 @@
         {
           "id": "enfeiticadas",
           "kind": "film",
+          "type": "movie",
           "titlePt": "Enfeitiçadas: Bem-vindos a Hexe",
           "titleOriginal": "Hexed",
           "year": 2026,
@@ -649,6 +948,7 @@
         {
           "id": "o-pequeno-guerreiro",
           "kind": "film",
+          "type": "movie",
           "titlePt": "O Pequeno Guerreiro",
           "titleOriginal": "Way of the Warrior Kid",
           "year": 2026,
