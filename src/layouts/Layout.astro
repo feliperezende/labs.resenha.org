@@ -1,6 +1,9 @@
 ---
 import '../styles/global.css';
-import { siteDescription, withBase, sourceUrl, githubUrl, linkedinUrl } from '../config/site';
+import { siteDescription, siteTitle, withBase, sourceUrl, githubUrl, linkedinUrl } from '../config/site';
+
+const { title = siteTitle, description = siteDescription } = Astro.props;
+const pageTitle = title === siteTitle ? siteTitle : `${title} · ${siteTitle}`;
 ---
 
 <!doctype html>
@@ -8,21 +11,23 @@ import { siteDescription, withBase, sourceUrl, githubUrl, linkedinUrl } from '..
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={siteDescription} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <meta name="theme-color" content="#0a0a0a" />
     <link rel="alternate" type="application/rss+xml" title="RSS Feed" href={withBase('/rss.xml')} />
   </head>
   <body class="min-h-screen flex flex-col">
     <header class="t-header">
-      <div class="t-main flex items-center justify-between py-3.5">
+      <div class="t-main flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3.5">
         <a href={withBase('/')} class="t-logo" aria-label="Home">
           <span class="prompt">❯</span> ~/labs
         </a>
-        <nav class="flex items-center gap-5">
+        <nav class="flex flex-wrap items-center gap-x-4 gap-y-1">
           <a href={withBase('/experiments')} class="t-nav-link">experiments</a>
           <a href={withBase('/lab-reports')} class="t-nav-link">lab-reports</a>
           <a href={withBase('/now')} class="t-nav-link">now</a>
+          <a href={withBase('/filmes')} class="t-nav-link">filmes</a>
           <a href={withBase('/about')} class="t-nav-link">about</a>
           <a href={githubUrl} target="_blank" rel="noopener" class="t-nav-link" aria-label="GitHub">gh↗</a>
         </nav>
