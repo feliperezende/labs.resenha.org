@@ -96,10 +96,18 @@ const pickCount = weeks.reduce((sum, week) => sum + week.picks.length, 0);
         return tipo === 'filme' || tipo === 'serie' ? tipo : 'todos';
       }
 
+      // Match the card's data-type, not its computed display. A group set to
+      // hidden stays display:none, so measuring its cards would keep it hidden.
+      function shown(card) {
+        var tipo = root.dataset.tipo;
+        var kind = card.getAttribute('data-type');
+        if (tipo === 'filme') return kind === 'movie';
+        if (tipo === 'serie') return kind === 'series';
+        return true;
+      }
+
       function visibleCount(selector) {
-        return Array.prototype.filter.call(document.querySelectorAll(selector), function (card) {
-          return getComputedStyle(card).display !== 'none';
-        }).length;
+        return Array.prototype.filter.call(document.querySelectorAll(selector), shown).length;
       }
 
       function sync() {
@@ -112,25 +120,19 @@ const pickCount = weeks.reduce((sum, week) => sum + week.picks.length, 0);
 
         document.querySelectorAll('[data-filter-group]').forEach(function (group) {
           var cards = group.querySelectorAll('article');
-          var any = Array.prototype.some.call(cards, function (card) {
-            return getComputedStyle(card).display !== 'none';
-          });
+          var any = Array.prototype.some.call(cards, shown);
           group.hidden = cards.length > 0 && !any;
         });
 
         document.querySelectorAll('[data-week]').forEach(function (week) {
           var label = week.querySelector('[data-week-label]');
-          var any = Array.prototype.some.call(week.querySelectorAll('article'), function (card) {
-            return getComputedStyle(card).display !== 'none';
-          });
+          var any = Array.prototype.some.call(week.querySelectorAll('article'), shown);
           if (label) label.hidden = !any;
         });
 
         document.querySelectorAll('[data-filter-section]').forEach(function (section) {
           var cards = section.querySelectorAll('article');
-          var any = Array.prototype.some.call(cards, function (card) {
-            return getComputedStyle(card).display !== 'none';
-          });
+          var any = Array.prototype.some.call(cards, shown);
           var empty = section.querySelector('[data-empty]');
           if (empty) empty.hidden = cards.length === 0 || any;
         });
