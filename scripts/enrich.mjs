@@ -183,6 +183,11 @@ async function enrich(title) {
   fill(title, 'titleOriginal', omdb?.Title || meta?.name);
   fill(title, 'year', omdb?.Year || meta?.year);
   fill(title, 'kind', meta || omdb ? kindFrom(meta, omdb) : null);
+  const mediaType = ['series', 'miniseries', 'docuseries'].includes(title.kind) ? 'series' : title.kind ? 'movie' : null;
+  fill(title, 'type', mediaType);
+  if (title.type === 'series' && empty(title.seasons)) {
+    console.log('  seasons: preencha à mão (o script não inventa a contagem)');
+  }
   fill(title, 'synopsisEn', omdb?.Plot && omdb.Plot !== 'N/A' ? omdb.Plot : meta?.description && decode(meta.description));
 
   const cast = omdb?.Actors && omdb.Actors !== 'N/A'
@@ -238,6 +243,7 @@ function stub(imdbId) {
   return {
     id: imdbId,
     kind: 'film',
+    type: 'movie',
     titlePt: '',
     titleOriginal: '',
     year: '',

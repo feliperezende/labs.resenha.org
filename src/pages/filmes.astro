@@ -12,13 +12,27 @@ const pickCount = weeks.reduce((sum, week) => sum + week.picks.length, 0);
 ---
 
 <Layout
-  title="filmes"
+  title="filmes & séries"
   description="Lista pessoal de filmes e séries do Felipe: o que indicaram para ele e as recomendações da semana."
 >
+  <script is:inline>
+    (function () {
+      var tipo = new URLSearchParams(location.search).get('tipo');
+      if (tipo === 'filme' || tipo === 'serie') document.documentElement.dataset.tipo = tipo;
+    })();
+  </script>
+
   <header class="t-fade">
-    <h1 class="t-h1"><span class="text-terminal-green">❯</span> filmes</h1>
+    <h1 class="t-h1"><span class="text-terminal-green">❯</span> filmes & séries</h1>
     <p class="t-sub">lista pessoal · atualizada em {formatDate(filmes.updated)}</p>
-    <p class="text-dim text-[13px] mt-1">{filmes.watchlist.length} na lista · {pickCount} na semana</p>
+    <p id="filmes-counts" class="text-dim text-[13px] mt-1">
+      {filmes.watchlist.length} na lista · {pickCount} na semana
+    </p>
+    <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filtrar por tipo">
+      <button type="button" class="t-chip px-3 py-1.5" data-filter="todos" aria-pressed="true">todos</button>
+      <button type="button" class="t-chip px-3 py-1.5" data-filter="filme" aria-pressed="false">filmes</button>
+      <button type="button" class="t-chip px-3 py-1.5" data-filter="serie" aria-pressed="false">séries</button>
+    </div>
   </header>
 
   <section class="t-section t-fade">
@@ -27,17 +41,20 @@ const pickCount = weeks.reduce((sum, week) => sum + week.picks.length, 0);
     </p>
   </section>
 
-  <section class="t-section t-fade" style="animation-delay: 80ms;">
+  <section id="minha-lista" class="t-section t-fade" style="animation-delay: 80ms;" data-filter-section>
     <span class="t-label">## minha lista</span>
     <p class="text-dim text-[12px] -mt-2 mb-2">o que indicaram, e o que ele ainda vai ver.</p>
     {filmes.watchlist.length === 0 ? (
       <p class="text-mid text-[13px]">nada por aqui.</p>
     ) : (
-      filmes.watchlist.map((title) => <TitleCard title={title} />)
+      <div data-filter-group>
+        {filmes.watchlist.map((title) => <TitleCard title={title} />)}
+      </div>
     )}
+    <p data-empty class="text-mid text-[13px]" hidden>nada com esse filtro.</p>
   </section>
 
-  <section class="t-fade" style="animation-delay: 160ms;">
+  <section id="semana" class="t-fade" style="animation-delay: 160ms;" data-filter-section>
     <span class="t-label">## recomendações da semana</span>
     {weeks.length === 0 ? (
       <p class="text-mid text-[13px]">nenhuma semana ainda.</p>
@@ -46,11 +63,13 @@ const pickCount = weeks.reduce((sum, week) => sum + week.picks.length, 0);
         const main = week.picks.filter((pick) => pick.group !== 'familia');
         const family = week.picks.filter((pick) => pick.group === 'familia');
         return (
-          <div class="mb-4">
-            <p class="text-[12px] text-amber mb-1">semana de {formatDate(week.weekOf)}</p>
-            {main.map((title) => <TitleCard title={title} />)}
+          <div class="mb-4" data-week>
+            <p data-week-label class="text-[12px] text-amber mb-1">semana de {formatDate(week.weekOf)}</p>
+            <div data-filter-group>
+              {main.map((title) => <TitleCard title={title} />)}
+            </div>
             {family.length > 0 && (
-              <div class="mt-8">
+              <div class="mt-8" data-filter-group>
                 <span class="t-label">## com o filho</span>
                 {family.map((title) => <TitleCard title={title} />)}
               </div>
@@ -59,10 +78,113 @@ const pickCount = weeks.reduce((sum, week) => sum + week.picks.length, 0);
         );
       })
     )}
+    <p data-empty class="text-mid text-[13px]" hidden>nada com esse filtro.</p>
   </section>
 
   <p class="text-dim text-[11px] mt-10 leading-5">
     notas do IMDb lidas em {formatDate(filmes.updated)}. pôsteres ficam no repositório.
     para incluir um título, edite <span class="text-mid">src/data/filmes.json</span>.
   </p>
+
+  <script is:inline>
+    (function () {
+      var root = document.documentElement;
+      var buttons = document.querySelectorAll('[data-filter]');
+
+      function tipoFromUrl() {
+        var tipo = new URLSearchParams(location.search).get('tipo');
+        return tipo === 'filme' || tipo === 'serie' ? tipo : 'todos';
+      }
+
+      function visibleCount(selector) {
+        return Array.prototype.filter.call(document.querySelectorAll(selector), function (card) {
+          return getComputedStyle(card).display !== 'none';
+        }).length;
+      }
+
+      function sync() {
+        var tipo = root.dataset.tipo || 'todos';
+        buttons.forEach(function (button) {
+          var on = button.getAttribute('data-filter') === tipo;
+          button.setAttribute('aria-pressed', on ? 'true' : 'false');
+          button.classList.toggle('t-chip-on', on);
+        });
+
+        document.querySelectorAll('[data-filter-group]').forEach(function (group) {
+          var cards = group.querySelectorAll('article');
+          var any = Array.prototype.some.call(cards, function (card) {
+            return getComputedStyle(card).display !== 'none';
+          });
+          group.hidden = cards.length > 0 && !any;
+        });
+
+        document.querySelectorAll('[data-week]').forEach(function (week) {
+          var label = week.querySelector('[data-week-label]');
+          var any = Array.prototype.some.call(week.querySelectorAll('article'), function (card) {
+            return getComputedStyle(card).display !== 'none';
+          });
+          if (label) label.hidden = !any;
+        });
+
+        document.querySelectorAll('[data-filter-section]').forEach(function (section) {
+          var cards = section.querySelectorAll('article');
+          var any = Array.prototype.some.call(cards, function (card) {
+            return getComputedStyle(card).display !== 'none';
+          });
+          var empty = section.querySelector('[data-empty]');
+          if (empty) empty.hidden = cards.length === 0 || any;
+        });
+
+        var counts = document.getElementById('filmes-counts');
+        if (counts) {
+          counts.textContent =
+            visibleCount('#minha-lista article') +
+            ' na lista · ' +
+            visibleCount('#semana article') +
+            ' na semana';
+        }
+      }
+
+      function apply(tipo, push) {
+        if (tipo === 'todos') delete root.dataset.tipo;
+        else root.dataset.tipo = tipo;
+        var url = new URL(location.href);
+        if (tipo === 'todos') url.searchParams.delete('tipo');
+        else url.searchParams.set('tipo', tipo);
+        var next = url.pathname + url.search + url.hash;
+        var current = location.pathname + location.search + location.hash;
+        if (next !== current) {
+          if (push) history.pushState({ tipo: tipo }, '', next);
+          else history.replaceState({ tipo: tipo }, '', next);
+        }
+        sync();
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          apply(button.getAttribute('data-filter'), true);
+        });
+      });
+
+      window.addEventListener('popstate', function () {
+        apply(tipoFromUrl(), false);
+      });
+
+      apply(tipoFromUrl(), false);
+    })();
+  </script>
 </Layout>
+
+<style is:global>
+  html[data-tipo="serie"] [data-type="movie"],
+  html[data-tipo="filme"] [data-type="series"] {
+    display: none;
+  }
+
+  html:not([data-tipo]) [data-filter="todos"],
+  html[data-tipo="filme"] [data-filter="filme"],
+  html[data-tipo="serie"] [data-filter="serie"] {
+    color: var(--color-amber);
+    border-color: color-mix(in oklab, var(--color-amber) 40%, transparent);
+  }
+</style>
