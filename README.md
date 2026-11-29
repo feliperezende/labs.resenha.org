@@ -67,7 +67,7 @@ A title:
 | `synopsisPt` | yes | pt-BR. `synopsisEn` is optional reference text |
 | `cast` | yes | main cast. `castLabel` overrides the heading (`elenco`, `vozes`, `com`) |
 | `whereToWatch` | yes | `{ "name", "kind", "detail?" }`. `kind` is `stream`, `theatrical` or `buy` |
-| `status` | watchlist | `to-watch` or `watched` |
+| `status` | watchlist | `to-watch` or `watched`. With `myRating`, a watched card shows `assistido · nota 10/10` |
 | `imdbRating` | no | number 0–10, or `null` when IMDb has no score. Never invent one |
 | `imdbVotesLabel` | no | already formatted, e.g. `"17 mil"` |
 | `imdbFetchedAt`, `imdbSource` | no | when and where the score was read |
@@ -77,6 +77,9 @@ A title:
 | `runtimeMinutes` | series | movie length, or a typical episode length. `runtimeLabel` replaces it when the episode length is a range (e.g. `"45–62 min"`). A series needs one of the two |
 | `recommendation` | watchlist | `{ "by", "on", "channel" }`. `by` is a person; `channel` is e.g. `"TikTok"` |
 | `myRating`, `opinion` | no | filled in after he watches it. `myRating` is 0–10 |
+| `watchedOn` | no | `YYYY-MM-DD`, the day he watched it |
+| `watchedWith` | no | who he watched it with. The card prints `com {watchedWith}` |
+| `familyFriendly` | no | `true` prints `para a família` |
 | `reason` | picks | why it fits, pt-BR |
 | `group` | no | `"familia"` files the pick under "com o filho" |
 | `aka` | no | other titles in circulation |

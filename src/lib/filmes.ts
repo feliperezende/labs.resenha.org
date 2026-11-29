@@ -77,6 +77,12 @@ export interface TitleEntry {
   status?: WatchStatus;
   /** Felipe's own score, 0–10, filled in after he watches it. */
   myRating?: number | null;
+  /** When he watched it. YYYY-MM-DD. */
+  watchedOn?: string | null;
+  /** Who he watched it with. Shown as "com {watchedWith}". */
+  watchedWith?: string | null;
+  /** Family-friendly title. Shown as "para a família". */
+  familyFriendly?: boolean | null;
   opinion?: string | null;
   /** Why this week's pick fits. Required on weekly picks. */
   reason?: string | null;
@@ -214,6 +220,12 @@ export function assertFilmes(data: FilmesData): void {
     }
     if (title.imdbRating != null && (title.imdbRating < 0 || title.imdbRating > 10)) {
       throw new Error(`filmes.json: nota fora de 0–10 em ${title.id}`);
+    }
+    if (title.myRating != null && (title.myRating < 0 || title.myRating > 10)) {
+      throw new Error(`filmes.json: myRating fora de 0–10 em ${title.id}`);
+    }
+    if (title.watchedOn != null && !/^\d{4}-\d{2}-\d{2}$/.test(title.watchedOn)) {
+      throw new Error(`filmes.json: watchedOn inválido em ${title.id}`);
     }
     posterSrc(title);
   }
