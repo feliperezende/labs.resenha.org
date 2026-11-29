@@ -18,6 +18,23 @@ interface Props {
 const { title } = Astro.props;
 const sameName = title.titleOriginal.localeCompare(title.titlePt, 'pt', { sensitivity: 'accent' }) === 0;
 const runtime = lengthText(title);
+const ownScore =
+  title.myRating == null
+    ? null
+    : Number.isInteger(title.myRating)
+      ? String(title.myRating)
+      : formatRating(title.myRating);
+const badge =
+  title.status === 'watched' && ownScore
+    ? `assistido · nota ${ownScore}/10`
+    : title.status
+      ? statusLabel(title.status)
+      : null;
+const watchedBits = [
+  title.watchedOn ? formatDate(title.watchedOn) : null,
+  title.watchedWith ? `com ${title.watchedWith}` : null,
+  title.familyFriendly ? 'para a família' : null,
+].filter(Boolean);
 const castHeading = title.castLabel || 'elenco';
 const people = [
   title.directors?.length ? `direção: ${title.directors.join(', ')}` : null,
@@ -38,9 +55,9 @@ const people = [
     <div class="min-w-0 flex-1">
       <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h2 class="text-hi text-[15px] leading-snug">{title.titlePt}</h2>
-        {title.status && (
+        {badge && (
           <span class={title.status === 'watched' ? 't-status-active' : 't-status-learning'}>
-            {statusLabel(title.status)}
+            {badge}
           </span>
         )}
       </div>
@@ -102,10 +119,13 @@ const people = [
           <span class="text-terminal-green">//</span> {title.reason}
         </p>
       )}
-      {(title.myRating != null || title.opinion) && (
+      {(watchedBits.length > 0 || title.opinion || (title.myRating != null && title.status !== 'watched')) && (
         <div class="mt-3 border-l-2 border-terminal-green pl-3">
-          {title.myRating != null && (
-            <p class="text-[12px] text-terminal-green">nota do felipe: {formatRating(title.myRating)}/10</p>
+          {title.myRating != null && title.status !== 'watched' && (
+            <p class="text-[12px] text-terminal-green">nota do felipe: {ownScore}/10</p>
+          )}
+          {watchedBits.length > 0 && (
+            <p class="text-[12px] text-terminal-green">{watchedBits.join(' · ')}</p>
           )}
           {title.opinion && <p class="text-[13px] text-mid leading-6">{title.opinion}</p>}
         </div>

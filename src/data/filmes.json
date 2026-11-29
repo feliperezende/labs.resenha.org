@@ -218,6 +218,49 @@
       "releaseDate": "2025-01-26",
       "imdbFetchedAt": "2026-11-28",
       "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "tipo-irmas",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Tipo Irmãs",
+      "titleOriginal": "Steps",
+      "year": 2026,
+      "imdbId": "tt14413964",
+      "imdbRating": 6.7,
+      "imdbVotesLabel": "3,4 mil",
+      "imdbFetchedAt": "2026-11-29",
+      "imdbSource": "https://br.justwatch.com/br/filme/steps",
+      "poster": null,
+      "synopsisPt": "Lilith, a meia-irmã da Cinderela, é acusada de uma travessura mágica no baile real e transforma a irmã em sapo. Com a Cinderela e um troll, ela tenta salvar o reino e provar que uma vilã também merece um final feliz.",
+      "synopsisEn": "Blamed for magical mischief at the Royal Ball, stepsister Lilith turns her sister into a frog. She must work with Cinderella and a troll to save the kingdom and prove villains deserve happy endings too.",
+      "cast": [
+        "Ali Wong",
+        "Amanda Seyfried",
+        "Stephanie Hsu",
+        "Bette Midler",
+        "Nikki Glaser"
+      ],
+      "castLabel": "vozes",
+      "directors": [
+        "Alyce Tzue",
+        "John Ripa"
+      ],
+      "releaseDate": "2026-11-20",
+      "runtimeMinutes": 94,
+      "whereToWatch": [
+        {
+          "name": "Netflix",
+          "kind": "stream",
+          "detail": "Brasil"
+        }
+      ],
+      "status": "watched",
+      "myRating": 10,
+      "watchedOn": "2026-11-28",
+      "watchedWith": "o filho Antonio",
+      "familyFriendly": true,
+      "opinion": null
     }
   ],
   "weeks": [
