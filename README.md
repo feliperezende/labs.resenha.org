@@ -67,7 +67,7 @@ A title:
 | `synopsisPt` | yes | pt-BR. `synopsisEn` is optional reference text |
 | `cast` | yes | main cast. `castLabel` overrides the heading (`elenco`, `vozes`, `com`) |
 | `whereToWatch` | yes | `{ "name", "kind", "detail?" }`. `kind` is `stream`, `theatrical` or `buy` |
-| `status` | watchlist | `to-watch` or `watched`. With `myRating`, a watched card shows `assistido · nota 10/10` |
+| `status` | watchlist | `to-watch` or `watched`. With `myRating`, a watched card shows `assistido · nota 10/10`. With `opinion` and no `myRating`, it shows `assistido · gostei` and no score |
 | `imdbRating` | no | number 0–10, or `null` when IMDb has no score. Never invent one |
 | `imdbVotesLabel` | no | already formatted, e.g. `"17 mil"` |
 | `imdbFetchedAt`, `imdbSource` | no | when and where the score was read |
@@ -76,7 +76,7 @@ A title:
 | `releaseDate` | no | `YYYY-MM-DD`. Brazil-only dates belong in `whereToWatch.detail` |
 | `runtimeMinutes` | series | movie length, or a typical episode length. `runtimeLabel` replaces it when the episode length is a range (e.g. `"45–62 min"`). A series needs one of the two |
 | `recommendation` | watchlist | `{ "by", "on", "channel" }`. `by` is a person; `channel` is e.g. `"TikTok"` |
-| `myRating`, `opinion` | no | filled in after he watches it. `myRating` is 0–10 |
+| `myRating`, `opinion` | no | filled in after he watches it. `myRating` is optional, 0–10. `opinion` can stand alone, with no number |
 | `watchedOn` | no | `YYYY-MM-DD`, the day he watched it |
 | `watchedWith` | no | who he watched it with. The card prints `com {watchedWith}` |
 | `familyFriendly` | no | `true` prints `para a família` |

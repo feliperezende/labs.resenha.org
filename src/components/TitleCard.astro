@@ -24,12 +24,15 @@ const ownScore =
     : Number.isInteger(title.myRating)
       ? String(title.myRating)
       : formatRating(title.myRating);
+const opinionInBadge = title.status === 'watched' && ownScore == null && !!title.opinion;
 const badge =
   title.status === 'watched' && ownScore
     ? `assistido · nota ${ownScore}/10`
-    : title.status
-      ? statusLabel(title.status)
-      : null;
+    : opinionInBadge
+      ? `assistido · ${title.opinion}`
+      : title.status
+        ? statusLabel(title.status)
+        : null;
 const watchedBits = [
   title.watchedOn ? formatDate(title.watchedOn) : null,
   title.watchedWith ? `com ${title.watchedWith}` : null,
@@ -127,7 +130,7 @@ const people = [
           {watchedBits.length > 0 && (
             <p class="text-[12px] text-terminal-green">{watchedBits.join(' · ')}</p>
           )}
-          {title.opinion && <p class="text-[13px] text-mid leading-6">{title.opinion}</p>}
+          {title.opinion && !opinionInBadge && <p class="text-[13px] text-mid leading-6">{title.opinion}</p>}
         </div>
       )}
     </div>
