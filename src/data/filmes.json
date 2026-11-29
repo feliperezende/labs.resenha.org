@@ -87,9 +87,10 @@
         "on": "2026-11-28",
         "channel": null
       },
-      "status": "to-watch",
+      "status": "watched",
       "myRating": null,
-      "opinion": null
+      "watchedOn": "2026-11-29",
+      "opinion": "gostei"
     },
     {
       "id": "dinheiro-facil",
