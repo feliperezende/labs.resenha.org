@@ -433,6 +433,301 @@
           "reason": "Animação para ver com o Antonio, depois de Tipo Irmãs, que ele deu 10.",
           "group": "familia",
           "familyFriendly": true
+        },
+        {
+          "id": "toy-story-5",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Toy Story 5",
+          "titleOriginal": "Toy Story 5",
+          "year": 2026,
+          "imdbId": "tt29355505",
+          "imdbRating": 7.3,
+          "imdbVotesLabel": "111 mil",
+          "imdbFetchedAt": "2026-12-04",
+          "imdbSource": "https://www.justwatch.com/br/filme/toy-story-5",
+          "poster": null,
+          "synopsisPt": "Quando Bonnie ganha um LilyPad, um tablet infantil, Jessie, Buzz e o resto dos brinquedos ficam de lado. Woody volta para ajudar a turma a enfrentar a ameaça que muda a hora de brincar.",
+          "synopsisEn": "Woody, Buzz, Jessie and the rest of the gang's jobs are challenged when they're introduced to electronics, a new threat to playtime.",
+          "cast": [
+            "Tom Hanks",
+            "Tim Allen",
+            "Joan Cusack"
+          ],
+          "castLabel": "vozes",
+          "directors": [
+            "Andrew Stanton",
+            "McKenna Harris"
+          ],
+          "releaseDate": "2026-06-19",
+          "runtimeMinutes": 102,
+          "ageRating": "10",
+          "whereToWatch": [
+            {
+              "name": "Disney+",
+              "kind": "stream"
+            },
+            {
+              "name": "Cinemas",
+              "kind": "theatrical",
+              "detail": "também em cartaz (Cinemark, Cinépolis)"
+            }
+          ],
+          "reason": "Pixar no auge, aventura engraçada e com coração, pra repetir o sucesso de Tipo Irmãs.",
+          "group": "familia",
+          "familyFriendly": true
+        },
+        {
+          "id": "super-mario-galaxy",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Super Mario Galaxy: O Filme",
+          "titleOriginal": "The Super Mario Galaxy Movie",
+          "year": 2026,
+          "imdbId": "tt28650488",
+          "imdbRating": 6.2,
+          "imdbVotesLabel": "81 mil",
+          "imdbFetchedAt": "2026-12-04",
+          "imdbSource": "https://www.justwatch.com/br/filme/super-mario-galaxy-o-filme",
+          "poster": null,
+          "synopsisPt": "Depois de salvarem o Reino dos Cogumelos, Mario e os amigos enfrentam uma nova ameaça. O encanador atravessa a galáxia, encontra aliados novos e perigos novos.",
+          "synopsisEn": "Mario ventures into space, exploring cosmic worlds and tackling galactic challenges far from the familiar Mushroom Kingdom.",
+          "cast": [
+            "Chris Pratt",
+            "Anya Taylor-Joy",
+            "Charlie Day",
+            "Jack Black",
+            "Keegan-Michael Key",
+            "Brie Larson"
+          ],
+          "castLabel": "vozes",
+          "directors": [
+            "Aaron Horvath",
+            "Michael Jelenic"
+          ],
+          "releaseDate": "2026-04-01",
+          "runtimeMinutes": 98,
+          "ageRating": "Livre",
+          "whereToWatch": [
+            {
+              "name": "Prime Video",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Colorido, rápido e cheio de ação.",
+          "group": "familia",
+          "familyFriendly": true
+        },
+        {
+          "id": "zootopia-2",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Zootopia 2",
+          "titleOriginal": "Zootopia 2",
+          "aka": [
+            "Zootrópolis 2"
+          ],
+          "year": 2025,
+          "imdbId": "tt26443597",
+          "imdbRating": 7.3,
+          "imdbVotesLabel": "162 mil",
+          "imdbFetchedAt": "2026-12-04",
+          "imdbSource": "https://www.justwatch.com/br/filme/zootopia-2",
+          "poster": null,
+          "synopsisPt": "Parceiros na polícia, a coelha Judy Hopps e a raposa Nick Wilde investigam os rastros de Gary, uma serpente misteriosa. A missão leva os dois aos cantos mais remotos da metrópole.",
+          "synopsisEn": "Brave rabbit cop Judy Hopps and her friend, the fox Nick Wilde, team up again to crack a new case, the most perilous and intricate of their careers.",
+          "cast": [
+            "Ginnifer Goodwin",
+            "Jason Bateman",
+            "Ke Huy Quan"
+          ],
+          "castLabel": "vozes",
+          "directors": [
+            "Jared Bush",
+            "Byron Howard"
+          ],
+          "releaseDate": "2025-11-27",
+          "runtimeMinutes": 108,
+          "ageRating": "6",
+          "whereToWatch": [
+            {
+              "name": "Disney+",
+              "kind": "stream",
+              "detail": "desde 11 mar 2026"
+            }
+          ],
+          "reason": "Animação de investigação: suspense pra você, bichos pro Antonio.",
+          "group": "familia",
+          "familyFriendly": true
+        },
+        {
+          "id": "klaus",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Klaus",
+          "titleOriginal": "Klaus",
+          "year": 2019,
+          "imdbId": "tt4729430",
+          "imdbRating": 8.2,
+          "imdbVotesLabel": "246 mil",
+          "imdbFetchedAt": "2026-12-04",
+          "imdbSource": "https://www.justwatch.com/br/filme/klaus",
+          "poster": null,
+          "synopsisPt": "A amizade improvável entre um carteiro egoísta e um solitário fabricante de brinquedos leva alegria ao lugar mais frio e infeliz do mundo.",
+          "synopsisEn": "A simple act of kindness always sparks another, even in a frozen, faraway place. When Smeerensburg's new postman, Jesper, befriends toymaker Klaus, their gifts melt an age-old feud and deliver a sleigh full of holiday traditions.",
+          "cast": [
+            "Jason Schwartzman",
+            "J.K. Simmons",
+            "Rashida Jones"
+          ],
+          "castLabel": "vozes",
+          "directors": [
+            "Sergio Pablos",
+            "Carlos Martínez López"
+          ],
+          "releaseDate": "2019-11-15",
+          "runtimeMinutes": 97,
+          "ageRating": "10",
+          "whereToWatch": [
+            {
+              "name": "Netflix",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Um dos filmes de Natal mais lindos já feitos.",
+          "group": "familia",
+          "familyFriendly": true
+        },
+        {
+          "id": "gatola-da-cartola",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "O Gatola da Cartola",
+          "titleOriginal": "The Cat in the Hat",
+          "year": 2026,
+          "imdbId": "tt2321555",
+          "imdbRating": 6.5,
+          "imdbVotesLabel": "2,6 mil",
+          "imdbFetchedAt": "2026-12-04",
+          "imdbSource": "https://www.justwatch.com/br/filme/the-cat-in-the-hat",
+          "poster": null,
+          "synopsisPt": "O Gatola fica encarregado de animar Gabby e Sebastian, dois irmãos que acabaram de se mudar. A aventura é caótica, e ele arrisca a cartola mágica para provar que ainda serve para a missão.",
+          "synopsisEn": "Meet the Cat in the Hat you don't know in an all-new, epic adventure where mischief, magic and mayhem reign supreme.",
+          "cast": [
+            "Bill Hader",
+            "Xochitl Gomez",
+            "Tiago Martinez",
+            "Matt Berry"
+          ],
+          "castLabel": "vozes",
+          "directors": [
+            "Alessandro Carloni",
+            "Erica Rivinoja"
+          ],
+          "releaseDate": "2026-11-05",
+          "runtimeMinutes": 107,
+          "ageRating": "6",
+          "whereToWatch": [
+            {
+              "name": "Cinemas",
+              "kind": "theatrical",
+              "detail": "em cartaz (Kinoplex Vila Olímpia e outras salas); sem streaming"
+            }
+          ],
+          "reason": "Animação nova, bem infantil, pra um passeio de cinema.",
+          "group": "familia",
+          "familyFriendly": true
+        },
+        {
+          "id": "shrek",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Shrek",
+          "titleOriginal": "Shrek",
+          "year": 2001,
+          "imdbId": "tt0126029",
+          "imdbRating": 7.9,
+          "imdbVotesLabel": "828 mil",
+          "imdbFetchedAt": "2026-12-04",
+          "imdbSource": "https://www.justwatch.com/br/filme/shrek",
+          "poster": null,
+          "synopsisPt": "Um senhor malvado exila criaturas de contos de fadas para o pântano de um ogro rabugento. Para recuperar a terra, Shrek precisa partir numa missão e resgatar uma princesa.",
+          "synopsisEn": "A mean lord exiles fairytale creatures to the swamp of a grumpy ogre, who must go on a quest and rescue a princess for the lord in order to get his land back.",
+          "cast": [
+            "Mike Myers",
+            "Eddie Murphy",
+            "Cameron Diaz"
+          ],
+          "castLabel": "vozes",
+          "directors": [
+            "Andrew Adamson",
+            "Vicky Jenson"
+          ],
+          "releaseDate": "2001-05-18",
+          "runtimeMinutes": 90,
+          "ageRating": "Livre",
+          "whereToWatch": [
+            {
+              "name": "Cinemas",
+              "kind": "theatrical",
+              "detail": "nos cinemas a partir de 10 dez"
+            },
+            {
+              "name": "Netflix",
+              "kind": "stream"
+            },
+            {
+              "name": "Prime Video",
+              "kind": "stream"
+            }
+          ],
+          "reason": "O clássico que todo pai adora rever, agora na telona com o Antonio.",
+          "group": "familia",
+          "familyFriendly": true
+        },
+        {
+          "id": "galinha-pintadinha",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Galinha Pintadinha: O Filme",
+          "titleOriginal": "Galinha Pintadinha: O Filme",
+          "year": 2026,
+          "imdbId": "tt39482377",
+          "imdbRating": 7.4,
+          "imdbVotesLabel": "56",
+          "imdbFetchedAt": "2026-12-04",
+          "imdbSource": "https://www.justwatch.com/br/filme/galinha-pintadinha-o-filme",
+          "poster": null,
+          "synopsisPt": "A Galinha Pintadinha precisa entrar em território perigoso para recuperar o ovo quando uma cegonha desastrada o troca pelo de um gavião.",
+          "synopsisEn": "When a clumsy stork mixed up the eggs during delivery, Lottie Dottie Chicken's first egg ends up in the nest of a fearsome hawk in the mountains.",
+          "cast": [
+            "Bel Barros",
+            "Hannah Buttel",
+            "Paulo Zarta"
+          ],
+          "castLabel": "vozes",
+          "directors": [
+            "Juliano Prado",
+            "Marcos Patrizzi Luporini"
+          ],
+          "releaseDate": "2026-10-01",
+          "runtimeLabel": "75–78 min",
+          "ageRating": "Livre",
+          "whereToWatch": [
+            {
+              "name": "Cinemas",
+              "kind": "theatrical",
+              "detail": "em cartaz (Cinemark, Cinesystem)"
+            },
+            {
+              "name": "Netflix",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Para os pequenos. Animação brasileira em cartaz, sessão curta.",
+          "group": "familia",
+          "familyFriendly": true,
+          "audienceLabel": "para os pequenos"
         }
       ]
     },

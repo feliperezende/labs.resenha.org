@@ -43,6 +43,8 @@ The page title is "filmes & séries". Movies and series share Minha lista and
 Recomendações da semana. A chip row filters both: Todos, Filmes, Séries.
 `?tipo=filme` and `?tipo=serie` select the same filter; no param is Todos.
 
+`/filmes/stories` is a full-screen stories view of the family picks (`group: "familia"`) for one week. The default is the newest week that has any. `?semana=YYYY-MM-DD` selects another week. Each "com o filho" block on `/filmes` links to its week.
+
 ### Schema (`schemaVersion: 2`)
 
 Top level: `updated` (`YYYY-MM-DD`), `taste` (one line, shown as a note),
@@ -80,6 +82,8 @@ A title:
 | `watchedOn` | no | `YYYY-MM-DD`, the day he watched it |
 | `watchedWith` | no | who he watched it with. The card prints `com {watchedWith}` |
 | `familyFriendly` | no | `true` prints `para a família` |
+| `audienceLabel` | no | sticker used instead of `para a família`, e.g. `para os pequenos` |
+| `ageRating` | no | classificação indicativa, e.g. `Livre`, `6`, `10`. Shown on the card and on the stories slide |
 | `reason` | picks | why it fits, pt-BR |
 | `group` | no | `"familia"` files the pick under "com o filho" |
 | `alsoWeeks` | no | dates (`YYYY-MM-DD`) when an entry already on the page is also a pick that week. The card is tagged and not copied |

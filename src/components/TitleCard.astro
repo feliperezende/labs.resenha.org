@@ -7,6 +7,8 @@ import {
   posterSrc,
   recommendationText,
   lengthText,
+  ageText,
+  familySticker,
   statusLabel,
   type TitleEntry,
 } from '../lib/filmes';
@@ -33,10 +35,12 @@ const badge =
       : title.status
         ? statusLabel(title.status)
         : null;
+const sticker = familySticker(title);
+const age = ageText(title.ageRating);
 const watchedBits = [
   title.watchedOn ? formatDate(title.watchedOn) : null,
   title.watchedWith ? `com ${title.watchedWith}` : null,
-  title.familyFriendly ? 'para a família' : null,
+  sticker,
 ].filter(Boolean);
 const castHeading = title.castLabel || 'elenco';
 const people = [
@@ -70,6 +74,7 @@ const people = [
         <span> · {kindLabel(title.kind)}</span>
         {title.releaseDate && <span> · {formatDate(title.releaseDate)}</span>}
         {runtime && <span> · {runtime}</span>}
+        {age && <span> · {age}</span>}
       </p>
       {title.aka?.length ? (
         <p class="text-dim text-[11px] mt-1">também: {title.aka.join(' · ')}</p>
