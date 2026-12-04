@@ -1,0 +1,572 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import data from '../../data/filmes.json';
+import { withBase } from '../../config/site';
+import {
+  ageText,
+  assertFilmes,
+  familySticker,
+  familyWeeks,
+  formatDate,
+  formatRating,
+  imdbUrl,
+  lengthText,
+  posterSrc,
+  watchChip,
+  type FilmesData,
+  type TitleEntry,
+} from '../../lib/filmes';
+
+const filmes = data as FilmesData;
+assertFilmes(filmes);
+
+const weeks = familyWeeks(filmes);
+const defaultWeek = weeks[0]?.weekOf ?? '';
+const home = withBase('/filmes');
+
+function slideLabel(title: TitleEntry): string {
+  const bits = [String(title.year), lengthText(title), ageText(title.ageRating)].filter(Boolean);
+  return bits.join(' · ');
+}
+---
+
+<Layout
+  bare
+  title="stories · filmes"
+  description="Sessão em stories dos filmes para ver com o Antonio."
+>
+  <div class="stories-stage" id="stories" data-home={home}>
+    <div class="stories-frame" id="frame">
+      <div class="stories-bars" id="bars" aria-hidden="true"></div>
+      <button type="button" class="stories-close" id="close" aria-label="fechar e voltar para filmes">×</button>
+      <p class="stories-hint" id="hint" hidden>toque nas laterais para passar</p>
+      <p class="stories-pause" id="pause" hidden aria-hidden="true"><span></span><span></span></p>
+
+      {weeks.map((week) => {
+        const back = `${home}#com-o-filho-${week.weekOf}`;
+        const isDefault = week.weekOf === defaultWeek;
+        return (
+          <div
+            class="stories-deck"
+            data-story-week={week.weekOf}
+            data-default={isDefault ? '' : undefined}
+            hidden={!isDefault || undefined}
+          >
+            <article
+              class="stories-slide"
+              data-slide
+              data-label={`pra ver com o Antonio, semana de ${formatDate(week.weekOf)}`}
+              hidden={!isDefault || undefined}
+            >
+              {week.picks[0] && (
+                <img class="stories-bg" src={posterSrc(week.picks[0])} alt="" />
+              )}
+              <div class="stories-veil"></div>
+              <div class="stories-center">
+                <p class="stories-kicker">semana de {formatDate(week.weekOf)}</p>
+                <h1>pra ver com o Antonio <span aria-hidden="true">🍿</span></h1>
+                <p class="stories-count">
+                  {week.picks.length === 1 ? '1 filme' : `${week.picks.length} filmes`}
+                </p>
+              </div>
+            </article>
+
+            {week.picks.map((title) => {
+              const chip = watchChip(title);
+              const sticker = familySticker(title) ?? 'para a família';
+              const rating = title.imdbRating == null ? 'sem nota' : formatRating(title.imdbRating);
+              const also = title.whereToWatch.slice(1);
+              return (
+                <article
+                  class="stories-slide"
+                  data-slide
+                  data-label={title.titlePt}
+                  hidden
+                >
+                  <img class="stories-bg" src={posterSrc(title)} alt="" />
+                  <div class="stories-veil"></div>
+                  <div class="stories-body">
+                    <img
+                      class="stories-poster"
+                      src={posterSrc(title)}
+                      alt={`Pôster de ${title.titlePt}`}
+                      width="500"
+                      height="750"
+                    />
+                    {sticker && <p class="stories-sticker">{sticker}</p>}
+                    <h2>{title.titlePt}</h2>
+                    <p class="stories-meta">{slideLabel(title)}</p>
+                    <p class="stories-chip">
+                      <span>onde assistir</span>
+                      <strong>{chip.label}</strong>
+                      {chip.when && <em>{chip.when}</em>}
+                    </p>
+                    {also.length > 0 && (
+                      <p class="stories-also">também {also.map((place) => place.name).join(' · ')}</p>
+                    )}
+                    <p class="stories-imdb">
+                      <a href={imdbUrl(title.imdbId)} target="_blank" rel="noopener">imdb {rating}</a>
+                      {title.imdbVotesLabel && <span> · {title.imdbVotesLabel}</span>}
+                    </p>
+                    {title.reason && <p class="stories-why">{title.reason}</p>}
+                  </div>
+                </article>
+              );
+            })}
+
+            <article class="stories-slide" data-slide data-label="fim da sessão" hidden>
+              {week.picks.at(-1) && (
+                <img class="stories-bg" src={posterSrc(week.picks.at(-1)!)} alt="" />
+              )}
+              <div class="stories-veil"></div>
+              <div class="stories-center">
+                <p class="stories-kicker">fim da sessão</p>
+                <h1>é isso</h1>
+                <a class="stories-back" href={back}>ver a lista completa</a>
+              </div>
+            </article>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var DURATION = 6000;
+      var root = document.getElementById('stories');
+      var frame = document.getElementById('frame');
+      var barsHost = document.getElementById('bars');
+      var closeBtn = document.getElementById('close');
+      var hint = document.getElementById('hint');
+      var pauseEl = document.getElementById('pause');
+      if (!root || !frame || !barsHost || !closeBtn) return;
+
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce && hint) hint.hidden = false;
+
+      var asked = new URLSearchParams(location.search).get('semana');
+      var decks = root.querySelectorAll('[data-story-week]');
+      var deck = null;
+      decks.forEach(function (node) {
+        if (node.getAttribute('data-story-week') === asked) deck = node;
+      });
+      if (!deck) deck = root.querySelector('[data-default]');
+      if (!deck) return;
+      decks.forEach(function (node) {
+        node.hidden = node !== deck;
+      });
+
+      var slides = deck.querySelectorAll('[data-slide]');
+      var bars = [];
+      slides.forEach(function () {
+        var bar = document.createElement('div');
+        bar.className = 'stories-bar';
+        var fill = document.createElement('span');
+        bar.appendChild(fill);
+        barsHost.appendChild(bar);
+        bars.push(fill);
+      });
+
+      var index = 0;
+      var started = 0;
+      var elapsed = 0;
+      var paused = reduce;
+      var down = null;
+
+      function home() {
+        return root.getAttribute('data-home') + '#com-o-filho-' + deck.getAttribute('data-story-week');
+      }
+
+      function close() {
+        location.href = home();
+      }
+
+      function amount() {
+        if (reduce) return index <= slides.length - 1 ? 1 : 0;
+        if (paused) return Math.min(1, elapsed / DURATION);
+        return Math.min(1, (elapsed + (performance.now() - started)) / DURATION);
+      }
+
+      function paint() {
+        var current = reduce ? 1 : amount();
+        bars.forEach(function (fill, i) {
+          var scale = i < index ? 1 : i === index ? current : 0;
+          fill.style.transform = 'scaleX(' + scale + ')';
+        });
+        slides.forEach(function (slide, i) {
+          slide.hidden = i !== index;
+        });
+        var label = slides[index] && slides[index].getAttribute('data-label');
+        if (label) frame.setAttribute('aria-label', label);
+        if (pauseEl) pauseEl.hidden = !(paused && down && !reduce);
+      }
+
+      function go(next) {
+        index = Math.max(0, Math.min(slides.length - 1, next));
+        elapsed = 0;
+        paused = reduce;
+        started = performance.now();
+        paint();
+      }
+
+      function hold(on) {
+        if (on) {
+          if (!paused) {
+            elapsed = Math.min(DURATION, elapsed + (performance.now() - started));
+            paused = true;
+          }
+        } else if (!reduce) {
+          paused = false;
+          started = performance.now();
+        }
+        paint();
+      }
+
+      function tick(now) {
+        if (!paused && !reduce && elapsed + (now - started) >= DURATION) {
+          if (index < slides.length - 1) go(index + 1);
+          else {
+            elapsed = DURATION;
+            paused = true;
+            paint();
+          }
+        } else {
+          paint();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      frame.addEventListener('pointerdown', function (event) {
+        if (event.target.closest('a, button')) return;
+        down = { x: event.clientX, y: event.clientY, t: performance.now(), id: event.pointerId };
+        hold(true);
+        if (frame.setPointerCapture) frame.setPointerCapture(event.pointerId);
+      });
+
+      frame.addEventListener('pointerup', function (event) {
+        if (!down || event.pointerId !== down.id) return;
+        var dx = event.clientX - down.x;
+        var dy = event.clientY - down.y;
+        var dt = performance.now() - down.t;
+        down = null;
+        if (dy > 72 && dy > Math.abs(dx) * 1.2) {
+          close();
+          return;
+        }
+        if (dt < 320 && Math.hypot(dx, dy) < 28) {
+          var rect = frame.getBoundingClientRect();
+          if (event.clientX - rect.left < rect.width * 0.33) go(index - 1);
+          else go(index + 1);
+          return;
+        }
+        hold(false);
+      });
+
+      frame.addEventListener('pointercancel', function () {
+        down = null;
+        hold(false);
+      });
+
+      frame.addEventListener('touchmove', function (event) {
+        if (down) event.preventDefault();
+      }, { passive: false });
+
+      closeBtn.addEventListener('click', function (event) {
+        event.stopPropagation();
+        close();
+      });
+
+      window.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          go(index + 1);
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          go(index - 1);
+        } else if (event.key === 'Escape' || event.key === 'ArrowDown') {
+          event.preventDefault();
+          close();
+        }
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) hold(true);
+        else if (!reduce && !down) hold(false);
+      });
+
+      go(0);
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</Layout>
+
+<style is:global>
+  html:has(.stories-stage),
+  body:has(.stories-stage) {
+    overflow: hidden;
+    height: 100%;
+    background: #000;
+  }
+
+  .stories-stage {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: #000;
+  }
+
+  .stories-frame {
+    position: relative;
+    width: min(100vw, calc(100dvh * 9 / 16));
+    height: min(100dvh, calc(100vw * 16 / 9));
+    background: #0a0a0a;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  @media (max-width: 700px) {
+    .stories-frame {
+      width: 100vw;
+      height: 100dvh;
+    }
+  }
+
+  .stories-deck,
+  .stories-slide {
+    position: absolute;
+    inset: 0;
+  }
+
+  .stories-bg {
+    position: absolute;
+    inset: -12%;
+    width: 124%;
+    height: 124%;
+    object-fit: cover;
+    filter: blur(22px) saturate(1.2) brightness(0.72);
+    transform: scale(1.06);
+  }
+
+  .stories-veil {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgba(10, 10, 10, 0.94) 0%, rgba(10, 10, 10, 0.78) 42%, rgba(10, 10, 10, 0.18) 100%);
+  }
+
+  .stories-bars {
+    position: absolute;
+    z-index: 5;
+    top: 12px;
+    left: 12px;
+    right: 52px;
+    display: flex;
+    gap: 4px;
+  }
+
+  .stories-bar {
+    flex: 1;
+    height: 3px;
+    background: rgba(245, 245, 245, 0.28);
+    overflow: hidden;
+  }
+
+  .stories-bar > span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: #f5f5f5;
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .stories-close {
+    position: absolute;
+    z-index: 6;
+    top: 22px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    color: #f5f5f5;
+    font: inherit;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .stories-hint {
+    position: absolute;
+    z-index: 6;
+    top: 26px;
+    left: 12px;
+    right: 52px;
+    color: #a8a8a8;
+    font-size: 11px;
+    pointer-events: none;
+  }
+
+  .stories-pause {
+    position: absolute;
+    z-index: 6;
+    top: 46%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 7px;
+    pointer-events: none;
+  }
+
+  .stories-pause span {
+    width: 7px;
+    height: 26px;
+    background: #f5f5f5;
+  }
+
+  .stories-body,
+  .stories-center {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+  }
+
+  .stories-body {
+    bottom: 0;
+    padding: 28px 22px 32px;
+  }
+
+  .stories-center {
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 72px 28px 36px;
+  }
+
+  .stories-poster {
+    width: 148px;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border: 1px solid rgba(245, 245, 245, 0.18);
+    margin-bottom: 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .stories-sticker {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 3px 8px;
+    border: 1px solid rgba(74, 222, 128, 0.45);
+    color: #4ade80;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .stories-kicker {
+    color: #fbbf24;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .stories-center h1,
+  .stories-body h2 {
+    color: #f5f5f5;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .stories-center h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    max-width: 10em;
+  }
+
+  .stories-body h2 {
+    font-size: 26px;
+    line-height: 1.15;
+  }
+
+  .stories-count {
+    margin-top: 14px;
+    color: #a8a8a8;
+    font-size: 13px;
+  }
+
+  .stories-meta,
+  .stories-also,
+  .stories-imdb {
+    color: #a8a8a8;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .stories-meta { margin-top: 8px; }
+
+  .stories-chip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 10px;
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: #f5f5f5;
+    color: #0a0a0a;
+  }
+
+  .stories-chip span {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .stories-chip strong {
+    font-weight: 400;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .stories-chip em {
+    font-style: normal;
+    font-size: 13px;
+  }
+
+  .stories-also { margin-top: 8px; }
+  .stories-imdb { margin-top: 12px; }
+  .stories-imdb a { color: #fbbf24; }
+
+  .stories-why {
+    margin-top: 12px;
+    color: #f5f5f5;
+    font-size: 15px;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .stories-why::before {
+    content: "// ";
+    color: #4ade80;
+  }
+
+  .stories-back {
+    margin-top: 22px;
+    padding: 12px 16px;
+    border: 1px solid rgba(245, 245, 245, 0.35);
+    color: #f5f5f5;
+    font-size: 14px;
+  }
+
+  .stories-back:hover { color: #fbbf24; border-color: #fbbf24; }
+</style>

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import TitleCard from '../components/TitleCard.astro';
 import data from '../data/filmes.json';
+import { withBase } from '../config/site';
 import { assertFilmes, formatDate, type FilmesData } from '../lib/filmes';
 
 const filmes = data as FilmesData;
@@ -76,8 +77,11 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
               {main.map((title) => <TitleCard title={title} />)}
             </div>
             {family.length > 0 && (
-              <div class="mt-8" data-filter-group>
-                <span class="t-label">## com o filho</span>
+              <div class="mt-8" data-filter-group id={`com-o-filho-${week.weekOf}`}>
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                  <span class="t-label" style="margin-bottom: 0">## com o filho</span>
+                  <a class="t-btn" href={withBase(`/filmes/stories?semana=${week.weekOf}`)}>ver em stories</a>
+                </div>
                 {family.map((title) => <TitleCard title={title} />)}
               </div>
             )}
@@ -200,6 +204,8 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
   html[data-tipo="filme"] [data-type="series"] {
     display: none;
   }
+
+  [id^="com-o-filho-"] { scroll-margin-top: 4.5rem; }
 
   html:not([data-tipo]) [data-filter="todos"],
   html[data-tipo="filme"] [data-filter="filme"],

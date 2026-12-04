@@ -81,8 +81,12 @@ export interface TitleEntry {
   watchedOn?: string | null;
   /** Who he watched it with. Shown as "com {watchedWith}". */
   watchedWith?: string | null;
-  /** Family-friendly title. Shown as "para a família". */
+  /** Family-friendly title. Shown as "para a família" unless audienceLabel is set. */
   familyFriendly?: boolean | null;
+  /** Sticker instead of "para a família". e.g. "para os pequenos". */
+  audienceLabel?: string | null;
+  /** Brazilian age rating. e.g. "Livre", "6", "10". */
+  ageRating?: string | null;
   opinion?: string | null;
   /** Why this week's pick fits. Required on weekly picks. */
   reason?: string | null;
@@ -192,6 +196,44 @@ export function recommendationText(rec: Recommendation): string {
 
 export function statusLabel(status: WatchStatus): string {
   return status === 'watched' ? 'assistido' : 'a assistir';
+}
+
+/** "para a família", or a more specific sticker such as "para os pequenos". */
+export function familySticker(title: TitleEntry): string | null {
+  if (title.audienceLabel) return title.audienceLabel;
+  if (title.familyFriendly) return 'para a família';
+  return null;
+}
+
+/** Classificação indicativa, written out so it is not read as an IMDb score. */
+export function ageText(rating: string | null | undefined): string | null {
+  if (!rating) return null;
+  if (/^livre$/i.test(rating)) return 'livre';
+  if (/^\d{1,2}$/.test(rating)) return `${rating} anos`;
+  return rating;
+}
+
+/** The big "onde assistir" chip. Theatrical picks can carry an "a partir de" date. */
+export function watchChip(title: TitleEntry): { label: string; when: string | null } {
+  const place = title.whereToWatch[0];
+  if (!place) return { label: '—', when: null };
+  if (place.kind === 'theatrical') {
+    const match = place.detail?.match(/a partir de\s+(.+)$/i);
+    const when = match ? `a partir de ${match[1].replace(/\.$/, '').trim()}` : null;
+    return { label: 'cinema', when };
+  }
+  return { label: place.name, when: null };
+}
+
+/** Weeks that have family picks, newest first, with only those picks. */
+export function familyWeeks(data: FilmesData): Week[] {
+  return [...data.weeks]
+    .sort((a, b) => b.weekOf.localeCompare(a.weekOf))
+    .map((week) => ({
+      ...week,
+      picks: week.picks.filter((pick) => pick.group === 'familia'),
+    }))
+    .filter((week) => week.picks.length > 0);
 }
 
 export function assertFilmes(data: FilmesData): void {

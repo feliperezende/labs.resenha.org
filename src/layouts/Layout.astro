@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { siteDescription, siteTitle, withBase, sourceUrl, githubUrl, linkedinUrl } from '../config/site';
 
-const { title = siteTitle, description = siteDescription } = Astro.props;
+const { title = siteTitle, description = siteDescription, bare = false } = Astro.props;
 const pageTitle = title === siteTitle ? siteTitle : `${title} · ${siteTitle}`;
 ---
 
@@ -17,7 +17,11 @@ const pageTitle = title === siteTitle ? siteTitle : `${title} · ${siteTitle}`;
     <meta name="theme-color" content="#0a0a0a" />
     <link rel="alternate" type="application/rss+xml" title="RSS Feed" href={withBase('/rss.xml')} />
   </head>
-  <body class="min-h-screen flex flex-col">
+  <body class={bare ? 'min-h-dvh bg-ink' : 'min-h-screen flex flex-col'}>
+    {bare ? (
+      <slot />
+    ) : (
+    <>
     <header class="t-header">
       <div class="t-main flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3.5">
         <a href={withBase('/')} class="t-logo" aria-label="Home">
@@ -50,5 +54,7 @@ const pageTitle = title === siteTitle ? siteTitle : `${title} · ${siteTitle}`;
         </div>
       </div>
     </footer>
+    </>
+    )}
   </body>
 </html>
