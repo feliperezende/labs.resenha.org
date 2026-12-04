@@ -82,6 +82,7 @@ A title:
 | `familyFriendly` | no | `true` prints `para a família` |
 | `reason` | picks | why it fits, pt-BR |
 | `group` | no | `"familia"` files the pick under "com o filho" |
+| `alsoWeeks` | no | dates (`YYYY-MM-DD`) when an entry already on the page is also a pick that week. The card is tagged and not copied |
 | `aka` | no | other titles in circulation |
 
 `npm run enrich` fills empty metadata for ids already in the file. It reads

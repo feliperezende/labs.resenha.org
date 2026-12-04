@@ -88,6 +88,11 @@ export interface TitleEntry {
   reason?: string | null;
   /** "familia" groups the pick under "com o filho". */
   group?: string | null;
+  /**
+   * Extra weeks this same entry belongs to. The card stays where it already
+   * lives and only gains a tag, so the week does not render a second card.
+   */
+  alsoWeeks?: string[] | null;
   /** Other titles in circulation, shown under the main one. */
   aka?: string[];
 }
@@ -226,6 +231,11 @@ export function assertFilmes(data: FilmesData): void {
     }
     if (title.watchedOn != null && !/^\d{4}-\d{2}-\d{2}$/.test(title.watchedOn)) {
       throw new Error(`filmes.json: watchedOn inválido em ${title.id}`);
+    }
+    for (const week of title.alsoWeeks ?? []) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(week)) {
+        throw new Error(`filmes.json: alsoWeeks inválido em ${title.id}`);
+      }
     }
     posterSrc(title);
   }
