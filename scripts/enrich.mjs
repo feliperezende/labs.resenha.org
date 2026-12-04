@@ -120,7 +120,9 @@ async function fromOmdb(imdbId) {
 function posterFromSuggestion(hit) {
   const image = hit?.i?.imageUrl;
   if (!image) return null;
-  return image.replace(/\._V1_.*\.(jpg|png)$/i, '._V1_SX500.jpg');
+  // The unsized suggestion URL is the master file. A SX500 rewrite is soft
+  // once the stories view shows the poster at most of the phone width.
+  return image.replace(/\._V1_.*\.(jpg|png)$/i, '._V1_.jpg');
 }
 
 async function downloadPoster(imdbId, hit) {

@@ -90,25 +90,27 @@ function slideLabel(title: TitleEntry): string {
                       class="stories-poster"
                       src={posterSrc(title)}
                       alt={`Pôster de ${title.titlePt}`}
-                      width="500"
-                      height="750"
+                      width="1200"
+                      height="1800"
                     />
-                    {sticker && <p class="stories-sticker">{sticker}</p>}
-                    <h2>{title.titlePt}</h2>
-                    <p class="stories-meta">{slideLabel(title)}</p>
-                    <p class="stories-chip">
-                      <span>onde assistir</span>
-                      <strong>{chip.label}</strong>
-                      {chip.when && <em>{chip.when}</em>}
-                    </p>
-                    {also.length > 0 && (
-                      <p class="stories-also">também {also.map((place) => place.name).join(' · ')}</p>
-                    )}
-                    <p class="stories-imdb">
-                      <a href={imdbUrl(title.imdbId)} target="_blank" rel="noopener">imdb {rating}</a>
-                      {title.imdbVotesLabel && <span> · {title.imdbVotesLabel}</span>}
-                    </p>
-                    {title.reason && <p class="stories-why">{title.reason}</p>}
+                    <div class="stories-copy">
+                      {sticker && <p class="stories-sticker">{sticker}</p>}
+                      <h2>{title.titlePt}</h2>
+                      <p class="stories-meta">{slideLabel(title)}</p>
+                      <p class="stories-chip">
+                        <span>onde assistir</span>
+                        <strong>{chip.label}</strong>
+                        {chip.when && <em>{chip.when}</em>}
+                      </p>
+                      {also.length > 0 && (
+                        <p class="stories-also">também {also.map((place) => place.name).join(' · ')}</p>
+                      )}
+                      <p class="stories-imdb">
+                        <a href={imdbUrl(title.imdbId)} target="_blank" rel="noopener">imdb {rating}</a>
+                        {title.imdbVotesLabel && <span> · {title.imdbVotesLabel}</span>}
+                      </p>
+                      {title.reason && <p class="stories-why">{title.reason}</p>}
+                    </div>
                   </div>
                 </article>
               );
@@ -340,6 +342,10 @@ function slideLabel(title: TitleEntry): string {
     inset: 0;
   }
 
+  .stories-slide {
+    container-type: size;
+  }
+
   .stories-bg {
     position: absolute;
     inset: -12%;
@@ -436,8 +442,20 @@ function slideLabel(title: TitleEntry): string {
   }
 
   .stories-body {
+    top: 0;
     bottom: 0;
-    padding: 28px 22px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 42px 16px 12px;
+    overflow: hidden;
+  }
+
+  .stories-copy {
+    width: 100%;
+    min-height: 0;
+    margin-top: 10px;
   }
 
   .stories-center {
@@ -451,21 +469,25 @@ function slideLabel(title: TitleEntry): string {
   }
 
   .stories-poster {
-    width: 148px;
+    width: min(84cqw, calc(57cqh * 2 / 3));
     aspect-ratio: 2 / 3;
+    height: auto;
+    max-height: 57cqh;
     object-fit: cover;
-    border: 1px solid rgba(245, 245, 245, 0.18);
-    margin-bottom: 16px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    object-position: center;
+    flex: 0 0 auto;
+    border-radius: 18px;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+    background: #111;
   }
 
   .stories-sticker {
     display: inline-block;
-    margin-bottom: 10px;
-    padding: 3px 8px;
+    margin-bottom: 4px;
+    padding: 2px 7px;
     border: 1px solid rgba(74, 222, 128, 0.45);
     color: #4ade80;
-    font-size: 11px;
+    font-size: 10px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
@@ -492,8 +514,12 @@ function slideLabel(title: TitleEntry): string {
   }
 
   .stories-body h2 {
-    font-size: 26px;
+    font-size: 18px;
     line-height: 1.15;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .stories-count {
@@ -506,51 +532,51 @@ function slideLabel(title: TitleEntry): string {
   .stories-also,
   .stories-imdb {
     color: #a8a8a8;
-    font-size: 13px;
-    line-height: 1.45;
+    font-size: 12px;
+    line-height: 1.3;
   }
 
-  .stories-meta { margin-top: 8px; }
+  .stories-meta { margin-top: 3px; }
 
   .stories-chip {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 8px 10px;
-    margin-top: 16px;
-    padding: 12px 14px;
+    gap: 6px 8px;
+    margin-top: 8px;
+    padding: 7px 10px;
     background: #f5f5f5;
     color: #0a0a0a;
   }
 
   .stories-chip span {
-    font-size: 10px;
-    letter-spacing: 0.14em;
+    font-size: 9px;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 
   .stories-chip strong {
     font-weight: 400;
-    font-size: 20px;
+    font-size: 15px;
     letter-spacing: -0.02em;
   }
 
   .stories-chip em {
     font-style: normal;
-    font-size: 13px;
+    font-size: 12px;
   }
 
-  .stories-also { margin-top: 8px; }
-  .stories-imdb { margin-top: 12px; }
+  .stories-also { margin-top: 4px; }
+  .stories-imdb { margin-top: 4px; }
   .stories-imdb a { color: #fbbf24; }
 
   .stories-why {
-    margin-top: 12px;
+    margin-top: 6px;
     color: #f5f5f5;
-    font-size: 15px;
-    line-height: 1.45;
+    font-size: 13px;
+    line-height: 1.35;
     display: -webkit-box;
-    -webkit-line-clamp: 4;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
