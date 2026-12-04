@@ -3,7 +3,16 @@ import Layout from '../layouts/Layout.astro';
 import TitleCard from '../components/TitleCard.astro';
 import data from '../data/filmes.json';
 import { withBase } from '../config/site';
-import { assertFilmes, formatDate, type FilmesData } from '../lib/filmes';
+import {
+  adultWeekPicks,
+  allSeries,
+  assertFilmes,
+  familyWeeks,
+  formatDate,
+  posterSrc,
+  watchlistStories,
+  type FilmesData,
+} from '../lib/filmes';
 
 const filmes = data as FilmesData;
 assertFilmes(filmes);
@@ -11,6 +20,41 @@ assertFilmes(filmes);
 const weeks = [...filmes.weeks].sort((a, b) => b.weekOf.localeCompare(a.weekOf));
 const allTitles = [...filmes.watchlist, ...filmes.weeks.flatMap((week) => week.picks)];
 const pickCount = weeks.reduce((sum, week) => sum + week.picks.length, 0);
+const family = familyWeeks(filmes);
+const series = allSeries(filmes);
+const lista = watchlistStories(filmes);
+
+function storyUrl(collection: string, weekOf?: string) {
+  const params = new URLSearchParams();
+  params.set('c', collection);
+  if (weekOf) params.set('semana', weekOf);
+  return withBase(`/filmes/stories?${params}`);
+}
+
+const bubbles = [
+  {
+    label: 'família',
+    href: storyUrl('familia', family[0]?.weekOf),
+    poster: family[0]?.picks[0] ? posterSrc(family[0].picks[0]) : null,
+  },
+  {
+    label: 'semana',
+    href: storyUrl('semana', weeks[0]?.weekOf),
+    poster: weeks[0] && adultWeekPicks(filmes, weeks[0].weekOf)[0]
+      ? posterSrc(adultWeekPicks(filmes, weeks[0].weekOf)[0])
+      : null,
+  },
+  {
+    label: 'séries',
+    href: storyUrl('series'),
+    poster: series[0] ? posterSrc(series[0]) : null,
+  },
+  {
+    label: 'minha lista',
+    href: storyUrl('lista'),
+    poster: lista[0] ? posterSrc(lista[0]) : null,
+  },
+].filter((bubble) => bubble.poster);
 
 function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[] | null }[]) {
   const ids = new Set(picks.map((pick) => pick.id));
@@ -35,6 +79,16 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
     <p id="filmes-counts" class="text-dim text-[13px] mt-1">
       {filmes.watchlist.length} na lista · {pickCount} na semana
     </p>
+    <nav class="story-row" aria-label="Stories">
+      {bubbles.map((bubble) => (
+        <a class="story-bubble" href={bubble.href}>
+          <span class="story-ring">
+            <img src={bubble.poster} alt="" width="120" height="120" />
+          </span>
+          <span class="story-label">{bubble.label}</span>
+        </a>
+      ))}
+    </nav>
     <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filtrar por tipo">
       <button type="button" class="t-chip px-3 py-1.5" data-filter="todos" aria-pressed="true">todos</button>
       <button type="button" class="t-chip px-3 py-1.5" data-filter="filme" aria-pressed="false">filmes</button>
@@ -49,7 +103,10 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
   </section>
 
   <section id="minha-lista" class="t-section t-fade" style="animation-delay: 80ms;" data-filter-section>
-    <span class="t-label">## minha lista</span>
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+      <span class="t-label" style="margin-bottom: 0">## minha lista</span>
+      <a class="t-btn" href={storyUrl('lista')}>ver em stories</a>
+    </div>
     <p class="text-dim text-[12px] -mt-2 mb-2">o que indicaram, e o que ele ainda vai ver.</p>
     {filmes.watchlist.length === 0 ? (
       <p class="text-mid text-[13px]">nada por aqui.</p>
@@ -72,7 +129,12 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
         const linked = alreadyOnPage(week.weekOf, week.picks);
         return (
           <div class="mb-4" data-week>
-            <p data-week-label class="text-[12px] text-amber mb-1">semana de {formatDate(week.weekOf)}</p>
+            <div class="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+              <p data-week-label class="text-[12px] text-amber">semana de {formatDate(week.weekOf)}</p>
+              {(main.length > 0 || linked.length > 0) && (
+                <a class="t-btn" href={storyUrl('semana', week.weekOf)}>ver em stories</a>
+              )}
+            </div>
             <div data-filter-group>
               {main.map((title) => <TitleCard title={title} />)}
             </div>
@@ -80,7 +142,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
               <div class="mt-8" data-filter-group id={`com-o-filho-${week.weekOf}`}>
                 <div class="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                   <span class="t-label" style="margin-bottom: 0">## com o filho</span>
-                  <a class="t-btn" href={withBase(`/filmes/stories?semana=${week.weekOf}`)}>ver em stories</a>
+                  <a class="t-btn" href={storyUrl('familia', week.weekOf)}>ver em stories</a>
                 </div>
                 {family.map((title) => <TitleCard title={title} />)}
               </div>
@@ -205,7 +267,60 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
     display: none;
   }
 
+  #minha-lista,
+  #semana,
   [id^="com-o-filho-"] { scroll-margin-top: 4.5rem; }
+
+  .story-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 18px;
+    overflow-x: auto;
+    padding: 2px 0 4px;
+    scrollbar-width: none;
+  }
+
+  .story-row::-webkit-scrollbar { display: none; }
+
+  .story-bubble {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 0;
+    min-width: 0;
+    color: var(--color-mid);
+    text-decoration: none;
+  }
+
+  .story-ring {
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    padding: 3px;
+    background: conic-gradient(from 200deg, var(--color-amber), var(--color-terminal-green), #fb7185, var(--color-amber));
+  }
+
+  .story-ring img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-ink);
+  }
+
+  .story-label {
+    width: 100%;
+    font-size: 11px;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .story-bubble:hover { color: var(--color-amber); }
 
   html:not([data-tipo]) [data-filter="todos"],
   html[data-tipo="filme"] [data-filter="filme"],

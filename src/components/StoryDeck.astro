@@ -1,0 +1,114 @@
+---
+import {
+  ageText,
+  familySticker,
+  formatRating,
+  imdbUrl,
+  lengthText,
+  posterSrc,
+  watchChip,
+  watchedBadge,
+  type TitleEntry,
+} from '../lib/filmes';
+
+interface Props {
+  collection: 'familia' | 'semana' | 'series' | 'lista';
+  weekOf?: string | null;
+  /** Newest week of this collection. The player uses it when ?semana= is absent. */
+  isDefault?: boolean;
+  /** Shown before client JS picks the collection from the URL. */
+  active?: boolean;
+  picks: TitleEntry[];
+  kicker?: string | null;
+  intro: string;
+  count: string;
+  backHref: string;
+}
+
+const { collection, weekOf = null, isDefault = false, active = false, picks, kicker = null, intro, count, backHref } =
+  Astro.props;
+
+function slideLabel(title: TitleEntry): string {
+  const bits = [String(title.year), lengthText(title), ageText(title.ageRating)].filter(Boolean);
+  return bits.join(' · ');
+}
+
+function stickerFor(title: TitleEntry): string | null {
+  if (collection === 'familia') return familySticker(title) ?? 'para a família';
+  return watchedBadge(title) ?? familySticker(title);
+}
+---
+
+<div
+  class="stories-deck"
+  data-collection={collection}
+  data-week={weekOf || undefined}
+  data-back={backHref}
+  data-default={isDefault ? '' : undefined}
+  hidden={!active || undefined}
+>
+  <article
+    class="stories-slide"
+    data-slide
+    data-label={intro}
+    hidden={!active || undefined}
+  >
+    {picks[0] && <img class="stories-bg" src={posterSrc(picks[0])} alt="" />}
+    <div class="stories-veil"></div>
+    <div class="stories-center">
+      {kicker && <p class="stories-kicker">{kicker}</p>}
+      <h1>{intro}</h1>
+      <p class="stories-count">{count}</p>
+    </div>
+  </article>
+
+  {picks.map((title) => {
+    const chip = watchChip(title);
+    const sticker = stickerFor(title);
+    const rating = title.imdbRating == null ? 'sem nota' : formatRating(title.imdbRating);
+    const also = title.whereToWatch.slice(1);
+    return (
+      <article class="stories-slide" data-slide data-label={title.titlePt} hidden>
+        <img class="stories-bg" src={posterSrc(title)} alt="" />
+        <div class="stories-veil"></div>
+        <div class="stories-body">
+          <img
+            class="stories-poster"
+            src={posterSrc(title)}
+            alt={`Pôster de ${title.titlePt}`}
+            width="1200"
+            height="1800"
+          />
+          <div class="stories-copy">
+            {sticker && <p class="stories-sticker">{sticker}</p>}
+            <h2>{title.titlePt}</h2>
+            <p class="stories-meta">{slideLabel(title)}</p>
+            <p class="stories-chip">
+              <span>onde assistir</span>
+              <strong>{chip.label}</strong>
+              {chip.when && <em>{chip.when}</em>}
+            </p>
+            {also.length > 0 && (
+              <p class="stories-also">também {also.map((place) => place.name).join(' · ')}</p>
+            )}
+            <p class="stories-imdb">
+              <a href={imdbUrl(title.imdbId)} target="_blank" rel="noopener">imdb {rating}</a>
+              {title.imdbVotesLabel && <span> · {title.imdbVotesLabel}</span>}
+            </p>
+            {title.reason && <p class="stories-why">{title.reason}</p>}
+          </div>
+        </div>
+      </article>
+    );
+  })}
+
+  <article class="stories-slide" data-slide data-label="fim da sessão" hidden>
+    {picks.at(-1) && <img class="stories-bg" src={posterSrc(picks.at(-1)!)} alt="" />}
+    <div class="stories-veil"></div>
+    <div class="stories-center">
+      <p class="stories-kicker">fim da sessão</p>
+      <h1>é isso</h1>
+      <a class="stories-back" href={backHref}>ver a lista completa</a>
+    </div>
+  </article>
+</div>

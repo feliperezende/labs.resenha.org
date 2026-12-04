@@ -1,32 +1,36 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import StoryDeck from '../../components/StoryDeck.astro';
 import data from '../../data/filmes.json';
 import { withBase } from '../../config/site';
 import {
-  ageText,
+  adultWeekPicks,
+  allSeries,
   assertFilmes,
-  familySticker,
   familyWeeks,
   formatDate,
-  formatRating,
-  imdbUrl,
-  lengthText,
-  posterSrc,
-  watchChip,
+  watchlistStories,
   type FilmesData,
-  type TitleEntry,
 } from '../../lib/filmes';
 
 const filmes = data as FilmesData;
 assertFilmes(filmes);
 
-const weeks = familyWeeks(filmes);
-const defaultWeek = weeks[0]?.weekOf ?? '';
 const home = withBase('/filmes');
+const family = familyWeeks(filmes);
+const weeks = [...filmes.weeks].sort((a, b) => b.weekOf.localeCompare(a.weekOf));
+const series = allSeries(filmes);
+const lista = watchlistStories(filmes);
+const defaultWeek = family[0]?.weekOf ?? weeks[0]?.weekOf ?? '';
 
-function slideLabel(title: TitleEntry): string {
-  const bits = [String(title.year), lengthText(title), ageText(title.ageRating)].filter(Boolean);
-  return bits.join(' · ');
+function storyCount(count: number, one: string, many: string): string {
+  return count === 1 ? `1 ${one}` : `${count} ${many}`;
+}
+
+function sectionHash(collection: string, weekOf?: string | null): string {
+  if (collection === 'familia' && weekOf) return `#com-o-filho-${weekOf}`;
+  if (collection === 'lista') return '#minha-lista';
+  return '#semana';
 }
 ---
 
@@ -35,6 +39,13 @@ function slideLabel(title: TitleEntry): string {
   title="stories · filmes"
   description="Sessão em stories dos filmes para ver com o Antonio."
 >
+  <script is:inline>
+    (function () {
+      var c = new URLSearchParams(location.search).get('c') || 'familia';
+      if (c !== 'semana' && c !== 'series' && c !== 'lista') c = 'familia';
+      document.documentElement.dataset.stories = c;
+    })();
+  </script>
   <div class="stories-stage" id="stories" data-home={home}>
     <div class="stories-frame" id="frame">
       <div class="stories-bars" id="bars" aria-hidden="true"></div>
@@ -42,94 +53,56 @@ function slideLabel(title: TitleEntry): string {
       <p class="stories-hint" id="hint" hidden>toque nas laterais para passar</p>
       <p class="stories-pause" id="pause" hidden aria-hidden="true"><span></span><span></span></p>
 
+      {family.map((week) => (
+        <StoryDeck
+          collection="familia"
+          weekOf={week.weekOf}
+          isDefault={week.weekOf === defaultWeek}
+          active={week.weekOf === defaultWeek}
+          picks={week.picks}
+          kicker={`semana de ${formatDate(week.weekOf)}`}
+          intro="pra ver com o Antonio 🍿"
+          count={storyCount(week.picks.length, 'filme', 'filmes')}
+          backHref={`${home}${sectionHash('familia', week.weekOf)}`}
+        />
+      ))}
+
       {weeks.map((week) => {
-        const back = `${home}#com-o-filho-${week.weekOf}`;
-        const isDefault = week.weekOf === defaultWeek;
+        const picks = adultWeekPicks(filmes, week.weekOf);
+        if (picks.length === 0) return null;
         return (
-          <div
-            class="stories-deck"
-            data-story-week={week.weekOf}
-            data-default={isDefault ? '' : undefined}
-            hidden={!isDefault || undefined}
-          >
-            <article
-              class="stories-slide"
-              data-slide
-              data-label={`pra ver com o Antonio, semana de ${formatDate(week.weekOf)}`}
-              hidden={!isDefault || undefined}
-            >
-              {week.picks[0] && (
-                <img class="stories-bg" src={posterSrc(week.picks[0])} alt="" />
-              )}
-              <div class="stories-veil"></div>
-              <div class="stories-center">
-                <p class="stories-kicker">semana de {formatDate(week.weekOf)}</p>
-                <h1>pra ver com o Antonio <span aria-hidden="true">🍿</span></h1>
-                <p class="stories-count">
-                  {week.picks.length === 1 ? '1 filme' : `${week.picks.length} filmes`}
-                </p>
-              </div>
-            </article>
-
-            {week.picks.map((title) => {
-              const chip = watchChip(title);
-              const sticker = familySticker(title) ?? 'para a família';
-              const rating = title.imdbRating == null ? 'sem nota' : formatRating(title.imdbRating);
-              const also = title.whereToWatch.slice(1);
-              return (
-                <article
-                  class="stories-slide"
-                  data-slide
-                  data-label={title.titlePt}
-                  hidden
-                >
-                  <img class="stories-bg" src={posterSrc(title)} alt="" />
-                  <div class="stories-veil"></div>
-                  <div class="stories-body">
-                    <img
-                      class="stories-poster"
-                      src={posterSrc(title)}
-                      alt={`Pôster de ${title.titlePt}`}
-                      width="1200"
-                      height="1800"
-                    />
-                    <div class="stories-copy">
-                      {sticker && <p class="stories-sticker">{sticker}</p>}
-                      <h2>{title.titlePt}</h2>
-                      <p class="stories-meta">{slideLabel(title)}</p>
-                      <p class="stories-chip">
-                        <span>onde assistir</span>
-                        <strong>{chip.label}</strong>
-                        {chip.when && <em>{chip.when}</em>}
-                      </p>
-                      {also.length > 0 && (
-                        <p class="stories-also">também {also.map((place) => place.name).join(' · ')}</p>
-                      )}
-                      <p class="stories-imdb">
-                        <a href={imdbUrl(title.imdbId)} target="_blank" rel="noopener">imdb {rating}</a>
-                        {title.imdbVotesLabel && <span> · {title.imdbVotesLabel}</span>}
-                      </p>
-                      {title.reason && <p class="stories-why">{title.reason}</p>}
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-
-            <article class="stories-slide" data-slide data-label="fim da sessão" hidden>
-              {week.picks.at(-1) && (
-                <img class="stories-bg" src={posterSrc(week.picks.at(-1)!)} alt="" />
-              )}
-              <div class="stories-veil"></div>
-              <div class="stories-center">
-                <p class="stories-kicker">fim da sessão</p>
-                <h1>é isso</h1>
-                <a class="stories-back" href={back}>ver a lista completa</a>
-              </div>
-            </article>
-          </div>
+          <StoryDeck
+            collection="semana"
+            weekOf={week.weekOf}
+            isDefault={week.weekOf === defaultWeek}
+            picks={picks}
+            kicker={`semana de ${formatDate(week.weekOf)}`}
+            intro="pro fim de semana 🍿"
+            count={storyCount(picks.length, 'título', 'títulos')}
+            backHref={`${home}${sectionHash('semana', week.weekOf)}`}
+          />
         );
       })}
+
+      {series.length > 0 && (
+        <StoryDeck
+          collection="series"
+          picks={series}
+          intro="séries pra maratonar 📺"
+          count={storyCount(series.length, 'série', 'séries')}
+          backHref={`${home}${sectionHash('series')}`}
+        />
+      )}
+
+      {lista.length > 0 && (
+        <StoryDeck
+          collection="lista"
+          picks={lista}
+          intro="minha lista 📝"
+          count={storyCount(lista.length, 'título', 'títulos')}
+          backHref={`${home}${sectionHash('lista')}`}
+        />
+      )}
     </div>
   </div>
 
@@ -147,41 +120,50 @@ function slideLabel(title: TitleEntry): string {
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce && hint) hint.hidden = false;
 
-      var asked = new URLSearchParams(location.search).get('semana');
-      var decks = root.querySelectorAll('[data-story-week]');
-      var deck = null;
-      decks.forEach(function (node) {
-        if (node.getAttribute('data-story-week') === asked) deck = node;
-      });
-      if (!deck) deck = root.querySelector('[data-default]');
-      if (!deck) return;
-      decks.forEach(function (node) {
-        node.hidden = node !== deck;
-      });
+      var params = new URLSearchParams(location.search);
+      var askedWeek = params.get('semana');
+      var asked = params.get('c');
+      if (asked !== 'familia' && asked !== 'semana' && asked !== 'series' && asked !== 'lista') asked = 'familia';
+      var order = ['familia', 'semana', 'series', 'lista'];
+      var allDecks = root.querySelectorAll('[data-collection]');
 
-      var slides = deck.querySelectorAll('[data-slide]');
+      function deckFor(collection, week) {
+        var matches = [];
+        allDecks.forEach(function (node) {
+          if (node.getAttribute('data-collection') === collection) matches.push(node);
+        });
+        if (!matches.length) return null;
+        if (week) {
+          for (var i = 0; i < matches.length; i++) {
+            if (matches[i].getAttribute('data-week') === week) return matches[i];
+          }
+        }
+        for (var j = 0; j < matches.length; j++) {
+          if (matches[j].hasAttribute('data-default')) return matches[j];
+        }
+        return matches[0];
+      }
+
+      var startDeck = deckFor(asked, askedWeek);
+      var week = (startDeck && startDeck.getAttribute('data-week')) || askedWeek;
+      var sequence = [];
+      for (var s = order.indexOf(asked); s < order.length; s++) {
+        var next = deckFor(order[s], week);
+        if (next) sequence.push(next);
+      }
+      if (!sequence.length) return;
+
+      var deck = sequence[0];
+      var slides = [];
       var bars = [];
-      slides.forEach(function () {
-        var bar = document.createElement('div');
-        bar.className = 'stories-bar';
-        var fill = document.createElement('span');
-        bar.appendChild(fill);
-        barsHost.appendChild(bar);
-        bars.push(fill);
-      });
-
       var index = 0;
       var started = 0;
       var elapsed = 0;
       var paused = reduce;
       var down = null;
 
-      function home() {
-        return root.getAttribute('data-home') + '#com-o-filho-' + deck.getAttribute('data-story-week');
-      }
-
       function close() {
-        location.href = home();
+        location.href = deck.getAttribute('data-back') || root.getAttribute('data-home');
       }
 
       function amount() {
@@ -204,8 +186,48 @@ function slideLabel(title: TitleEntry): string {
         if (pauseEl) pauseEl.hidden = !(paused && down && !reduce);
       }
 
+      function loadDeck(node, slideIndex) {
+        deck = node;
+        document.documentElement.dataset.stories = deck.getAttribute('data-collection');
+        allDecks.forEach(function (item) {
+          item.hidden = item !== deck;
+        });
+        slides = deck.querySelectorAll('[data-slide]');
+        barsHost.textContent = '';
+        bars = [];
+        slides.forEach(function () {
+          var bar = document.createElement('div');
+          bar.className = 'stories-bar';
+          var fill = document.createElement('span');
+          bar.appendChild(fill);
+          barsHost.appendChild(bar);
+          bars.push(fill);
+        });
+        index = Math.max(0, Math.min(slides.length - 1, slideIndex));
+        elapsed = 0;
+        paused = reduce;
+        started = performance.now();
+        paint();
+      }
+
+      function stepCollection(direction) {
+        var at = sequence.indexOf(deck);
+        var target = sequence[at + direction];
+        if (!target) return false;
+        loadDeck(target, direction > 0 ? 0 : target.querySelectorAll('[data-slide]').length - 1);
+        return true;
+      }
+
       function go(next) {
-        index = Math.max(0, Math.min(slides.length - 1, next));
+        if (next >= slides.length) {
+          if (!stepCollection(1)) close();
+          return;
+        }
+        if (next < 0) {
+          if (!stepCollection(-1)) loadDeck(deck, 0);
+          return;
+        }
+        index = next;
         elapsed = 0;
         paused = reduce;
         started = performance.now();
@@ -227,12 +249,7 @@ function slideLabel(title: TitleEntry): string {
 
       function tick(now) {
         if (!paused && !reduce && elapsed + (now - started) >= DURATION) {
-          if (index < slides.length - 1) go(index + 1);
-          else {
-            elapsed = DURATION;
-            paused = true;
-            paint();
-          }
+          go(index + 1);
         } else {
           paint();
         }
@@ -297,7 +314,7 @@ function slideLabel(title: TitleEntry): string {
         else if (!reduce && !down) hold(false);
       });
 
-      go(0);
+      loadDeck(deck, 0);
       requestAnimationFrame(tick);
     })();
   </script>
@@ -335,6 +352,12 @@ function slideLabel(title: TitleEntry): string {
       height: 100dvh;
     }
   }
+
+  html[data-stories] [data-collection] { display: none; }
+  html[data-stories="familia"] [data-collection="familia"],
+  html[data-stories="semana"] [data-collection="semana"],
+  html[data-stories="series"] [data-collection="series"],
+  html[data-stories="lista"] [data-collection="lista"] { display: block; }
 
   .stories-deck,
   .stories-slide {

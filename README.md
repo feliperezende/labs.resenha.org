@@ -43,7 +43,7 @@ The page title is "filmes & séries". Movies and series share Minha lista and
 Recomendações da semana. A chip row filters both: Todos, Filmes, Séries.
 `?tipo=filme` and `?tipo=serie` select the same filter; no param is Todos.
 
-`/filmes/stories` is a full-screen stories view of the family picks (`group: "familia"`) for one week. The default is the newest week that has any. `?semana=YYYY-MM-DD` selects another week. Each "com o filho" block on `/filmes` links to its week.
+`/filmes/stories` is a full-screen stories view. With no `c`, it opens the family collection, so older links keep working. `?c=familia|semana|series|lista` selects a collection, and `?semana=YYYY-MM-DD` picks the week for family and for the adult weekly picks. Finishing a collection continues into the next one, and the last one closes. `/filmes` has a row of story bubbles plus a "ver em stories" button on each section. Dexter is left out of every collection.
 
 ### Schema (`schemaVersion: 2`)
 

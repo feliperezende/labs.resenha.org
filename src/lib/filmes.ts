@@ -213,16 +213,37 @@ export function ageText(rating: string | null | undefined): string | null {
   return rating;
 }
 
-/** The big "onde assistir" chip. Theatrical picks can carry an "a partir de" date. */
+/** The big "onde assistir" chip. A cinema date keeps "desde" or "a partir de". */
 export function watchChip(title: TitleEntry): { label: string; when: string | null } {
   const place = title.whereToWatch[0];
   if (!place) return { label: '—', when: null };
   if (place.kind === 'theatrical') {
-    const match = place.detail?.match(/a partir de\s+(.+)$/i);
-    const when = match ? `a partir de ${match[1].replace(/\.$/, '').trim()}` : null;
+    const match = place.detail?.match(/(a partir de|desde)\s+([^.;]+)/i);
+    const when = match ? `${match[1].toLowerCase()} ${match[2].trim()}` : null;
     return { label: 'cinema', when };
   }
   return { label: place.name, when: null };
+}
+
+/** Felipe does not want Dexter, including spin-offs, in any list. */
+export function isDexter(title: TitleEntry): boolean {
+  if (title.imdbId === 'tt33043892') return true;
+  return /dexter/i.test(`${title.id} ${title.titlePt} ${title.titleOriginal}`);
+}
+
+/** Watched badge, matching the card: "assistido · gostei" or "assistido · nota 10/10". */
+export function watchedBadge(title: TitleEntry): string | null {
+  if (title.status !== 'watched') return null;
+  if (title.myRating != null) {
+    const score = Number.isInteger(title.myRating) ? String(title.myRating) : formatRating(title.myRating);
+    return `assistido · nota ${score}/10`;
+  }
+  if (title.opinion) return `assistido · ${title.opinion}`;
+  return 'assistido';
+}
+
+function withoutDexter(titles: TitleEntry[]): TitleEntry[] {
+  return titles.filter((title) => !isDexter(title));
 }
 
 /** Weeks that have family picks, newest first, with only those picks. */
@@ -231,9 +252,44 @@ export function familyWeeks(data: FilmesData): Week[] {
     .sort((a, b) => b.weekOf.localeCompare(a.weekOf))
     .map((week) => ({
       ...week,
-      picks: week.picks.filter((pick) => pick.group === 'familia'),
+      picks: withoutDexter(week.picks.filter((pick) => pick.group === 'familia')),
     }))
     .filter((week) => week.picks.length > 0);
+}
+
+/**
+ * Adult picks for one week: the week's own cards, then titles that already
+ * live elsewhere and are tagged for this week. The family block stays out.
+ */
+export function adultWeekPicks(data: FilmesData, weekOf: string): TitleEntry[] {
+  const week = data.weeks.find((item) => item.weekOf === weekOf);
+  const own = withoutDexter((week?.picks ?? []).filter((pick) => pick.group !== 'familia'));
+  const ids = new Set(own.map((pick) => pick.id));
+  const all = [...data.watchlist, ...data.weeks.flatMap((item) => item.picks)];
+  const linked = withoutDexter(
+    all.filter(
+      (title) => title.alsoWeeks?.includes(weekOf) && !ids.has(title.id) && title.group !== 'familia',
+    ),
+  );
+  return [...own, ...linked];
+}
+
+/** Every recommended series, once, in page order. */
+export function allSeries(data: FilmesData): TitleEntry[] {
+  const weeks = [...data.weeks].sort((a, b) => b.weekOf.localeCompare(a.weekOf));
+  const ordered = [...data.watchlist, ...weeks.flatMap((week) => week.picks)];
+  const seen = new Set<string>();
+  const series: TitleEntry[] = [];
+  for (const title of ordered) {
+    if (title.type !== 'series' || isDexter(title) || seen.has(title.id)) continue;
+    seen.add(title.id);
+    series.push(title);
+  }
+  return series;
+}
+
+export function watchlistStories(data: FilmesData): TitleEntry[] {
+  return withoutDexter(data.watchlist);
 }
 
 export function assertFilmes(data: FilmesData): void {
