@@ -8,7 +8,13 @@ const filmes = data as FilmesData;
 assertFilmes(filmes);
 
 const weeks = [...filmes.weeks].sort((a, b) => b.weekOf.localeCompare(a.weekOf));
+const allTitles = [...filmes.watchlist, ...filmes.weeks.flatMap((week) => week.picks)];
 const pickCount = weeks.reduce((sum, week) => sum + week.picks.length, 0);
+
+function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[] | null }[]) {
+  const ids = new Set(picks.map((pick) => pick.id));
+  return allTitles.filter((title) => title.alsoWeeks?.includes(weekOf) && !ids.has(title.id));
+}
 ---
 
 <Layout
@@ -62,6 +68,7 @@ const pickCount = weeks.reduce((sum, week) => sum + week.picks.length, 0);
       weeks.map((week) => {
         const main = week.picks.filter((pick) => pick.group !== 'familia');
         const family = week.picks.filter((pick) => pick.group === 'familia');
+        const linked = alreadyOnPage(week.weekOf, week.picks);
         return (
           <div class="mb-4" data-week>
             <p data-week-label class="text-[12px] text-amber mb-1">semana de {formatDate(week.weekOf)}</p>
@@ -73,6 +80,17 @@ const pickCount = weeks.reduce((sum, week) => sum + week.picks.length, 0);
                 <span class="t-label">## com o filho</span>
                 {family.map((title) => <TitleCard title={title} />)}
               </div>
+            )}
+            {linked.length > 0 && (
+              <p class="text-[12px] text-dim mt-4 leading-6">
+                já na página:{' '}
+                {linked.map((title, index) => (
+                  <>
+                    {index > 0 && <span> · </span>}
+                    <a href={`#${title.id}`} class="t-link">{title.titlePt}</a>
+                  </>
+                ))}
+              </p>
             )}
           </div>
         );

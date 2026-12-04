@@ -112,6 +112,11 @@ const people = [
         </div>
       </dl>
 
+      {title.alsoWeeks?.map((week) => (
+        <p class="text-[12px] text-amber mt-3">
+          <span class="text-terminal-green">//</span> semana de {formatDate(week)}
+        </p>
+      ))}
       {title.recommendation && (
         <p class="text-[12px] text-dim mt-3">
           <span class="text-amber">›</span> {recommendationText(title.recommendation)}

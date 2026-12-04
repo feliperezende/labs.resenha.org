@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updated": "2026-11-28",
+  "updated": "2026-12-04",
   "taste": "documentários true crime, horror, suspense e ação. favoritos: a bruxa de blair, matrix, a odisseia, inception, tarantino, nolan.",
   "watchlist": [
     {
@@ -79,7 +79,7 @@
         {
           "name": "Cinemas",
           "kind": "theatrical",
-          "detail": "em cartaz no Brasil desde 26 nov 2026"
+          "detail": "em cartaz no Brasil desde 26 nov 2026; sem streaming em 4 dez 2026"
         }
       ],
       "recommendation": {
@@ -123,6 +123,16 @@
           "name": "Netflix",
           "kind": "stream",
           "detail": "Brasil"
+        },
+        {
+          "name": "Apple TV",
+          "kind": "buy",
+          "detail": "aluguel ou compra"
+        },
+        {
+          "name": "Amazon",
+          "kind": "buy",
+          "detail": "aluguel ou compra"
         }
       ],
       "recommendation": {
@@ -132,7 +142,10 @@
       },
       "status": "to-watch",
       "myRating": null,
-      "opinion": null
+      "opinion": null,
+      "alsoWeeks": [
+        "2026-12-04"
+      ]
     },
     {
       "id": "sem-limites",
@@ -218,7 +231,10 @@
       "opinion": null,
       "releaseDate": "2025-01-26",
       "imdbFetchedAt": "2026-11-28",
-      "imdbSource": "https://v3-cinemeta.strem.io"
+      "imdbSource": "https://v3-cinemeta.strem.io",
+      "alsoWeeks": [
+        "2026-12-04"
+      ]
     },
     {
       "id": "tipo-irmas",
@@ -265,6 +281,161 @@
     }
   ],
   "weeks": [
+    {
+      "weekOf": "2026-12-04",
+      "picks": [
+        {
+          "id": "o-garoto-que-roubou-bilhoes",
+          "kind": "docuseries",
+          "type": "series",
+          "seasons": 1,
+          "episodes": 3,
+          "titlePt": "O Garoto Que Roubou Bilhões?",
+          "titleOriginal": "The Boy Who Stole Billions?",
+          "year": 2026,
+          "imdbId": "tt48343927",
+          "imdbRating": 5.8,
+          "imdbVotesLabel": "88",
+          "imdbFetchedAt": "2026-12-04",
+          "imdbSource": "https://br.justwatch.com/br/serie/the-boy-who-stole-billions",
+          "poster": null,
+          "synopsisPt": "Aos 30 anos, Sam Bankman-Fried comandava um império de cripto de US$ 32 bilhões até ser condenado por desviar US$ 8 bilhões de clientes. Pela primeira vez, ele conta a história da prisão.",
+          "synopsisEn": "At 30, Sam Bankman-Fried ran a $32 billion crypto empire until he was convicted of stealing $8 billion in customer funds. For the first time, he tells his story from prison.",
+          "cast": [
+            "Sam Bankman-Fried",
+            "Caroline Ellison",
+            "Andrew Ross Sorkin"
+          ],
+          "castLabel": "com",
+          "directors": [
+            "Nanette Burstein"
+          ],
+          "releaseDate": "2026-11-29",
+          "runtimeLabel": "45–49 min",
+          "whereToWatch": [
+            {
+              "name": "Prime Video",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Documentário de fraude, no mesmo chão de Tudo Pode Ser Visto, que ele já viu e gostou. Três episódios, todos no ar.",
+          "group": null
+        },
+        {
+          "id": "a-hora-do-diabo",
+          "kind": "series",
+          "type": "series",
+          "seasons": 3,
+          "episodes": 16,
+          "titlePt": "A Hora do Diabo",
+          "titleOriginal": "The Devil's Hour",
+          "year": "2022–",
+          "imdbId": "tt14379784",
+          "imdbRating": 7.6,
+          "imdbVotesLabel": "35 mil",
+          "imdbFetchedAt": "2026-12-04",
+          "imdbSource": "https://br.justwatch.com/br/serie/the-devils-hour",
+          "poster": null,
+          "synopsisPt": "Lucy acorda toda noite às 3h33, no meio da hora do diabo. A terceira temporada, a última, continua o suspense sobrenatural.",
+          "synopsisEn": "A woman wakes every night at exactly 3:33am, in the middle of the so-called devil's hour. The third and final season continues the supernatural suspense.",
+          "cast": [
+            "Jessica Raine",
+            "Peter Capaldi",
+            "Nikesh Patel"
+          ],
+          "creators": [
+            "Tom Moran"
+          ],
+          "releaseDate": "2022-10-28",
+          "runtimeMinutes": 59,
+          "whereToWatch": [
+            {
+              "name": "Prime Video",
+              "kind": "stream",
+              "detail": "3 temporadas, a última nesta semana"
+            }
+          ],
+          "reason": "Horror e suspense. A temporada final estreou nesta semana e a série está no Prime Video.",
+          "group": null
+        },
+        {
+          "id": "noite-violenta-2",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Noite Violenta 2",
+          "titleOriginal": "Violent Night 2",
+          "aka": [
+            "Noite Ainda Mais Infeliz"
+          ],
+          "year": 2026,
+          "imdbId": "tt32432428",
+          "imdbRating": 6.6,
+          "imdbVotesLabel": "109",
+          "imdbFetchedAt": "2026-12-04",
+          "imdbSource": "https://br.justwatch.com/br/filme/noite-ainda-mais-infeliz",
+          "poster": null,
+          "synopsisPt": "Isolado do Polo Norte e preso num shopping em ruínas, o Papai Noel enfrenta um chefão do crime e os capangas que tomaram o lugar.",
+          "synopsisEn": "Stranded in a crumbling mall and cut off from the North Pole, Santa Claus dishes out violent justice to a crime lord and his henchmen.",
+          "cast": [
+            "David Harbour",
+            "Kristen Bell",
+            "Jared Harris"
+          ],
+          "directors": [
+            "Tommy Wirkola"
+          ],
+          "releaseDate": "2026-12-03",
+          "runtimeMinutes": 110,
+          "whereToWatch": [
+            {
+              "name": "Cinemas",
+              "kind": "theatrical",
+              "detail": "em cartaz no Brasil desde 3 dez 2026; sem streaming"
+            }
+          ],
+          "reason": "Ação de Natal, com o Papai Noel de David Harbour. Não é sessão para a família.",
+          "group": null
+        },
+        {
+          "id": "diario-banana-natal",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "O Diário de um Banana no Natal: Apertem os Cintos",
+          "titleOriginal": "Diary of a Wimpy Kid Christmas: The Getaway",
+          "year": 2026,
+          "imdbId": "tt48503221",
+          "imdbRating": null,
+          "imdbVotesLabel": null,
+          "imdbFetchedAt": "2026-12-04",
+          "imdbSource": "https://www.imdb.com/title/tt48503221/",
+          "poster": null,
+          "synopsisPt": "Com o estresse das festas, a família Heffley vai, a contragosto de Greg, para um resort all-inclusive numa ilha. O paraíso não é o que prometeram.",
+          "synopsisEn": "With the stress of the holidays approaching, the Heffleys, to Greg's dismay, escape to an all-inclusive island resort. Paradise is not everything it promised.",
+          "cast": [
+            "Fred Armisen",
+            "Chris Diamantopoulos",
+            "Erica Cerra",
+            "Jacob Isaac Peterson"
+          ],
+          "castLabel": "vozes",
+          "directors": [
+            "Matt Danner"
+          ],
+          "releaseDate": "2026-12-04",
+          "runtimeMinutes": 90,
+          "whereToWatch": [
+            {
+              "name": "Disney+",
+              "kind": "stream",
+              "detail": "desde 4 dez 2026"
+            }
+          ],
+          "reason": "Animação para ver com o Antonio, depois de Tipo Irmãs, que ele deu 10.",
+          "group": "familia",
+          "familyFriendly": true
+        }
+      ]
+    },
     {
       "weekOf": "2026-11-28",
       "picks": [
@@ -751,7 +922,10 @@
             }
           ],
           "reason": "True crime curto, três episódios, caso real de tribunal. É o formato de documentário que ele mais procura.",
-          "group": null
+          "group": null,
+          "alsoWeeks": [
+            "2026-12-04"
+          ]
         },
         {
           "id": "from",
