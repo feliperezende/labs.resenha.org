@@ -2,12 +2,12 @@
 import '../styles/global.css';
 import { siteDescription, siteTitle, withBase, sourceUrl, githubUrl, linkedinUrl } from '../config/site';
 
-const { title = siteTitle, description = siteDescription, bare = false } = Astro.props;
+const { title = siteTitle, description = siteDescription, bare = false, variant } = Astro.props;
 const pageTitle = title === siteTitle ? siteTitle : `${title} · ${siteTitle}`;
 ---
 
 <!doctype html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR" class="dark" data-variant={variant}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

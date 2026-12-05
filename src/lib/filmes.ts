@@ -198,6 +198,21 @@ export function statusLabel(status: WatchStatus): string {
   return status === 'watched' ? 'assistido' : 'a assistir';
 }
 
+/** "hoje", "ontem", "há 4 dias" from an ISO date. */
+export function relativeWhen(iso: string, now = new Date()): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!match) return iso;
+  const then = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((today - then) / 86400000);
+  if (days <= 0) return 'hoje';
+  if (days === 1) return 'ontem';
+  if (days < 14) return `há ${days} dias`;
+  const weeks = Math.round(days / 7);
+  if (weeks < 8) return weeks === 1 ? 'há 1 semana' : `há ${weeks} semanas`;
+  return formatDate(iso);
+}
+
 /** "para a família", or a more specific sticker such as "para os pequenos". */
 export function familySticker(title: TitleEntry): string | null {
   if (title.audienceLabel) return title.audienceLabel;

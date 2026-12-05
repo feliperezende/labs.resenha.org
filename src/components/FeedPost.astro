@@ -1,0 +1,126 @@
+---
+import {
+  ageText,
+  familySticker,
+  formatDate,
+  formatRating,
+  imdbUrl,
+  kindLabel,
+  lengthText,
+  posterSrc,
+  relativeWhen,
+  statusLabel,
+  watchedBadge,
+  type TitleEntry,
+} from '../lib/filmes';
+
+interface Props {
+  title: TitleEntry;
+  /** Section name shown after "in". */
+  collection: string;
+  /** ISO date the title landed on the page. */
+  addedOn: string;
+}
+
+const { title, collection, addedOn } = Astro.props;
+const place = title.whereToWatch[0];
+const service = place?.kind === 'theatrical' ? 'Cinema' : place?.name || 'Onde assistir';
+const sameName = title.titleOriginal.localeCompare(title.titlePt, 'pt', { sensitivity: 'accent' }) === 0;
+const runtime = lengthText(title);
+const badge = watchedBadge(title) ?? (title.status ? statusLabel(title.status) : null);
+const sticker = familySticker(title);
+const age = ageText(title.ageRating);
+const rating = title.imdbRating == null ? 'sem nota' : formatRating(title.imdbRating);
+const people = [
+  title.directors?.length ? `Direção: ${title.directors.join(', ')}` : null,
+  title.creators?.length ? `Criação: ${title.creators.join(', ')}` : null,
+].filter(Boolean);
+const why = [badge, sticker, title.reason].filter(Boolean).join(' · ');
+const showWhy = Boolean(title.reason || badge || sticker);
+const slideCount = 4 + (showWhy ? 1 : 0);
+const caption =
+  title.synopsisPt.length > 180 ? `${title.synopsisPt.slice(0, 177).replace(/\s+\S*$/, '')}…` : title.synopsisPt;
+
+const palettes = [
+  { bg: '#3a0a15', fg: '#ffb3a0' },
+  { bg: '#1b2430', fg: '#d5e2f0' },
+  { bg: '#14241c', fg: '#c7ead4' },
+  { bg: '#2c2116', fg: '#f3d7b0' },
+  { bg: '#24182c', fg: '#ead0f5' },
+];
+const palette = palettes[[...service].reduce((sum, char) => sum + char.charCodeAt(0), 0) % palettes.length];
+---
+
+<article id={title.id} class="post" data-type={title.type}>
+  <header class="post-author">
+    <span class="post-avatar" style={`background:${palette.bg};color:${palette.fg}`}>{service.slice(0, 1)}</span>
+    <div class="post-who">
+      <strong>{service}</strong>
+      <p>{service} in {collection}</p>
+    </div>
+  </header>
+
+  <h2 class="post-hook">
+    {title.titlePt}
+    {sameName ? null : <span>{title.titleOriginal}</span>}
+  </h2>
+
+  <div class="carousel" data-carousel>
+    <div class="carousel-dots" data-dots>
+      {Array.from({ length: slideCount }, (_, index) => (
+        <button type="button" data-dot={index} aria-label={`Slide ${index + 1}`}></button>
+      ))}
+    </div>
+    <p class="carousel-folio" data-folio>1/{slideCount}</p>
+    <button type="button" class="carousel-arrow prev" data-prev aria-label="Slide anterior">‹</button>
+    <button type="button" class="carousel-arrow next" data-next aria-label="Próximo slide">›</button>
+    <div class="carousel-track" data-track>
+      <section class="slide slide-poster">
+        <img src={posterSrc(title)} alt={`Pôster de ${title.titlePt}`} />
+      </section>
+      <section class="slide slide-copy">
+        <p class="slide-kicker">Sinopse</p>
+        <h3>{title.titlePt}</h3>
+        <p>{title.synopsisPt}</p>
+      </section>
+      <section class="slide slide-copy">
+        <p class="slide-kicker">{title.castLabel || 'Elenco'}</p>
+        <h3>{title.cast[0] || kindLabel(title.kind)}</h3>
+        {title.cast.length > 0 && (
+          <ol>
+            {title.cast.map((name) => <li>{name}</li>)}
+          </ol>
+        )}
+        {people.map((line) => <p class="slide-note">{line}</p>)}
+      </section>
+      <section class="slide slide-copy">
+        <p class="slide-kicker">Onde assistir</p>
+        <h3>{service}</h3>
+        <ul class="slide-facts">
+          {title.whereToWatch.map((item) => (
+            <li>{item.name}{item.detail ? ` — ${item.detail}` : ''}</li>
+          ))}
+          {runtime && <li>{runtime}</li>}
+          {title.releaseDate && <li>{formatDate(title.releaseDate)}</li>}
+          {age && <li>{age}</li>}
+          <li>
+            <a href={imdbUrl(title.imdbId)}>IMDb {rating}</a>
+            {title.imdbVotesLabel ? ` · ${title.imdbVotesLabel}` : ''}
+          </li>
+        </ul>
+      </section>
+      {showWhy && (
+        <section class="slide slide-copy">
+          <p class="slide-kicker">{badge || 'Por que'}</p>
+          <h3>{title.reason ? 'Por que entra' : badge}</h3>
+          {title.reason && <p>{title.reason}</p>}
+          {sticker && <p class="slide-note">{sticker}</p>}
+        </section>
+      )}
+    </div>
+  </div>
+
+  <p class="post-meta"><strong>{slideCount} slides</strong>{runtime ? ` · ${runtime}` : ''}</p>
+  <p class="post-caption"><strong>{service}</strong> {caption}</p>
+  <time class="post-time" datetime={addedOn}>{relativeWhen(addedOn)}</time>
+</article>
