@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import TitleCard from '../components/TitleCard.astro';
+import FeedPost from '../components/FeedPost.astro';
 import data from '../data/filmes.json';
 import { withBase } from '../config/site';
 import {
@@ -63,6 +63,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
 ---
 
 <Layout
+  variant="feed"
   title="filmes & séries"
   description="Lista pessoal de filmes e séries do Felipe: o que indicaram para ele e as recomendações da semana."
 >
@@ -91,10 +92,10 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
         </a>
       ))}
     </nav>
-    <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filtrar por tipo">
-      <button type="button" class="t-chip px-3 py-1.5" data-filter="todos" aria-pressed="true">todos</button>
-      <button type="button" class="t-chip px-3 py-1.5" data-filter="filme" aria-pressed="false">filmes</button>
-      <button type="button" class="t-chip px-3 py-1.5" data-filter="serie" aria-pressed="false">séries</button>
+    <div class="feed-tabs" role="group" aria-label="Filtrar por tipo">
+      <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-filter="filme" aria-pressed="false">Filmes</button>
+      <button type="button" data-filter="serie" aria-pressed="false">Séries</button>
     </div>
   </header>
 
@@ -114,7 +115,13 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
       <p class="text-mid text-[13px]">nada por aqui.</p>
     ) : (
       <div data-filter-group>
-        {filmes.watchlist.map((title) => <TitleCard title={title} />)}
+        {filmes.watchlist.map((title) => (
+          <FeedPost
+            title={title}
+            collection="Minha lista"
+            addedOn={title.recommendation?.on || title.watchedOn || filmes.updated}
+          />
+        ))}
       </div>
     )}
     <p data-empty class="text-mid text-[13px]" hidden>nada com esse filtro.</p>
@@ -138,7 +145,9 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
               )}
             </div>
             <div data-filter-group>
-              {main.map((title) => <TitleCard title={title} />)}
+              {main.map((title) => (
+                <FeedPost title={title} collection="Semana" addedOn={week.weekOf} />
+              ))}
             </div>
             {family.length > 0 && (
               <div class="mt-8" data-filter-group id={`com-o-filho-${week.weekOf}`}>
@@ -146,7 +155,9 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
                   <span class="t-label" style="margin-bottom: 0">## com o filho</span>
                   <a class="t-btn" href={storyUrl('familia', week.weekOf)}>ver em stories</a>
                 </div>
-                {family.map((title) => <TitleCard title={title} />)}
+                {family.map((title) => (
+                  <FeedPost title={title} collection="Família" addedOn={week.weekOf} />
+                ))}
               </div>
             )}
             {linked.length > 0 && (
@@ -261,6 +272,65 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
       apply(tipoFromUrl(), false);
     })();
   </script>
+  <script is:inline>
+    (function () {
+      document.querySelectorAll('[data-carousel]').forEach(function (root) {
+        var track = root.querySelector('[data-track]');
+        var slides = track ? track.children : [];
+        var dots = root.querySelectorAll('[data-dot]');
+        var folio = root.querySelector('[data-folio]');
+        var prev = root.querySelector('[data-prev]');
+        var next = root.querySelector('[data-next]');
+        var index = 0;
+        var startX = 0;
+        var startY = 0;
+        var dx = 0;
+        var dragging = false;
+
+        function go(nextIndex) {
+          index = Math.max(0, Math.min(slides.length - 1, nextIndex));
+          if (track) track.style.transform = 'translateX(' + (-index * 100) + '%)';
+          dots.forEach(function (dot, i) {
+            dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+          });
+          if (folio) folio.textContent = (index + 1) + '/' + slides.length;
+          if (prev) prev.disabled = index === 0;
+          if (next) next.disabled = index === slides.length - 1;
+        }
+
+        if (prev) prev.addEventListener('click', function () { go(index - 1); });
+        if (next) next.addEventListener('click', function () { go(index + 1); });
+        dots.forEach(function (dot) {
+          dot.addEventListener('click', function () {
+            go(Number(dot.getAttribute('data-dot')));
+          });
+        });
+
+        root.addEventListener('touchstart', function (event) {
+          if (event.touches.length !== 1) return;
+          startX = event.touches[0].clientX;
+          startY = event.touches[0].clientY;
+          dx = 0;
+          dragging = true;
+        }, { passive: true });
+
+        root.addEventListener('touchmove', function (event) {
+          if (!dragging || event.touches.length !== 1) return;
+          dx = event.touches[0].clientX - startX;
+          var dy = event.touches[0].clientY - startY;
+          if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) event.preventDefault();
+        }, { passive: false });
+
+        root.addEventListener('touchend', function () {
+          if (!dragging) return;
+          if (Math.abs(dx) > 42) go(index + (dx < 0 ? 1 : -1));
+          dragging = false;
+        });
+
+        go(0);
+      });
+    })();
+  </script>
 </Layout>
 
 <style is:global>
@@ -345,19 +415,328 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
     font-size: 13px;
     font-weight: 600;
     line-height: 1.2;
-    color: #fff;
+    color: #111;
     text-align: center;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .story-bubble:hover .story-label { color: #fff; }
+  .story-bubble:hover .story-label { color: #111; }
+
+  @font-face {
+    font-family: "IBM Plex Sans";
+    src: url("/fonts/plex-sans-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "IBM Plex Sans";
+    src: url("/fonts/plex-sans-600.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Newsreader";
+    src: url("/fonts/newsreader-500.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  html[data-variant="feed"],
+  html[data-variant="feed"] body {
+    background: #fff;
+    color: #111;
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  html[data-variant="feed"] .t-header {
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom-color: #ececef;
+  }
+
+  html[data-variant="feed"] .t-logo,
+  html[data-variant="feed"] .t-logo .prompt,
+  html[data-variant="feed"] .t-h1,
+  html[data-variant="feed"] .t-footer,
+  html[data-variant="feed"] .t-footer a {
+    color: #111;
+    font-family: inherit;
+  }
+
+  html[data-variant="feed"] .t-nav-link,
+  html[data-variant="feed"] .t-sub,
+  html[data-variant="feed"] #filmes-counts {
+    color: #6e6e76;
+    font-family: inherit;
+  }
+
+  html[data-variant="feed"] main.t-main {
+    max-width: 520px;
+    padding-top: 1.25rem;
+  }
+
+  html[data-variant="feed"] .t-section { border-color: #ececef; }
+
+  .feed-tabs {
+    display: flex;
+    gap: 18px;
+    margin-top: 16px;
+    border-bottom: 1px solid #ececef;
+  }
+
+  .feed-tabs button {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 8px 0 10px;
+    font: 600 15px/1.2 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    color: #6e6e76;
+    cursor: pointer;
+  }
 
   html:not([data-tipo]) [data-filter="todos"],
   html[data-tipo="filme"] [data-filter="filme"],
   html[data-tipo="serie"] [data-filter="serie"] {
-    color: var(--color-amber);
-    border-color: color-mix(in oklab, var(--color-amber) 40%, transparent);
+    color: #111;
+    box-shadow: inset 0 -2px 0 #111;
+  }
+
+  html[data-variant="feed"] .t-label,
+  html[data-variant="feed"] [data-week-label] {
+    color: #111;
+    font-family: inherit;
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  html[data-variant="feed"] .t-btn {
+    color: #111;
+    border-color: #dedee3;
+    font-family: inherit;
+    border-radius: 999px;
+  }
+
+  .post {
+    padding: 18px 0 22px;
+    border-bottom: 1px solid #ececef;
+  }
+
+  .post-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .post-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-family: Newsreader, Georgia, serif;
+    font-size: 17px;
+    font-weight: 600;
+    flex: none;
+  }
+
+  .post-who { min-width: 0; line-height: 1.25; }
+  .post-who strong { font-size: 15px; font-weight: 600; }
+  .post-who p {
+    margin: 1px 0 0;
+    color: #6e6e76;
+    font-size: 12.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .post-hook {
+    margin: 12px 0 10px;
+    font-family: Newsreader, Georgia, serif;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: #111;
+  }
+
+  .post-hook span {
+    display: block;
+    margin-top: 4px;
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #6e6e76;
+  }
+
+  .carousel {
+    position: relative;
+    overflow: hidden;
+    background: #3a0a15;
+    border-radius: 0;
+    aspect-ratio: 4 / 5;
+    touch-action: pan-y;
+  }
+
+  @media (min-width: 720px) {
+    .carousel { border-radius: 10px; }
+  }
+
+  .carousel-track {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    height: 100%;
+    transition: transform 280ms ease;
+  }
+
+  .slide {
+    flex: 0 0 100%;
+    height: 100%;
+    min-width: 0;
+    position: relative;
+  }
+
+  .slide-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  .slide-copy {
+    box-sizing: border-box;
+    padding: 46px 22px 22px;
+    color: #f4ebe9;
+    background:
+      radial-gradient(120% 80% at 80% 0%, rgba(255, 179, 160, 0.18), transparent 55%),
+      #3a0a15;
+    overflow: auto;
+  }
+
+  .slide-kicker {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(58, 10, 21, 0.55);
+    border: 1px solid rgba(255, 179, 160, 0.45);
+    color: #ffb3a0;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .slide-copy h3 {
+    margin: 0 0 10px;
+    font-family: Newsreader, Georgia, serif;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .slide-copy p,
+  .slide-copy li {
+    margin: 0 0 8px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .slide-copy ol,
+  .slide-facts {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+
+  .slide-note { color: #ffb3a0; }
+  .slide-copy a { color: #ffb3a0; }
+
+  .carousel-dots {
+    position: absolute;
+    z-index: 2;
+    top: 10px;
+    left: 12px;
+    right: 54px;
+    display: flex;
+    gap: 4px;
+  }
+
+  .carousel-dots button {
+    flex: 1;
+    height: 3px;
+    border: 0;
+    padding: 0;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.35);
+  }
+
+  .carousel-dots button[aria-current="true"] { background: #fff; }
+
+  .carousel-folio {
+    position: absolute;
+    z-index: 2;
+    top: 4px;
+    right: 12px;
+    margin: 0;
+    color: #fff;
+    font-family: Newsreader, Georgia, serif;
+    font-size: 13px;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  }
+
+  .carousel-arrow {
+    display: none;
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    width: 32px;
+    height: 32px;
+    margin-top: -16px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: #111;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .carousel-arrow.prev { left: 10px; }
+  .carousel-arrow.next { right: 10px; }
+  .carousel-arrow:disabled { opacity: 0.35; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .carousel-arrow { display: grid; place-items: center; }
+  }
+
+  .post-meta,
+  .post-caption,
+  .post-time { margin: 0; }
+
+  .post-meta {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #111;
+  }
+
+  .post-caption {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .post-time {
+    display: block;
+    margin-top: 8px;
+    color: #6e6e76;
+    font-size: 12px;
   }
 </style>
