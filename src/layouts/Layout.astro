@@ -22,6 +22,148 @@ const pageTitle = title === siteTitle ? siteTitle : `${title} · ${siteTitle}`;
       <slot />
     ) : (
     <>
+    <div id="ptr" class="ptr" aria-hidden="true">
+      <div class="ptr-dial">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 12a8 8 0 1 1-2.3-5.7" />
+          <path d="M20 4v5h-5" />
+        </svg>
+      </div>
+    </div>
+    <script is:inline>
+      (function () {
+        var root = document.getElementById('ptr');
+        var dial = root && root.querySelector('.ptr-dial');
+        if (!root || !dial || !('ontouchstart' in window)) return;
+        if (document.querySelector('.stories-stage')) return;
+
+        var url = new URL(location.href);
+        if (url.searchParams.has('_')) {
+          url.searchParams.delete('_');
+          history.replaceState(null, '', url.pathname + url.search + url.hash);
+        }
+
+        var THRESHOLD = 70;
+        var tracking = false;
+        var pulling = false;
+        var startX = 0;
+        var startY = 0;
+        var travel = 0;
+        var ready = false;
+
+        function resist(dy) {
+          return Math.min(130, dy * 0.85);
+        }
+
+        function paint(distance, snapping) {
+          root.classList.toggle('is-snap', !!snapping);
+          root.classList.toggle('is-dragging', distance > 0 && !root.classList.contains('is-refreshing'));
+          root.classList.toggle('is-ready', ready && !root.classList.contains('is-refreshing'));
+          root.style.transform = 'translateY(' + Math.round(distance) + 'px)';
+          root.style.opacity = distance > 6 ? '1' : '0';
+          dial.style.transform = 'rotate(' + Math.min(180, (distance / THRESHOLD) * 180) + 'deg)';
+        }
+
+        function reset() {
+          tracking = false;
+          pulling = false;
+          travel = 0;
+          ready = false;
+          document.removeEventListener('touchmove', onMove);
+          document.removeEventListener('touchend', onEnd);
+          document.removeEventListener('touchcancel', onEnd);
+        }
+
+        function snapBack() {
+          root.classList.add('is-snap');
+          root.classList.remove('is-dragging', 'is-ready');
+          root.style.transform = 'translateY(-36px)';
+          root.style.opacity = '0';
+          dial.style.transform = 'rotate(0deg)';
+        }
+
+        function onMove(event) {
+          if (!tracking) return;
+          if (event.touches.length !== 1) {
+            reset();
+            snapBack();
+            return;
+          }
+          var dx = event.touches[0].clientX - startX;
+          var dy = event.touches[0].clientY - startY;
+          if (!pulling) {
+            if (dy < 10 && Math.abs(dx) < 10) return;
+            if (dy <= 0 || Math.abs(dx) > Math.abs(dy) || window.scrollY > 0) {
+              reset();
+              return;
+            }
+            pulling = true;
+          }
+          if (window.scrollY > 0) {
+            reset();
+            snapBack();
+            return;
+          }
+          event.preventDefault();
+          travel = resist(dy);
+          ready = dy >= THRESHOLD;
+          paint(travel, false);
+        }
+
+        function reloadFresh() {
+          root.classList.add('is-refreshing');
+          root.classList.remove('is-ready');
+          dial.style.transform = '';
+          var done = Promise.resolve();
+          try {
+            if (window.caches) {
+              done = caches.keys().then(function (keys) {
+                return Promise.all(keys.map(function (key) { return caches.delete(key); }));
+              });
+            }
+            if (navigator.serviceWorker) {
+              done = Promise.all([
+                done,
+                navigator.serviceWorker.getRegistrations().then(function (regs) {
+                  return Promise.all(regs.map(function (reg) { return reg.update(); }));
+                }),
+              ]);
+            }
+          } catch (err) {
+            done = Promise.resolve();
+          }
+          var timeout = new Promise(function (resolve) { setTimeout(resolve, 400); });
+          Promise.race([done.catch(function () {}), timeout]).then(function () {
+            var next = new URL(location.href);
+            next.searchParams.set('_', String(Date.now()));
+            location.replace(next.href);
+          });
+        }
+
+        function onEnd() {
+          var shouldReload = pulling && ready;
+          reset();
+          if (shouldReload) reloadFresh();
+          else snapBack();
+        }
+
+        document.addEventListener('touchstart', function (event) {
+          if (tracking || root.classList.contains('is-refreshing')) return;
+          if (event.touches.length !== 1 || window.scrollY > 0) return;
+          var target = event.target;
+          if (target && target.closest && target.closest('.stories-stage, [data-ptr-ignore]')) return;
+          startX = event.touches[0].clientX;
+          startY = event.touches[0].clientY;
+          tracking = true;
+          pulling = false;
+          travel = 0;
+          ready = false;
+          document.addEventListener('touchmove', onMove, { passive: false });
+          document.addEventListener('touchend', onEnd);
+          document.addEventListener('touchcancel', onEnd);
+        }, { passive: true });
+      })();
+    </script>
     <header class="t-header">
       <div class="t-main flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3.5">
         <a href={withBase('/')} class="t-logo" aria-label="Home">
