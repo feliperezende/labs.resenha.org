@@ -375,6 +375,86 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
       });
     })();
   </script>
+  <script is:inline>
+    (function () {
+      var PREFIX = 'filmes:episodios:';
+
+      function read(id) {
+        try {
+          var raw = localStorage.getItem(PREFIX + id);
+          var list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list)
+            ? list.map(Number).filter(function (n) { return Number.isInteger(n) && n > 0; })
+            : [];
+        } catch (error) {
+          return [];
+        }
+      }
+
+      function write(id, list) {
+        try {
+          localStorage.setItem(PREFIX + id, JSON.stringify(list));
+        } catch (error) {
+          // localStorage may be unavailable (private mode); the buttons still toggle.
+        }
+      }
+
+      function sync(root) {
+        var id = root.getAttribute('data-title-id');
+        var total = Number(root.getAttribute('data-episode-count')) || 0;
+        if (!id || total <= 0) return;
+
+        var seen = {};
+        read(id).forEach(function (number) {
+          if (number >= 1 && number <= total) seen[number] = true;
+        });
+        var count = Object.keys(seen).length;
+
+        root.querySelectorAll('[data-episode]').forEach(function (button) {
+          var number = Number(button.getAttribute('data-episode'));
+          var on = Boolean(seen[number]);
+          button.classList.toggle('is-watched', on);
+          button.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+
+        var noun = total === 1 ? 'episódio assistido' : 'episódios assistidos';
+        var label = root.querySelector('[data-episode-progress-label]');
+        if (label) label.textContent = count + '/' + total + ' ' + noun;
+
+        var fill = root.querySelector('[data-episode-progress-fill]');
+        if (fill) fill.style.width = (count / total) * 100 + '%';
+      }
+
+      function syncAll() {
+        document.querySelectorAll('[data-episodes], [data-episode-progress]').forEach(sync);
+      }
+
+      document.addEventListener('click', function (event) {
+        var button = event.target.closest ? event.target.closest('[data-episode]') : null;
+        if (!button) return;
+        var root = button.closest('[data-episodes]');
+        if (!root) return;
+
+        var id = root.getAttribute('data-title-id');
+        var number = Number(button.getAttribute('data-episode'));
+        if (!id || !Number.isInteger(number)) return;
+
+        var watched = read(id);
+        var index = watched.indexOf(number);
+        if (index >= 0) watched.splice(index, 1);
+        else watched.push(number);
+        watched.sort(function (a, b) { return a - b; });
+        write(id, watched);
+        syncAll();
+      });
+
+      window.addEventListener('storage', function (event) {
+        if (!event.key || event.key.indexOf(PREFIX) === 0) syncAll();
+      });
+
+      syncAll();
+    })();
+  </script>
 </Layout>
 
 <style is:global>
@@ -750,6 +830,66 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
 
   .slide-note { color: #ffb3a0; }
   .slide-copy a { color: #ffb3a0; }
+
+  .episode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: 6px;
+    margin: 14px 0 12px;
+  }
+
+  .episode {
+    appearance: none;
+    padding: 8px 0;
+    border: 1px solid rgba(255, 179, 160, 0.35);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #f4ebe9;
+    font: 600 13px/1 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .episode:hover { border-color: #ffb3a0; }
+
+  .episode:focus-visible {
+    outline: 2px solid #fbbf24;
+    outline-offset: 2px;
+  }
+
+  .episode.is-watched {
+    background: #4ade80;
+    border-color: #4ade80;
+    color: #0a0a0a;
+  }
+
+  .episode-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 0;
+    color: #a8a8a8;
+    font-size: 12px;
+  }
+
+  .episode-progress-track {
+    display: block;
+    flex: 1;
+    max-width: 120px;
+    height: 3px;
+    border-radius: 99px;
+    background: #1f1f1f;
+    overflow: hidden;
+  }
+
+  .episode-progress-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: #4ade80;
+    transition: width 200ms ease;
+  }
 
   .carousel-dots {
     position: absolute;

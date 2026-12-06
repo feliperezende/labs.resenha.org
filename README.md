@@ -89,6 +89,14 @@ A title:
 | `alsoWeeks` | no | dates (`YYYY-MM-DD`) when an entry already on the page is also a pick that week. The card is tagged and not copied |
 | `aka` | no | other titles in circulation |
 
+### Episódios assistidos
+
+Séries com `episodes` ganham um marcador de progresso no card e um slide
+"Episódios" no carrossel. Tocar num episódio marca ou desmarca como assistido.
+O estado fica no `localStorage` do navegador, na chave
+`filmes:episodios:<id>`; não altera `filmes.json` nem sincroniza entre
+dispositivos.
+
 `npm run enrich` fills empty metadata for ids already in the file. It reads
 the IMDb suggestion API (official title and poster) and Cinemeta for plot,
 cast, runtime and a cached rating. A Cinemeta row is kept only when its name

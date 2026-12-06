@@ -38,7 +38,10 @@ const people = [
 ].filter(Boolean);
 const why = [badge, sticker, title.reason].filter(Boolean).join(' · ');
 const showWhy = Boolean(title.reason || badge || sticker);
-const slideCount = isVideo ? 4 : 4 + (showWhy ? 1 : 0);
+const episodeCount = title.type === 'series' ? title.episodes ?? 0 : 0;
+const hasEpisodes = episodeCount > 0;
+const episodeNoun = episodeCount === 1 ? 'episódio assistido' : 'episódios assistidos';
+const slideCount = isVideo ? 4 : 4 + (showWhy ? 1 : 0) + (hasEpisodes ? 1 : 0);
 const caption =
   title.synopsisPt.length > 180 ? `${title.synopsisPt.slice(0, 177).replace(/\s+\S*$/, '')}…` : title.synopsisPt;
 
@@ -152,12 +155,51 @@ const palette = palettes[[...service].reduce((sum, char) => sum + char.charCodeA
           {sticker && <p class="slide-note">{sticker}</p>}
         </section>
       )}
+      {hasEpisodes && (
+        <section
+          class="slide slide-copy slide-episodes"
+          data-episodes
+          data-title-id={title.id}
+          data-episode-count={episodeCount}
+        >
+          <p class="slide-kicker">Episódios</p>
+          <h3>marcar assistidos</h3>
+          <p class="slide-note" data-episode-progress-label>0/{episodeCount} {episodeNoun}</p>
+          <div class="episode-grid">
+            {Array.from({ length: episodeCount }, (_, index) => (
+              <button
+                type="button"
+                class="episode"
+                data-episode={index + 1}
+                aria-pressed="false"
+                aria-label={`Episódio ${index + 1}`}
+              >
+                {index + 1}
+              </button>
+            ))}
+          </div>
+          <p class="slide-note">toque para marcar. fica salvo neste navegador.</p>
+        </section>
+      )}
         </>
       )}
     </div>
   </div>
 
   <p class="post-meta"><strong>{slideCount} slides</strong>{runtime ? ` · ${runtime}` : ''}</p>
+  {hasEpisodes && (
+    <p
+      class="episode-progress"
+      data-episode-progress
+      data-title-id={title.id}
+      data-episode-count={episodeCount}
+    >
+      <span class="episode-progress-label" data-episode-progress-label>0/{episodeCount} {episodeNoun}</span>
+      <span class="episode-progress-track" aria-hidden="true">
+        <span class="episode-progress-fill" data-episode-progress-fill></span>
+      </span>
+    </p>
+  )}
   <p class="post-caption"><strong>{service}</strong> {caption}</p>
   <time class="post-time" datetime={addedOn}>{relativeWhen(addedOn)}</time>
 </article>
