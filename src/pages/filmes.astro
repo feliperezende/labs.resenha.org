@@ -415,14 +415,14 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
     font-size: 13px;
     font-weight: 600;
     line-height: 1.2;
-    color: #111;
+    color: #f5f5f5;
     text-align: center;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .story-bubble:hover .story-label { color: #111; }
+  .story-bubble:hover .story-label { color: #f5f5f5; }
 
   @font-face {
     font-family: "IBM Plex Sans";
@@ -448,29 +448,24 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
 
   html[data-variant="feed"],
   html[data-variant="feed"] body {
-    background: #fff;
-    color: #111;
+    background: #0a0a0a;
+    color: #f5f5f5;
     font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   }
 
   html[data-variant="feed"] .t-header {
-    background: rgba(255, 255, 255, 0.92);
-    border-bottom-color: #ececef;
+    background: rgba(10, 10, 10, 0.92);
+    border-bottom-color: #1f1f1f;
   }
 
   html[data-variant="feed"] .t-logo,
-  html[data-variant="feed"] .t-logo .prompt,
-  html[data-variant="feed"] .t-h1,
-  html[data-variant="feed"] .t-footer,
-  html[data-variant="feed"] .t-footer a {
-    color: #111;
+  html[data-variant="feed"] .t-h1 {
+    color: #f5f5f5;
     font-family: inherit;
   }
 
-  html[data-variant="feed"] .t-nav-link,
   html[data-variant="feed"] .t-sub,
   html[data-variant="feed"] #filmes-counts {
-    color: #6e6e76;
     font-family: inherit;
   }
 
@@ -479,13 +474,11 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
     padding-top: 1.25rem;
   }
 
-  html[data-variant="feed"] .t-section { border-color: #ececef; }
-
   .feed-tabs {
     display: flex;
     gap: 18px;
     margin-top: 16px;
-    border-bottom: 1px solid #ececef;
+    border-bottom: 1px solid #1f1f1f;
   }
 
   .feed-tabs button {
@@ -494,20 +487,20 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
     border: 0;
     padding: 8px 0 10px;
     font: 600 15px/1.2 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-    color: #6e6e76;
+    color: #a8a8a8;
     cursor: pointer;
   }
 
   html:not([data-tipo]) [data-filter="todos"],
   html[data-tipo="filme"] [data-filter="filme"],
   html[data-tipo="serie"] [data-filter="serie"] {
-    color: #111;
-    box-shadow: inset 0 -2px 0 #111;
+    color: #f5f5f5;
+    box-shadow: inset 0 -2px 0 #f5f5f5;
   }
 
   html[data-variant="feed"] .t-label,
   html[data-variant="feed"] [data-week-label] {
-    color: #111;
+    color: #f5f5f5;
     font-family: inherit;
     letter-spacing: 0;
     text-transform: none;
@@ -516,15 +509,13 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
   }
 
   html[data-variant="feed"] .t-btn {
-    color: #111;
-    border-color: #dedee3;
     font-family: inherit;
     border-radius: 999px;
   }
 
   .post {
     padding: 18px 0 22px;
-    border-bottom: 1px solid #ececef;
+    border-bottom: 1px solid #1f1f1f;
   }
 
   .post-author {
@@ -549,7 +540,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
   .post-who strong { font-size: 15px; font-weight: 600; }
   .post-who p {
     margin: 1px 0 0;
-    color: #6e6e76;
+    color: #a8a8a8;
     font-size: 12.5px;
     white-space: nowrap;
     overflow: hidden;
@@ -563,7 +554,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
     font-weight: 500;
     line-height: 1.12;
     letter-spacing: -0.02em;
-    color: #111;
+    color: #f5f5f5;
   }
 
   .post-hook span {
@@ -573,13 +564,13 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
     font-size: 13px;
     font-weight: 400;
     letter-spacing: 0;
-    color: #6e6e76;
+    color: #a8a8a8;
   }
 
   .carousel {
     position: relative;
     overflow: hidden;
-    background: #3a0a15;
+    background: #0f0f0f;
     border-radius: 0;
     aspect-ratio: 4 / 5;
     touch-action: pan-y;
@@ -724,7 +715,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
   .post-meta {
     margin-top: 10px;
     font-size: 14px;
-    color: #111;
+    color: #f5f5f5;
   }
 
   .post-caption {
@@ -736,7 +727,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
   .post-time {
     display: block;
     margin-top: 8px;
-    color: #6e6e76;
+    color: #6e6e6e;
     font-size: 12px;
   }
 </style>
