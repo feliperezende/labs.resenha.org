@@ -204,6 +204,10 @@
       "type": "series",
       "seasons": 2,
       "episodes": 16,
+      "seasonEpisodes": [
+        8,
+        8
+      ],
       "titlePt": "Paradise",
       "titleOriginal": "Paradise",
       "year": "2025–",
@@ -285,6 +289,10 @@
       "type": "series",
       "seasons": 2,
       "episodes": 12,
+      "seasonEpisodes": [
+        6,
+        6
+      ],
       "titlePt": "The Rehearsal",
       "titleOriginal": "The Rehearsal",
       "year": "2022–",
@@ -327,6 +335,9 @@
           "type": "series",
           "seasons": 1,
           "episodes": 3,
+          "seasonEpisodes": [
+            3
+          ],
           "titlePt": "O Garoto Que Roubou Bilhões?",
           "titleOriginal": "The Boy Who Stole Billions?",
           "year": 2026,
@@ -364,6 +375,11 @@
           "type": "series",
           "seasons": 3,
           "episodes": 16,
+          "seasonEpisodes": [
+            6,
+            5,
+            5
+          ],
           "titlePt": "A Hora do Diabo",
           "titleOriginal": "The Devil's Hour",
           "year": "2022–",
@@ -777,6 +793,9 @@
           "type": "series",
           "seasons": 1,
           "episodes": 10,
+          "seasonEpisodes": [
+            10
+          ],
           "titlePt": "Noturno",
           "titleOriginal": "Nocturne",
           "year": 2026,
@@ -884,6 +903,9 @@
           "type": "series",
           "seasons": 1,
           "episodes": 3,
+          "seasonEpisodes": [
+            3
+          ],
           "titlePt": "O Crime de Pazos",
           "titleOriginal": "El crimen de Pazos",
           "aka": [
@@ -928,6 +950,9 @@
           "type": "series",
           "seasons": 1,
           "episodes": 3,
+          "seasonEpisodes": [
+            3
+          ],
           "titlePt": "Vida Interrompida: O Caso Natalee Holloway",
           "titleOriginal": "Taken: Natalee Holloway",
           "year": 2026,
@@ -1007,6 +1032,9 @@
           "type": "series",
           "seasons": 1,
           "episodes": 8,
+          "seasonEpisodes": [
+            8
+          ],
           "titlePt": "Blade Runner 2099",
           "titleOriginal": "Blade Runner 2099",
           "year": 2026,
@@ -1042,6 +1070,11 @@
           "kind": "series",
           "type": "series",
           "seasons": 2,
+          "episodes": 12,
+          "seasonEpisodes": [
+            6,
+            6
+          ],
           "titlePt": "Cidade de Deus: A Luta Não Para",
           "titleOriginal": "City of God: The Fight Rages On",
           "year": "2024–",
@@ -1154,6 +1187,10 @@
           "type": "series",
           "seasons": 2,
           "episodes": 20,
+          "seasonEpisodes": [
+            10,
+            10
+          ],
           "titlePt": "Terra de Bandidos",
           "titleOriginal": "MobLand",
           "aka": [
@@ -1191,6 +1228,12 @@
           "type": "series",
           "seasons": 4,
           "episodes": 39,
+          "seasonEpisodes": [
+            10,
+            9,
+            10,
+            10
+          ],
           "titlePt": "Yellowjackets",
           "titleOriginal": "Yellowjackets",
           "year": "2021–",
@@ -1225,6 +1268,9 @@
           "type": "series",
           "seasons": 1,
           "episodes": 3,
+          "seasonEpisodes": [
+            3
+          ],
           "titlePt": "Os Julgamentos de Karen Read",
           "titleOriginal": "The Trials of Karen Read",
           "year": 2026,
@@ -1265,6 +1311,12 @@
           "type": "series",
           "seasons": 4,
           "episodes": 40,
+          "seasonEpisodes": [
+            10,
+            10,
+            10,
+            10
+          ],
           "titlePt": "From: A Origem do Mal",
           "titleOriginal": "From",
           "year": "2022–",
@@ -1298,6 +1350,9 @@
           "type": "series",
           "seasons": 1,
           "episodes": 8,
+          "seasonEpisodes": [
+            8
+          ],
           "titlePt": "Pinguim",
           "titleOriginal": "The Penguin",
           "year": 2024,
@@ -1331,6 +1386,14 @@
           "type": "series",
           "seasons": 6,
           "episodes": 36,
+          "seasonEpisodes": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
           "titlePt": "Slow Horses",
           "titleOriginal": "Slow Horses",
           "year": "2022–",
@@ -1364,6 +1427,10 @@
           "type": "series",
           "seasons": 2,
           "episodes": 12,
+          "seasonEpisodes": [
+            6,
+            6
+          ],
           "titlePt": "Black Doves",
           "titleOriginal": "Black Doves",
           "year": "2024–",
@@ -1396,6 +1463,9 @@
           "type": "series",
           "seasons": 1,
           "episodes": 8,
+          "seasonEpisodes": [
+            8
+          ],
           "titlePt": "Crystal Lake",
           "titleOriginal": "Crystal Lake",
           "year": "2026–",

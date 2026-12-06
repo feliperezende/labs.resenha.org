@@ -43,6 +43,8 @@ export interface TitleEntry {
   seasons?: number | null;
   /** Episode count for the run, when the full order is known. */
   episodes?: number | null;
+  /** Episode count per season, in season order. e.g. [6, 6] for two seasons. */
+  seasonEpisodes?: number[] | null;
   titlePt: string;
   titleOriginal: string;
   /** Release year. A trailing en dash marks a series still running: "2025–". */
@@ -366,6 +368,19 @@ export function assertFilmes(data: FilmesData): void {
       }
       if (title.runtimeMinutes == null && !title.runtimeLabel) {
         throw new Error(`filmes.json: duração do episódio ausente em ${title.id}`);
+      }
+      if (title.seasonEpisodes != null) {
+        if (
+          !Array.isArray(title.seasonEpisodes) ||
+          title.seasonEpisodes.length !== title.seasons ||
+          title.seasonEpisodes.some((count) => !Number.isInteger(count) || count < 1)
+        ) {
+          throw new Error(`filmes.json: seasonEpisodes inválido em ${title.id}`);
+        }
+        const total = title.seasonEpisodes.reduce((sum, count) => sum + count, 0);
+        if (title.episodes != null && total !== title.episodes) {
+          throw new Error(`filmes.json: seasonEpisodes não soma episodes em ${title.id}`);
+        }
       }
     }
     if (!title.titlePt || !title.synopsisPt) {

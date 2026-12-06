@@ -39,8 +39,18 @@ const people = [
 const why = [badge, sticker, title.reason].filter(Boolean).join(' · ');
 const showWhy = Boolean(title.reason || badge || sticker);
 const episodeCount = title.type === 'series' ? title.episodes ?? 0 : 0;
-const hasEpisodes = episodeCount > 0;
-const episodeNoun = episodeCount === 1 ? 'episódio assistido' : 'episódios assistidos';
+const seasonEpisodes =
+  title.type === 'series'
+    ? title.seasonEpisodes?.length
+      ? title.seasonEpisodes
+      : episodeCount > 0
+        ? [episodeCount]
+        : []
+    : [];
+const episodeTotal = seasonEpisodes.reduce((sum, count) => sum + count, 0);
+const hasEpisodes = episodeTotal > 0;
+const episodeNoun = episodeTotal === 1 ? 'episódio assistido' : 'episódios assistidos';
+const seasonEpisodesAttr = seasonEpisodes.join(',');
 const slideCount = isVideo ? 4 : 4 + (showWhy ? 1 : 0) + (hasEpisodes ? 1 : 0);
 const caption =
   title.synopsisPt.length > 180 ? `${title.synopsisPt.slice(0, 177).replace(/\s+\S*$/, '')}…` : title.synopsisPt;
@@ -160,22 +170,30 @@ const palette = palettes[[...service].reduce((sum, char) => sum + char.charCodeA
           class="slide slide-copy slide-episodes"
           data-episodes
           data-title-id={title.id}
-          data-episode-count={episodeCount}
+          data-season-episodes={seasonEpisodesAttr}
         >
           <p class="slide-kicker">Episódios</p>
           <h3>marcar assistidos</h3>
-          <p class="slide-note" data-episode-progress-label>0/{episodeCount} {episodeNoun}</p>
-          <div class="episode-grid">
-            {Array.from({ length: episodeCount }, (_, index) => (
-              <button
-                type="button"
-                class="episode"
-                data-episode={index + 1}
-                aria-pressed="false"
-                aria-label={`Episódio ${index + 1}`}
-              >
-                {index + 1}
-              </button>
+          <p class="slide-note" data-episode-progress-label>0/{episodeTotal} {episodeNoun}</p>
+          <div class="episode-seasons">
+            {seasonEpisodes.map((count, seasonIndex) => (
+              <section class="episode-season">
+                <p class="episode-season-label">temporada {seasonIndex + 1}</p>
+                <div class="episode-grid">
+                  {Array.from({ length: count }, (_, index) => (
+                    <button
+                      type="button"
+                      class="episode"
+                      data-season={seasonIndex + 1}
+                      data-episode={index + 1}
+                      aria-pressed="false"
+                      aria-label={`Temporada ${seasonIndex + 1}, episódio ${index + 1}`}
+                    >
+                      {index + 1}
+                    </button>
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
           <p class="slide-note">toque para marcar. fica salvo neste navegador.</p>
@@ -192,9 +210,9 @@ const palette = palettes[[...service].reduce((sum, char) => sum + char.charCodeA
       class="episode-progress"
       data-episode-progress
       data-title-id={title.id}
-      data-episode-count={episodeCount}
+      data-season-episodes={seasonEpisodesAttr}
     >
-      <span class="episode-progress-label" data-episode-progress-label>0/{episodeCount} {episodeNoun}</span>
+      <span class="episode-progress-label" data-episode-progress-label>0/{episodeTotal} {episodeNoun}</span>
       <span class="episode-progress-track" aria-hidden="true">
         <span class="episode-progress-fill" data-episode-progress-fill></span>
       </span>

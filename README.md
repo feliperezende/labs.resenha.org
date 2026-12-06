@@ -62,6 +62,7 @@ A title:
 | `type` | yes | `movie`, `series`, or `video`. Drives the filter. A feature documentary or a one-off special is `movie`; a miniseries or docuseries is `series`. Videos live in the top-level `videos` array and are not looked up on IMDb |
 | `seasons` | series | season count, integer ≥ 1. The card shows this instead of a movie runtime |
 | `episodes` | no | episode count when the full order is known |
+| `seasonEpisodes` | no | episode count per season, in season order, e.g. `[6, 6]`. Must sum to `episodes` and match `seasons` |
 | `titlePt` | yes | name shown on the card |
 | `titleOriginal` | yes | hidden when it matches `titlePt` |
 | `year` | yes | number, or `"2025–"` while a series is still running |
@@ -92,10 +93,11 @@ A title:
 ### Episódios assistidos
 
 Séries com `episodes` ganham um marcador de progresso no card e um slide
-"Episódios" no carrossel. Tocar num episódio marca ou desmarca como assistido.
-O estado fica no `localStorage` do navegador, na chave
-`filmes:episodios:<id>`; não altera `filmes.json` nem sincroniza entre
-dispositivos.
+"Episódios" no carrossel, agrupado por temporada quando `seasonEpisodes`
+existe. Tocar num episódio marca ou desmarca como assistido. O estado fica no
+`localStorage` do navegador, na chave `filmes:episodios:<id>`, no formato
+`["1:1", "2:5"]` (temporada:episódio); não altera `filmes.json` nem
+sincroniza entre dispositivos.
 
 `npm run enrich` fills empty metadata for ids already in the file. It reads
 the IMDb suggestion API (official title and poster) and Cinemeta for plot,

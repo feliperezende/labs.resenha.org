@@ -379,50 +379,102 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
     (function () {
       var PREFIX = 'filmes:episodios:';
 
-      function read(id) {
+      function seasonList(root) {
+        var raw = root.getAttribute('data-season-episodes') || '';
+        var list = raw
+          .split(',')
+          .map(Number)
+          .filter(function (count) { return Number.isInteger(count) && count > 0; });
+        if (list.length) return list;
+        var total = Number(root.getAttribute('data-episode-count')) || 0;
+        return total > 0 ? [total] : [];
+      }
+
+      function episodeKey(season, episode) {
+        return season + ':' + episode;
+      }
+
+      function validKey(key, seasons) {
+        var match = /^(\d+):(\d+)$/.exec(String(key));
+        if (!match) return null;
+        var season = Number(match[1]);
+        var episode = Number(match[2]);
+        if (season < 1 || season > seasons.length) return null;
+        if (episode < 1 || episode > seasons[season - 1]) return null;
+        return episodeKey(season, episode);
+      }
+
+      // Older saves used a flat number (1..total). Turn it into season:episode.
+      function flatKey(number, seasons) {
+        var remaining = number;
+        for (var index = 0; index < seasons.length; index += 1) {
+          if (remaining <= seasons[index]) return episodeKey(index + 1, remaining);
+          remaining -= seasons[index];
+        }
+        return null;
+      }
+
+      function read(id, seasons) {
         try {
           var raw = localStorage.getItem(PREFIX + id);
           var list = raw ? JSON.parse(raw) : [];
-          return Array.isArray(list)
-            ? list.map(Number).filter(function (n) { return Number.isInteger(n) && n > 0; })
-            : [];
+          if (!Array.isArray(list)) return [];
+          var keys = [];
+          list.forEach(function (item) {
+            var key = null;
+            if (typeof item === 'number' && Number.isInteger(item) && item > 0) {
+              key = flatKey(item, seasons);
+            } else if (typeof item === 'string') {
+              key = validKey(item, seasons);
+            } else if (item && typeof item === 'object') {
+              key = validKey(episodeKey(Number(item.season), Number(item.episode)), seasons);
+            }
+            if (key && keys.indexOf(key) < 0) keys.push(key);
+          });
+          return keys;
         } catch (error) {
           return [];
         }
       }
 
-      function write(id, list) {
+      function write(id, keys) {
         try {
-          localStorage.setItem(PREFIX + id, JSON.stringify(list));
+          localStorage.setItem(PREFIX + id, JSON.stringify(keys));
         } catch (error) {
           // localStorage may be unavailable (private mode); the buttons still toggle.
         }
       }
 
+      function compareKeys(a, b) {
+        var left = a.split(':').map(Number);
+        var right = b.split(':').map(Number);
+        return left[0] - right[0] || left[1] - right[1];
+      }
+
       function sync(root) {
         var id = root.getAttribute('data-title-id');
-        var total = Number(root.getAttribute('data-episode-count')) || 0;
+        var seasons = seasonList(root);
+        var total = seasons.reduce(function (sum, count) { return sum + count; }, 0);
         if (!id || total <= 0) return;
 
+        var watched = read(id, seasons);
         var seen = {};
-        read(id).forEach(function (number) {
-          if (number >= 1 && number <= total) seen[number] = true;
-        });
-        var count = Object.keys(seen).length;
+        watched.forEach(function (key) { seen[key] = true; });
 
         root.querySelectorAll('[data-episode]').forEach(function (button) {
-          var number = Number(button.getAttribute('data-episode'));
-          var on = Boolean(seen[number]);
+          var season = Number(button.getAttribute('data-season')) || 1;
+          var episode = Number(button.getAttribute('data-episode'));
+          var on = Boolean(seen[episodeKey(season, episode)]);
           button.classList.toggle('is-watched', on);
           button.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
 
         var noun = total === 1 ? 'episódio assistido' : 'episódios assistidos';
         var label = root.querySelector('[data-episode-progress-label]');
-        if (label) label.textContent = count + '/' + total + ' ' + noun;
+        if (label) label.textContent = watched.length + '/' + total + ' ' + noun;
 
         var fill = root.querySelector('[data-episode-progress-fill]');
-        if (fill) fill.style.width = (count / total) * 100 + '%';
+        if (fill) fill.style.width = (watched.length / total) * 100 + '%';
       }
 
       function syncAll() {
@@ -436,14 +488,17 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
         if (!root) return;
 
         var id = root.getAttribute('data-title-id');
-        var number = Number(button.getAttribute('data-episode'));
-        if (!id || !Number.isInteger(number)) return;
+        var seasons = seasonList(root);
+        var season = Number(button.getAttribute('data-season')) || 1;
+        var episode = Number(button.getAttribute('data-episode'));
+        var key = validKey(episodeKey(season, episode), seasons);
+        if (!id || !key) return;
 
-        var watched = read(id);
-        var index = watched.indexOf(number);
+        var watched = read(id, seasons);
+        var index = watched.indexOf(key);
         if (index >= 0) watched.splice(index, 1);
-        else watched.push(number);
-        watched.sort(function (a, b) { return a - b; });
+        else watched.push(key);
+        watched.sort(compareKeys);
         write(id, watched);
         syncAll();
       });
@@ -831,11 +886,30 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
   .slide-note { color: #ffb3a0; }
   .slide-copy a { color: #ffb3a0; }
 
+  .episode-seasons {
+    margin: 14px 0 12px;
+  }
+
+  .episode-season + .episode-season {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 179, 160, 0.18);
+  }
+
+  .episode-season-label {
+    margin: 0 0 6px;
+    color: #ffb3a0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
   .episode-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
     gap: 6px;
-    margin: 14px 0 12px;
+    margin: 0;
   }
 
   .episode {
