@@ -9,10 +9,11 @@ export type TitleKind =
   | 'miniseries'
   | 'documentary'
   | 'docuseries'
-  | 'special';
+  | 'special'
+  | 'video';
 
-/** Coarse type used by the Todos / Filmes / Séries filter. */
-export type MediaType = 'movie' | 'series';
+/** Coarse type used by the Todos / Filmes / Séries / Vídeos filter. */
+export type MediaType = 'movie' | 'series' | 'video';
 
 export type WatchStatus = 'to-watch' | 'watched';
 export type WhereKind = 'stream' | 'theatrical' | 'buy';
@@ -36,7 +37,7 @@ export interface Recommendation {
 export interface TitleEntry {
   id: string;
   kind: TitleKind;
-  /** `movie` or `series`. Documentaries and one-off specials are movies. */
+  /** `movie`, `series`, or `video`. Documentaries and one-off specials are movies. */
   type: MediaType;
   /** Season count. Required when type is series. */
   seasons?: number | null;
@@ -46,7 +47,8 @@ export interface TitleEntry {
   titleOriginal: string;
   /** Release year. A trailing en dash marks a series still running: "2025–". */
   year: number | string;
-  imdbId: string;
+  /** Required for movies and series. Videos use youtubeId instead. */
+  imdbId?: string;
   /** Null when IMDb has no score yet. Never invent one. */
   imdbRating?: number | null;
   /** Display label as published, already in pt-BR. e.g. "17 mil", "779". */
@@ -99,6 +101,18 @@ export interface TitleEntry {
   alsoWeeks?: string[] | null;
   /** Other titles in circulation, shown under the main one. */
   aka?: string[];
+  /** YouTube id, e.g. vwCx2FraWYg. Required when type is video. */
+  youtubeId?: string | null;
+  /** Watch URL. Required when type is video. */
+  videoUrl?: string | null;
+  /** Person talking. */
+  speaker?: string | null;
+  /** Channel or event, when it is not the speaker. */
+  channel?: string | null;
+  /** Who pointed at it, with a link. Shown as "via {by}". */
+  via?: { by: string; url: string; on?: string | null } | null;
+  /** When the video was added to the page. YYYY-MM-DD. */
+  addedAt?: string | null;
 }
 
 export interface Week {
@@ -112,6 +126,8 @@ export interface FilmesData {
   taste: string;
   watchlist: TitleEntry[];
   weeks: Week[];
+  /** YouTube talks and other videos. Not looked up on IMDb. */
+  videos?: TitleEntry[];
 }
 
 const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -176,6 +192,16 @@ export function posterSrc(title: TitleEntry): string {
   if (title.poster) {
     if (/^https?:\/\//.test(title.poster)) return title.poster;
     return withBase(title.poster);
+  }
+  if (title.type === 'video' && title.youtubeId) {
+    const videoFile = join(process.cwd(), 'public', 'filmes', `yt-${title.youtubeId}.jpg`);
+    if (!existsSync(videoFile)) {
+      throw new Error(
+        `Miniatura ausente para ${title.youtubeId} (${title.titlePt}). ` +
+          `Salve em public/filmes/yt-${title.youtubeId}.jpg.`,
+      );
+    }
+    return withBase(`/filmes/yt-${title.youtubeId}.jpg`);
   }
   const file = join(process.cwd(), 'public', 'filmes', `${title.imdbId}.jpg`);
   if (!existsSync(file)) {
@@ -307,20 +333,32 @@ export function watchlistStories(data: FilmesData): TitleEntry[] {
   return withoutDexter(data.watchlist);
 }
 
+export function allVideos(data: FilmesData): TitleEntry[] {
+  return withoutDexter(data.videos ?? []);
+}
+
 export function assertFilmes(data: FilmesData): void {
   if (data.schemaVersion !== 2) {
     throw new Error(`filmes.json: schemaVersion deve ser 2 (veio ${data.schemaVersion})`);
   }
-  const all = [...data.watchlist, ...data.weeks.flatMap((week) => week.picks)];
+  const all = [...data.watchlist, ...data.weeks.flatMap((week) => week.picks), ...(data.videos ?? [])];
   const ids = new Set<string>();
   for (const title of all) {
-    if (!/^tt\d{7,8}$/.test(title.imdbId)) {
+    if (title.type === 'video') {
+      if (!title.youtubeId || !/^[A-Za-z0-9_-]{11}$/.test(title.youtubeId)) {
+        throw new Error(`filmes.json: youtubeId inválido em ${title.id}`);
+      }
+      if (!title.videoUrl) throw new Error(`filmes.json: videoUrl ausente em ${title.id}`);
+      if (title.runtimeMinutes == null && !title.runtimeLabel) {
+        throw new Error(`filmes.json: duração ausente em ${title.id}`);
+      }
+    } else if (!title.imdbId || !/^tt\d{7,8}$/.test(title.imdbId)) {
       throw new Error(`filmes.json: imdbId inválido em ${title.id}: ${title.imdbId}`);
     }
     if (ids.has(title.id)) throw new Error(`filmes.json: id duplicado: ${title.id}`);
     ids.add(title.id);
-    if (title.type !== 'movie' && title.type !== 'series') {
-      throw new Error(`filmes.json: type deve ser "movie" ou "series" em ${title.id}`);
+    if (title.type !== 'movie' && title.type !== 'series' && title.type !== 'video') {
+      throw new Error(`filmes.json: type deve ser "movie", "series" ou "video" em ${title.id}`);
     }
     if (title.type === 'series') {
       if (!Number.isInteger(title.seasons) || (title.seasons ?? 0) < 1) {
@@ -352,7 +390,7 @@ export function assertFilmes(data: FilmesData): void {
     }
     posterSrc(title);
   }
-  for (const title of data.watchlist) {
+  for (const title of [...data.watchlist, ...(data.videos ?? [])]) {
     if (title.status !== 'to-watch' && title.status !== 'watched') {
       throw new Error(`filmes.json: status inválido em ${title.id}`);
     }

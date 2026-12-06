@@ -6,13 +6,14 @@ import {
   imdbUrl,
   lengthText,
   posterSrc,
+  statusLabel,
   watchChip,
   watchedBadge,
   type TitleEntry,
 } from '../lib/filmes';
 
 interface Props {
-  collection: 'familia' | 'semana' | 'series' | 'lista';
+  collection: 'familia' | 'semana' | 'series' | 'lista' | 'videos';
   weekOf?: string | null;
   /** Newest week of this collection. The player uses it when ?semana= is absent. */
   isDefault?: boolean;
@@ -35,6 +36,7 @@ function slideLabel(title: TitleEntry): string {
 
 function stickerFor(title: TitleEntry): string | null {
   if (collection === 'familia') return familySticker(title) ?? 'para a família';
+  if (title.type === 'video') return watchedBadge(title) ?? (title.status ? statusLabel(title.status) : null);
   return watchedBadge(title) ?? familySticker(title);
 }
 ---
@@ -73,11 +75,11 @@ function stickerFor(title: TitleEntry): string | null {
         <div class="stories-veil"></div>
         <div class="stories-body">
           <img
-            class="stories-poster"
+            class:list={['stories-poster', { 'is-wide': title.type === 'video' }]}
             src={posterSrc(title)}
             alt={`Pôster de ${title.titlePt}`}
-            width="1200"
-            height="1800"
+            width={title.type === 'video' ? 1280 : 1200}
+            height={title.type === 'video' ? 720 : 1800}
           />
           <div class="stories-copy">
             {sticker && <p class="stories-sticker">{sticker}</p>}
@@ -91,10 +93,16 @@ function stickerFor(title: TitleEntry): string | null {
             {also.length > 0 && (
               <p class="stories-also">também {also.map((place) => place.name).join(' · ')}</p>
             )}
-            <p class="stories-imdb">
-              <a href={imdbUrl(title.imdbId)} target="_blank" rel="noopener">imdb {rating}</a>
-              {title.imdbVotesLabel && <span> · {title.imdbVotesLabel}</span>}
-            </p>
+            {title.type === 'video' && title.via ? (
+              <p class="stories-imdb">
+                via <a href={title.via.url} target="_blank" rel="noopener">{title.via.by}</a>
+              </p>
+            ) : (
+              <p class="stories-imdb">
+                <a href={imdbUrl(title.imdbId ?? '')} target="_blank" rel="noopener">imdb {rating}</a>
+                {title.imdbVotesLabel && <span> · {title.imdbVotesLabel}</span>}
+              </p>
+            )}
             {title.reason && <p class="stories-why">{title.reason}</p>}
           </div>
         </div>

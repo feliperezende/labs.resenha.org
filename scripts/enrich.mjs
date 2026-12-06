@@ -173,6 +173,10 @@ function votesLabel(votes) {
 }
 
 async function enrich(title) {
+  if (title.type === 'video') {
+    console.log(`${title.youtubeId || title.id}  vídeo — sem consulta ao IMDb`);
+    return;
+  }
   console.log(`${title.imdbId}  ${title.titlePt || title.titleOriginal || '(sem título)'}`);
   const hit = await imdbSuggestion(title.imdbId);
   const accepted = [hit?.l, title.titleOriginal, title.titlePt];

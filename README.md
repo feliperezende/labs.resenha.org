@@ -43,7 +43,7 @@ The page title is "filmes & séries". Movies and series share Minha lista and
 Recomendações da semana. A chip row filters both: Todos, Filmes, Séries.
 `?tipo=filme` and `?tipo=serie` select the same filter; no param is Todos.
 
-`/filmes/stories` is a full-screen stories view. With no `c`, it opens the family collection, so older links keep working. `?c=familia|semana|series|lista` selects a collection, and `?semana=YYYY-MM-DD` picks the week for family and for the adult weekly picks. Finishing a collection continues into the next one, and the last one closes. `/filmes` has a row of story bubbles plus a "ver em stories" button on each section. Dexter is left out of every collection.
+`/filmes/stories` is a full-screen stories view. With no `c`, it opens the family collection, so older links keep working. `?c=familia|semana|series|lista|videos` selects a collection, and `?semana=YYYY-MM-DD` picks the week for family and for the adult weekly picks. Finishing a collection continues into the next one, and the last one closes. `/filmes` has a row of story bubbles plus a "ver em stories" button on each section. Dexter is left out of every collection.
 
 ### Schema (`schemaVersion: 2`)
 
@@ -59,13 +59,13 @@ A title:
 | --- | --- | --- |
 | `id` | yes | unique slug, used as the anchor |
 | `kind` | yes | `film`, `series`, `miniseries`, `documentary`, `docuseries`, `special` |
-| `type` | yes | `movie` or `series`. Drives the filter. A feature documentary or a one-off special is `movie`; a miniseries or docuseries is `series` |
+| `type` | yes | `movie`, `series`, or `video`. Drives the filter. A feature documentary or a one-off special is `movie`; a miniseries or docuseries is `series`. Videos live in the top-level `videos` array and are not looked up on IMDb |
 | `seasons` | series | season count, integer ≥ 1. The card shows this instead of a movie runtime |
 | `episodes` | no | episode count when the full order is known |
 | `titlePt` | yes | name shown on the card |
 | `titleOriginal` | yes | hidden when it matches `titlePt` |
 | `year` | yes | number, or `"2025–"` while a series is still running |
-| `imdbId` | yes | `tt` + 7 or 8 digits. The card links to `https://www.imdb.com/title/{imdbId}/` |
+| `imdbId` | movies | `tt` + 7 or 8 digits. The card links to `https://www.imdb.com/title/{imdbId}/`. Omit for `video` |
 | `synopsisPt` | yes | pt-BR. `synopsisEn` is optional reference text |
 | `cast` | yes | main cast. `castLabel` overrides the heading (`elenco`, `vozes`, `com`) |
 | `whereToWatch` | yes | `{ "name", "kind", "detail?" }`. `kind` is `stream`, `theatrical` or `buy` |
