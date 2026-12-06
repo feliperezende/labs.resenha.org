@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "taste": "documentários true crime, horror, suspense e ação. favoritos: a bruxa de blair, matrix, a odisseia, inception, tarantino, nolan.",
   "watchlist": [
     {
@@ -1496,6 +1496,43 @@
           "group": "familia"
         }
       ]
+    }
+  ],
+  "videos": [
+    {
+      "id": "raphael-luba-bsc-2026",
+      "kind": "video",
+      "type": "video",
+      "titlePt": "Raphael Luba – Why we FAIL to Build Software – BSC 2026",
+      "titleOriginal": "Raphael Luba – Why we FAIL to Build Software – BSC 2026",
+      "year": 2026,
+      "youtubeId": "vwCx2FraWYg",
+      "videoUrl": "https://www.youtube.com/watch?v=vwCx2FraWYg",
+      "speaker": "Raphael Luba",
+      "channel": "Better Software Conference",
+      "poster": "/filmes/yt-vwCx2FraWYg.jpg",
+      "synopsisPt": "Palestra de Raphael Luba na Better Software Conference 2026 sobre por que a gente falha ao construir software.",
+      "synopsisEn": "Raphael Luba's talk at BSC 2026, about why we fail at building software.",
+      "cast": [
+        "Raphael Luba"
+      ],
+      "castLabel": "com",
+      "runtimeMinutes": 170,
+      "whereToWatch": [
+        {
+          "name": "YouTube",
+          "kind": "stream",
+          "detail": "Better Software Conference"
+        }
+      ],
+      "via": {
+        "by": "@valigo",
+        "url": "https://x.com/valigo/status/2129318770359374287",
+        "on": "2026-12-05"
+      },
+      "addedAt": "2026-12-05",
+      "status": "to-watch",
+      "reason": "Software engineering is about making informed tradeoffs. Absolute bombshell of a talk."
     }
   ]
 }

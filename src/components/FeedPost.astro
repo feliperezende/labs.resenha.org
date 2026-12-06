@@ -23,6 +23,7 @@ interface Props {
 }
 
 const { title, collection, addedOn } = Astro.props;
+const isVideo = title.type === 'video';
 const place = title.whereToWatch[0];
 const service = place?.kind === 'theatrical' ? 'Cinema' : place?.name || 'Onde assistir';
 const sameName = title.titleOriginal.localeCompare(title.titlePt, 'pt', { sensitivity: 'accent' }) === 0;
@@ -37,7 +38,7 @@ const people = [
 ].filter(Boolean);
 const why = [badge, sticker, title.reason].filter(Boolean).join(' · ');
 const showWhy = Boolean(title.reason || badge || sticker);
-const slideCount = 4 + (showWhy ? 1 : 0);
+const slideCount = isVideo ? 4 : 4 + (showWhy ? 1 : 0);
 const caption =
   title.synopsisPt.length > 180 ? `${title.synopsisPt.slice(0, 177).replace(/\s+\S*$/, '')}…` : title.synopsisPt;
 
@@ -65,7 +66,7 @@ const palette = palettes[[...service].reduce((sum, char) => sum + char.charCodeA
     {sameName ? null : <span>{title.titleOriginal}</span>}
   </h2>
 
-  <div class="carousel" data-carousel>
+  <div class:list={['carousel', { 'is-video': isVideo }]} data-carousel>
     <div class="carousel-dots" data-dots>
       {Array.from({ length: slideCount }, (_, index) => (
         <button type="button" data-dot={index} aria-label={`Slide ${index + 1}`}></button>
@@ -75,9 +76,43 @@ const palette = palettes[[...service].reduce((sum, char) => sum + char.charCodeA
     <button type="button" class="carousel-arrow prev" data-prev aria-label="Slide anterior">‹</button>
     <button type="button" class="carousel-arrow next" data-next aria-label="Próximo slide">›</button>
     <div class="carousel-track" data-track>
-      <section class="slide slide-poster">
-        <img src={posterSrc(title)} alt={`Pôster de ${title.titlePt}`} />
-      </section>
+      {isVideo ? (
+        <section class="slide slide-poster">
+          <button type="button" class="play-btn" data-youtube={title.youtubeId} aria-label={`Assistir ${title.titlePt}`}>
+            <img src={posterSrc(title)} alt="" />
+            <span class="play-icon" aria-hidden="true"></span>
+          </button>
+        </section>
+      ) : (
+        <section class="slide slide-poster">
+          <img src={posterSrc(title)} alt={`Pôster de ${title.titlePt}`} />
+        </section>
+      )}
+      {isVideo ? (
+        <>
+          <section class="slide slide-copy">
+            <p class="slide-kicker">Sobre</p>
+            <h3>{title.speaker || title.titlePt}</h3>
+            <p>{title.synopsisPt}</p>
+          </section>
+          <section class="slide slide-copy">
+            <p class="slide-kicker">{title.channel || 'YouTube'}</p>
+            <h3>{title.speaker}</h3>
+            {runtime && <p>{runtime}</p>}
+            {title.via && (
+              <p class="slide-note">
+                via <a href={title.via.url} target="_blank" rel="noopener">{title.via.by}</a>
+              </p>
+            )}
+          </section>
+          <section class="slide slide-copy">
+            <p class="slide-kicker">Status</p>
+            <h3>{badge}</h3>
+            {title.reason && <p>{title.reason}</p>}
+          </section>
+        </>
+      ) : (
+        <>
       <section class="slide slide-copy">
         <p class="slide-kicker">Sinopse</p>
         <h3>{title.titlePt}</h3>
@@ -104,7 +139,7 @@ const palette = palettes[[...service].reduce((sum, char) => sum + char.charCodeA
           {title.releaseDate && <li>{formatDate(title.releaseDate)}</li>}
           {age && <li>{age}</li>}
           <li>
-            <a href={imdbUrl(title.imdbId)}>IMDb {rating}</a>
+            <a href={imdbUrl(title.imdbId ?? '')}>IMDb {rating}</a>
             {title.imdbVotesLabel ? ` · ${title.imdbVotesLabel}` : ''}
           </li>
         </ul>
@@ -116,6 +151,8 @@ const palette = palettes[[...service].reduce((sum, char) => sum + char.charCodeA
           {title.reason && <p>{title.reason}</p>}
           {sticker && <p class="slide-note">{sticker}</p>}
         </section>
+      )}
+        </>
       )}
     </div>
   </div>

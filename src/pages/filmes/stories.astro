@@ -6,6 +6,7 @@ import { withBase } from '../../config/site';
 import {
   adultWeekPicks,
   allSeries,
+  allVideos,
   assertFilmes,
   familyWeeks,
   formatDate,
@@ -21,6 +22,7 @@ const family = familyWeeks(filmes);
 const weeks = [...filmes.weeks].sort((a, b) => b.weekOf.localeCompare(a.weekOf));
 const series = allSeries(filmes);
 const lista = watchlistStories(filmes);
+const videos = allVideos(filmes);
 const defaultWeek = family[0]?.weekOf ?? weeks[0]?.weekOf ?? '';
 
 function storyCount(count: number, one: string, many: string): string {
@@ -30,6 +32,7 @@ function storyCount(count: number, one: string, many: string): string {
 function sectionHash(collection: string, weekOf?: string | null): string {
   if (collection === 'familia' && weekOf) return `#com-o-filho-${weekOf}`;
   if (collection === 'lista') return '#minha-lista';
+  if (collection === 'videos') return '#videos';
   return '#semana';
 }
 ---
@@ -42,7 +45,7 @@ function sectionHash(collection: string, weekOf?: string | null): string {
   <script is:inline>
     (function () {
       var c = new URLSearchParams(location.search).get('c') || 'familia';
-      if (c !== 'semana' && c !== 'series' && c !== 'lista') c = 'familia';
+      if (c !== 'semana' && c !== 'series' && c !== 'lista' && c !== 'videos') c = 'familia';
       document.documentElement.dataset.stories = c;
     })();
   </script>
@@ -103,6 +106,16 @@ function sectionHash(collection: string, weekOf?: string | null): string {
           backHref={`${home}${sectionHash('lista')}`}
         />
       )}
+
+      {videos.length > 0 && (
+        <StoryDeck
+          collection="videos"
+          picks={videos}
+          intro="vídeos pra assistir ▶️"
+          count={storyCount(videos.length, 'vídeo', 'vídeos')}
+          backHref={`${home}${sectionHash('videos')}`}
+        />
+      )}
     </div>
   </div>
 
@@ -123,8 +136,8 @@ function sectionHash(collection: string, weekOf?: string | null): string {
       var params = new URLSearchParams(location.search);
       var askedWeek = params.get('semana');
       var asked = params.get('c');
-      if (asked !== 'familia' && asked !== 'semana' && asked !== 'series' && asked !== 'lista') asked = 'familia';
-      var order = ['familia', 'semana', 'series', 'lista'];
+      if (asked !== 'familia' && asked !== 'semana' && asked !== 'series' && asked !== 'lista' && asked !== 'videos') asked = 'familia';
+      var order = ['familia', 'semana', 'series', 'lista', 'videos'];
       var allDecks = root.querySelectorAll('[data-collection]');
 
       function deckFor(collection, week) {
@@ -357,7 +370,8 @@ function sectionHash(collection: string, weekOf?: string | null): string {
   html[data-stories="familia"] [data-collection="familia"],
   html[data-stories="semana"] [data-collection="semana"],
   html[data-stories="series"] [data-collection="series"],
-  html[data-stories="lista"] [data-collection="lista"] { display: block; }
+  html[data-stories="lista"] [data-collection="lista"],
+  html[data-stories="videos"] [data-collection="videos"] { display: block; }
 
   .stories-deck,
   .stories-slide {
@@ -501,6 +515,15 @@ function sectionHash(collection: string, weekOf?: string | null): string {
     flex: 0 0 auto;
     border-radius: 18px;
     box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+    background: #111;
+  }
+
+  .stories-poster.is-wide {
+    width: min(92cqw, calc(46cqh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    max-height: 46cqh;
+    object-fit: contain;
+    object-position: center;
     background: #111;
   }
 

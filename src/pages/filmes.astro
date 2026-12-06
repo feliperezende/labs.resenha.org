@@ -6,6 +6,7 @@ import { withBase } from '../config/site';
 import {
   adultWeekPicks,
   allSeries,
+  allVideos,
   assertFilmes,
   familyWeeks,
   formatDate,
@@ -23,6 +24,7 @@ const pickCount = weeks.reduce((sum, week) => sum + week.picks.length, 0);
 const family = familyWeeks(filmes);
 const series = allSeries(filmes);
 const lista = watchlistStories(filmes);
+const videos = allVideos(filmes);
 
 function storyUrl(collection: string, weekOf?: string) {
   const params = new URLSearchParams();
@@ -54,6 +56,11 @@ const bubbles = [
     href: storyUrl('lista'),
     poster: lista[0] ? posterSrc(lista[0]) : null,
   },
+  {
+    label: 'Vídeos',
+    href: storyUrl('videos'),
+    poster: videos[0] ? posterSrc(videos[0]) : null,
+  },
 ].filter((bubble) => bubble.poster);
 
 function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[] | null }[]) {
@@ -70,7 +77,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
   <script is:inline>
     (function () {
       var tipo = new URLSearchParams(location.search).get('tipo');
-      if (tipo === 'filme' || tipo === 'serie') document.documentElement.dataset.tipo = tipo;
+      if (tipo === 'filme' || tipo === 'serie' || tipo === 'video') document.documentElement.dataset.tipo = tipo;
     })();
   </script>
 
@@ -78,7 +85,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
     <h1 class="t-h1"><span class="text-terminal-green">❯</span> filmes & séries</h1>
     <p class="t-sub">lista pessoal · atualizada em {formatDate(filmes.updated)}</p>
     <p id="filmes-counts" class="text-dim text-[13px] mt-1">
-      {filmes.watchlist.length} na lista · {pickCount} na semana
+      {filmes.watchlist.length} na lista · {pickCount} na semana · {videos.length === 1 ? '1 vídeo' : `${videos.length} vídeos`}
     </p>
     <nav class="story-row" aria-label="Stories">
       {bubbles.map((bubble) => (
@@ -96,6 +103,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
       <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
       <button type="button" data-filter="filme" aria-pressed="false">Filmes</button>
       <button type="button" data-filter="serie" aria-pressed="false">Séries</button>
+      <button type="button" data-filter="video" aria-pressed="false">Vídeos</button>
     </div>
   </header>
 
@@ -121,6 +129,24 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
             collection="Minha lista"
             addedOn={title.recommendation?.on || title.watchedOn || filmes.updated}
           />
+        ))}
+      </div>
+    )}
+    <p data-empty class="text-mid text-[13px]" hidden>nada com esse filtro.</p>
+  </section>
+
+  <section id="videos" class="t-section t-fade" style="animation-delay: 120ms;" data-filter-section>
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+      <span class="t-label" style="margin-bottom: 0">## vídeos para assistir</span>
+      {videos.length > 0 && <a class="t-btn" href={storyUrl('videos')}>ver em stories</a>}
+    </div>
+    <p class="text-dim text-[12px] -mt-2 mb-2">palestras e vídeos, no YouTube.</p>
+    {videos.length === 0 ? (
+      <p class="text-mid text-[13px]">nada por aqui.</p>
+    ) : (
+      <div data-filter-group>
+        {videos.map((title) => (
+          <FeedPost title={title} collection="Vídeos" addedOn={title.addedAt || filmes.updated} />
         ))}
       </div>
     )}
@@ -190,7 +216,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
 
       function tipoFromUrl() {
         var tipo = new URLSearchParams(location.search).get('tipo');
-        return tipo === 'filme' || tipo === 'serie' ? tipo : 'todos';
+        return tipo === 'filme' || tipo === 'serie' || tipo === 'video' ? tipo : 'todos';
       }
 
       // Match the card's data-type, not its computed display. A group set to
@@ -200,6 +226,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
         var kind = card.getAttribute('data-type');
         if (tipo === 'filme') return kind === 'movie';
         if (tipo === 'serie') return kind === 'series';
+        if (tipo === 'video') return kind === 'video';
         return true;
       }
 
@@ -236,11 +263,14 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
 
         var counts = document.getElementById('filmes-counts');
         if (counts) {
+          var nVideos = visibleCount('#videos article');
           counts.textContent =
             visibleCount('#minha-lista article') +
             ' na lista · ' +
             visibleCount('#semana article') +
-            ' na semana';
+            ' na semana · ' +
+            nVideos +
+            (nVideos === 1 ? ' vídeo' : ' vídeos');
         }
       }
 
@@ -329,18 +359,37 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
 
         go(0);
       });
+
+      document.querySelectorAll('[data-youtube]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var id = button.getAttribute('data-youtube');
+          if (!id) return;
+          var frame = document.createElement('iframe');
+          frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+          frame.title = button.getAttribute('aria-label') || 'YouTube';
+          frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          frame.allowFullscreen = true;
+          frame.className = 'yt-frame';
+          button.replaceWith(frame);
+        });
+      });
     })();
   </script>
 </Layout>
 
 <style is:global>
   html[data-tipo="serie"] [data-type="movie"],
-  html[data-tipo="filme"] [data-type="series"] {
+  html[data-tipo="serie"] [data-type="video"],
+  html[data-tipo="filme"] [data-type="series"],
+  html[data-tipo="filme"] [data-type="video"],
+  html[data-tipo="video"] [data-type="movie"],
+  html[data-tipo="video"] [data-type="series"] {
     display: none;
   }
 
   #minha-lista,
   #semana,
+  #videos,
   [id^="com-o-filho-"] { scroll-margin-top: 4.5rem; }
 
   .story-row {
@@ -493,9 +542,61 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
 
   html:not([data-tipo]) [data-filter="todos"],
   html[data-tipo="filme"] [data-filter="filme"],
-  html[data-tipo="serie"] [data-filter="serie"] {
+  html[data-tipo="serie"] [data-filter="serie"],
+  html[data-tipo="video"] [data-filter="video"] {
     color: #f5f5f5;
     box-shadow: inset 0 -2px 0 #f5f5f5;
+  }
+
+  .carousel.is-video { aspect-ratio: 16 / 9; background: #111; }
+
+  .play-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: #111;
+    cursor: pointer;
+  }
+
+  .play-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+  }
+
+  .play-icon {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    border-radius: 50%;
+    background: rgba(10, 10, 10, 0.72);
+    border: 2px solid #f5f5f5;
+  }
+
+  .play-icon::before {
+    content: "";
+    position: absolute;
+    left: 26px;
+    top: 18px;
+    border-style: solid;
+    border-width: 14px 0 14px 22px;
+    border-color: transparent transparent transparent #f5f5f5;
+  }
+
+  .yt-frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #000;
   }
 
   html[data-variant="feed"] .t-label,
