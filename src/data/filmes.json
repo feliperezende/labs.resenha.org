@@ -323,6 +323,47 @@
       "releaseDate": "2022-07-15",
       "imdbFetchedAt": "2026-12-06",
       "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "a-historia-do-concreto",
+      "kind": "documentary",
+      "type": "movie",
+      "titlePt": "A História do Concreto",
+      "titleOriginal": "The History of Concrete",
+      "year": 2026,
+      "imdbId": "tt39150234",
+      "imdbRating": 7.3,
+      "imdbVotesLabel": null,
+      "imdbFetchedAt": "2026-12-07",
+      "imdbSource": "https://v3-cinemeta.strem.io",
+      "poster": null,
+      "synopsisPt": "Depois de participar de um workshop da Hallmark sobre como escrever e vender filmes, John Wilson tenta convencer alguém a produzir um documentário sobre o concreto, usando a fórmula que aprendeu no curso.",
+      "synopsisEn": "A filmmaker applies lessons from a Hallmark movie writing workshop to pitch a documentary about concrete.",
+      "cast": [
+        "John Wilson",
+        "Nathan Fielder",
+        "Timothée Chalamet",
+        "Michael Imperioli",
+        "Tim Robinson"
+      ],
+      "castLabel": "com",
+      "directors": [
+        "John Wilson"
+      ],
+      "releaseDate": "2026-01-22",
+      "runtimeMinutes": 101,
+      "whereToWatch": [
+        {
+          "name": "Cinemas",
+          "kind": "theatrical",
+          "detail": "em breve no Brasil; exibido na 50ª Mostra SP de 2026"
+        }
+      ],
+      "recommendation": null,
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "ageRating": "14"
     }
   ],
   "weeks": [
