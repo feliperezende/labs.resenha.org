@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updated": "2026-12-05",
+  "updated": "2026-12-11",
   "taste": "documentários true crime, horror, suspense e ação. favoritos: a bruxa de blair, matrix, a odisseia, inception, tarantino, nolan.",
   "watchlist": [
     {
@@ -144,7 +144,8 @@
       "myRating": null,
       "opinion": null,
       "alsoWeeks": [
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-11"
       ]
     },
     {
@@ -237,7 +238,8 @@
       "imdbFetchedAt": "2026-11-28",
       "imdbSource": "https://v3-cinemeta.strem.io",
       "alsoWeeks": [
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-11"
       ]
     },
     {
@@ -367,6 +369,265 @@
     }
   ],
   "weeks": [
+    {
+      "weekOf": "2026-12-11",
+      "picks": [
+        {
+          "id": "quem-matou-a-viuva-do-banqueiro",
+          "kind": "documentary",
+          "type": "movie",
+          "titlePt": "Quem Matou a Viúva do Banqueiro?",
+          "titleOriginal": "¿Quién mató a la viuda del banquero?",
+          "aka": [
+            "Who Killed the Banker's Widow?"
+          ],
+          "year": 2026,
+          "imdbId": "tt50819963",
+          "imdbRating": 5.2,
+          "imdbVotesLabel": "186",
+          "imdbFetchedAt": "2026-12-11",
+          "imdbSource": "https://www.justwatch.com/br/filme/who-killed-the-bankers-widow",
+          "poster": null,
+          "synopsisPt": "Quando o banqueiro morre, a viúva herda a ação de ouro que controla o império da família. Cinco anos depois ela é assassinada a tiros no concessionário do genro, e o documentário acompanha a investigação que não chegou a uma condenação.",
+          "synopsisEn": "When a prominent banker dies, his wife inherits the powerful golden share. This invites a crime that exposes deep-rooted rivalries within the company's leadership. Who killed the banker's wife?",
+          "cast": [
+            "Juan Carlos Soler Pascual",
+            "José María Consesa",
+            "José Luis Albarracín"
+          ],
+          "castLabel": "com",
+          "directors": [
+            "Maxi Gonzalez"
+          ],
+          "releaseDate": "2026-12-04",
+          "runtimeMinutes": 99,
+          "whereToWatch": [
+            {
+              "name": "Netflix",
+              "kind": "stream",
+              "detail": "desde 4 dez 2026"
+            }
+          ],
+          "reason": "Documentário de true crime, no Netflix.",
+          "group": null
+        },
+        {
+          "id": "o-assobiador",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "O Assobiador",
+          "titleOriginal": "The Whistler",
+          "year": 2026,
+          "imdbId": "tt1776340",
+          "imdbRating": 4.3,
+          "imdbVotesLabel": "917",
+          "imdbFetchedAt": "2026-12-11",
+          "imdbSource": "https://www.justwatch.com/br/filme/o-assobiador",
+          "poster": null,
+          "synopsisPt": "Nicole e Sebastian, abalados pela morte da filha, vão a uma fazenda isolada na Venezuela. Um ritual para falar com os mortos solta o Assobiador, a entidade cujo assobio anuncia a morte.",
+          "synopsisEn": "Reeling from their daughter's loss, Nicole and Sebastian come into possession of a secluded Venezuelan farm, unaware of the dark forces they're about to face.",
+          "cast": [
+            "Juan Pablo Raba",
+            "Diane Guerrero",
+            "Indhira Serrano"
+          ],
+          "directors": [
+            "Diego Velasco"
+          ],
+          "releaseDate": "2026-04-17",
+          "runtimeMinutes": 96,
+          "whereToWatch": [
+            {
+              "name": "HBO Max",
+              "kind": "stream",
+              "detail": "desde 11 dez 2026"
+            }
+          ],
+          "reason": "Terror, no ar na HBO Max desde 11 dez.",
+          "group": null
+        },
+        {
+          "id": "virtuosas",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Virtuosas",
+          "titleOriginal": "Virtuosas",
+          "year": 2026,
+          "imdbId": "tt33481268",
+          "imdbRating": 6,
+          "imdbVotesLabel": "99",
+          "imdbFetchedAt": "2026-12-11",
+          "imdbSource": "https://www.justwatch.com/br/filme/virtuosas",
+          "poster": null,
+          "synopsisPt": "Virgínia Heinzel, coach de mulheres conservadoras, conduz um retiro VIP em busca da mulher perfeita. A fé que não admite falha vira um pesadelo.",
+          "synopsisEn": "What begins as a VIP retreat for women to achieve the best version of themselves, soon transforms into an absurd and dangerous journey.",
+          "cast": [
+            "Bruna Linzmeyer",
+            "Maria Galant",
+            "Juliana Lourenção"
+          ],
+          "directors": [
+            "Cíntia Domit Bittar"
+          ],
+          "releaseDate": "2026-09-24",
+          "runtimeMinutes": 86,
+          "ageRating": "16",
+          "whereToWatch": [
+            {
+              "name": "Netflix",
+              "kind": "stream",
+              "detail": "desde 10 dez 2026"
+            }
+          ],
+          "reason": "Terror e suspense. Premiado na 49ª Mostra de São Paulo; no Netflix desde 10 dez.",
+          "group": null
+        },
+        {
+          "id": "dia-d",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Dia D",
+          "titleOriginal": "Disclosure Day",
+          "aka": [
+            "O Dia da Revelação"
+          ],
+          "year": 2026,
+          "imdbId": "tt15047880",
+          "imdbRating": 6.4,
+          "imdbVotesLabel": "191 mil",
+          "imdbFetchedAt": "2026-12-11",
+          "imdbSource": "https://www.justwatch.com/br/filme/the-dish-2026",
+          "poster": null,
+          "synopsisPt": "A meteorologista Margaret Fairchild passa a falar uma língua que não conhece, ao vivo. Com Daniel, especialista em cibersegurança, ela chega ao segredo que Spielberg guarda há décadas: não estamos sozinhos.",
+          "synopsisEn": "If you found out we weren't alone, if someone showed you, proved it to you, would that frighten you?",
+          "cast": [
+            "Emily Blunt",
+            "Josh O'Connor",
+            "Colin Firth"
+          ],
+          "directors": [
+            "Steven Spielberg"
+          ],
+          "releaseDate": "2026-06-12",
+          "runtimeMinutes": 148,
+          "ageRating": "12",
+          "whereToWatch": [
+            {
+              "name": "Prime Video",
+              "kind": "stream",
+              "detail": "no catálogo a partir de 12 dez 2026"
+            },
+            {
+              "name": "Apple TV",
+              "kind": "buy",
+              "detail": "aluguel ou compra"
+            },
+            {
+              "name": "Amazon",
+              "kind": "buy",
+              "detail": "aluguel ou compra"
+            }
+          ],
+          "reason": "O grande suspense de ficção científica da semana. Spielberg, no Prime Video a partir de 12 dez.",
+          "group": null
+        },
+        {
+          "id": "a-maravilhosa-arvore-encantada",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "A Maravilhosa Árvore Encantada",
+          "titleOriginal": "The Magic Faraway Tree",
+          "year": 2026,
+          "imdbId": "tt7734244",
+          "imdbRating": 6.2,
+          "imdbVotesLabel": "7,7 mil",
+          "imdbFetchedAt": "2026-12-11",
+          "imdbSource": "https://www.justwatch.com/br/filme/a-maravilhosa-arvore-encantada",
+          "poster": null,
+          "synopsisPt": "Tim, Polly e os três filhos deixam a cidade e recomeçam no campo. As crianças acham uma árvore mágica que os leva a mundos de fantasia, e a família se reencontra no caminho.",
+          "synopsisEn": "A modern family relocates to the countryside where the children discover a magical tree with eccentric residents. They're transported to fantastical lands, rekindling their family bond through adventures.",
+          "cast": [
+            "Andrew Garfield",
+            "Claire Foy",
+            "Nonso Anozie"
+          ],
+          "directors": [
+            "Ben Gregor"
+          ],
+          "releaseDate": "2026-08-21",
+          "runtimeMinutes": 110,
+          "ageRating": "6",
+          "whereToWatch": [
+            {
+              "name": "Prime Video",
+              "kind": "stream",
+              "detail": "desde 11 dez 2026"
+            },
+            {
+              "name": "Cinemas",
+              "kind": "theatrical",
+              "detail": "também em cartaz (Cinemark)"
+            },
+            {
+              "name": "Apple TV",
+              "kind": "buy",
+              "detail": "aluguel ou compra"
+            },
+            {
+              "name": "Amazon",
+              "kind": "buy",
+              "detail": "aluguel ou compra"
+            }
+          ],
+          "reason": "Fantasia para ver com o Antonio.",
+          "group": "familia",
+          "familyFriendly": true
+        },
+        {
+          "id": "rio-2",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Rio 2",
+          "titleOriginal": "Rio 2",
+          "year": 2014,
+          "imdbId": "tt2357291",
+          "imdbRating": 6.3,
+          "imdbVotesLabel": "115 mil",
+          "imdbFetchedAt": "2026-12-11",
+          "imdbSource": "https://www.justwatch.com/br/filme/rio-2",
+          "poster": null,
+          "synopsisPt": "Blu, Jade e os três filhos saem do Rio e caem na Amazônia. Lá, Blu tenta se enturmar, enfrenta o vingativo Nigel e conhece o adversário que mais teme: o sogro.",
+          "synopsisEn": "It's a jungle out there for Blu, Jewel, and their three kids after they're hurtled from Rio de Janeiro to the wilds of the Amazon. As Blu tries to fit in, he goes beak-to-beak with the vengeful Nigel and meets his father-in-law.",
+          "cast": [
+            "Jesse Eisenberg",
+            "Anne Hathaway",
+            "Jemaine Clement"
+          ],
+          "castLabel": "vozes",
+          "directors": [
+            "Carlos Saldanha"
+          ],
+          "releaseDate": "2014-04-11",
+          "runtimeMinutes": 101,
+          "ageRating": "Livre",
+          "whereToWatch": [
+            {
+              "name": "Netflix",
+              "kind": "stream",
+              "detail": "Brasil"
+            },
+            {
+              "name": "Disney+",
+              "kind": "stream",
+              "detail": "Brasil"
+            }
+          ],
+          "reason": "Animação para a família. Foi o nº 1 do Top 10 de filmes da Netflix no Brasil de 30 nov a 6 dez.",
+          "group": "familia",
+          "familyFriendly": true
+        }
+      ]
+    },
     {
       "weekOf": "2026-12-04",
       "picks": [
