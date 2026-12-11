@@ -66,6 +66,27 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
   const ids = new Set(picks.map((pick) => pick.id));
   return allTitles.filter((title) => title.alsoWeeks?.includes(weekOf) && !ids.has(title.id));
 }
+
+const WEEK_MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const latestWeek = weeks[0]?.weekOf ?? '';
+const weekIds = weeks.map((week) => week.weekOf);
+
+function weekChip(weekOf: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(weekOf);
+  if (!match) return weekOf;
+  return `${Number(match[3])} ${WEEK_MONTHS[Number(match[2]) - 1]}`;
+}
+
+const latestAdultCount = weeks[0]
+  ? weeks[0].picks.filter((pick) => pick.group !== 'familia').length
+  : 0;
+
+const weekHideCss = weeks
+  .map(
+    (week) =>
+      `html[data-semana="${week.weekOf}"] [data-week]:not([data-week="${week.weekOf}"]){display:none}`,
+  )
+  .join('\n');
 ---
 
 <Layout
@@ -73,7 +94,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
   title="filmes & séries"
   description="Lista pessoal de filmes e séries do Felipe: o que indicaram para ele e as recomendações da semana."
 >
-  <script is:inline>
+  <script is:inline define:vars={{ weekIds }}>
     (function () {
       var params = new URLSearchParams(location.search);
       var aba = params.get('aba');
@@ -85,7 +106,11 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
       } else if (aba === 'videos' && (tipo === 'filme' || tipo === 'serie')) {
         aba = 'semana';
       }
+      var semana = params.get('semana');
+      var latest = weekIds[0] || '';
+      if (semana !== 'todas' && weekIds.indexOf(semana) < 0) semana = latest;
       document.documentElement.dataset.aba = aba;
+      document.documentElement.dataset.semana = semana;
       if (tipo === 'filme' || tipo === 'serie') document.documentElement.dataset.tipo = tipo;
     })();
   </script>
@@ -94,7 +119,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
     <h1 class="t-h1"><span class="text-terminal-green">❯</span> filmes & séries</h1>
     <p class="t-sub">lista pessoal · atualizada em {formatDate(filmes.updated)}</p>
     <p id="filmes-counts" class="text-dim text-[13px] mt-1">
-      {weeks.reduce((sum, week) => sum + week.picks.filter((pick) => pick.group !== 'familia').length, 0)} nesta semana
+      {latestAdultCount === 1 ? '1' : String(latestAdultCount)} na semana de {weekChip(latestWeek)}
     </p>
     <nav class="story-row" aria-label="Stories">
       {bubbles.map((bubble) => (
@@ -114,13 +139,17 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
       <button type="button" data-filter="serie" aria-pressed="false">Séries</button>
       <button type="button" data-filter="video" aria-pressed="false">Vídeos</button>
     </div>
+    <div class="feed-tabs week-tabs" data-ptr-ignore role="group" aria-label="Filtrar por semana">
+      {weeks.map((week, index) => (
+        <button type="button" data-semana={week.weekOf} aria-pressed={index === 0 ? 'true' : 'false'}>
+          {index === 0 ? 'Esta semana' : weekChip(week.weekOf)}
+        </button>
+      ))}
+      {weeks.length > 0 && (
+        <button type="button" data-semana="todas" aria-pressed="false">Todas</button>
+      )}
+    </div>
   </header>
-
-  <section class="t-section t-fade">
-    <p class="text-[12px] text-dim leading-6">
-      <span class="text-terminal-green">//</span> gosto: {filmes.taste}
-    </p>
-  </section>
 
   <section id="minha-lista" class="t-section t-fade" style="animation-delay: 80ms;" data-filter-section data-aba="lista">
     <div class="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
@@ -171,7 +200,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
         const main = week.picks.filter((pick) => pick.group !== 'familia');
         const linked = alreadyOnPage(week.weekOf, week.picks);
         return (
-          <div class="mb-4" data-week>
+          <div class="mb-4" data-week={week.weekOf}>
             <div class="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
               <p data-week-label class="text-[12px] text-amber">semana de {formatDate(week.weekOf)}</p>
               {(main.length > 0 || linked.length > 0) && (
@@ -209,7 +238,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
       <p class="text-mid text-[13px]">nada por aqui.</p>
     ) : (
       family.map((week) => (
-        <div class="mb-4" data-week>
+        <div class="mb-4" data-week={week.weekOf}>
           <div class="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <p data-week-label class="text-[12px] text-amber">semana de {formatDate(week.weekOf)}</p>
             <a class="t-btn" href={storyUrl('familia', week.weekOf)}>ver em stories</a>
@@ -295,23 +324,54 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
         return tipo === 'filme' || tipo === 'serie' || tipo === 'video' ? tipo : 'todos';
       }
 
+      var weekButtons = document.querySelectorAll('.week-tabs [data-semana]');
+      var WEEK_IDS = Array.prototype.map.call(weekButtons, function (button) {
+        var value = button.getAttribute('data-semana');
+        return value && value !== 'todas' ? value : null;
+      }).filter(Boolean);
+      var LATEST = WEEK_IDS[0] || '';
+      var MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+
+      function semanaFromUrl() {
+        var value = new URLSearchParams(location.search).get('semana');
+        if (value === 'todas') return 'todas';
+        if (value && WEEK_IDS.indexOf(value) >= 0) return value;
+        return LATEST;
+      }
+
       function readState() {
         var aba = abaFromUrl();
         var tipo = tipoFromUrl();
-        if (tipo === 'video') return { aba: 'videos', tipo: 'todos' };
-        if (aba === 'videos' && tipo !== 'todos') return { aba: 'semana', tipo: tipo };
-        return { aba: aba, tipo: tipo };
+        var semana = semanaFromUrl();
+        if (tipo === 'video') return { aba: 'videos', tipo: 'todos', semana: semana };
+        if (aba === 'videos' && tipo !== 'todos') return { aba: 'semana', tipo: tipo, semana: semana };
+        return { aba: aba, tipo: tipo, semana: semana };
       }
 
       // Match the card's data-type, not its computed display. A group set to
       // hidden stays display:none, so measuring its cards would keep it hidden.
-      function shown(card) {
+      function tipoShown(card) {
         var tipo = root.dataset.tipo;
         var kind = card.getAttribute('data-type');
         if (tipo === 'filme') return kind === 'movie';
         if (tipo === 'serie') return kind === 'series';
         if (tipo === 'video') return kind === 'video';
         return true;
+      }
+
+      function shown(card) {
+        var semana = root.dataset.semana;
+        if (semana && semana !== 'todas') {
+          var block = card.closest('[data-week]');
+          if (block && block.getAttribute('data-week') !== semana) return false;
+        }
+        return tipoShown(card);
+      }
+
+      function shortWeek(iso) {
+        var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+        if (!match) return iso;
+        return Number(match[3]) + ' ' + MONTHS[Number(match[2]) - 1];
       }
 
       function sync() {
@@ -328,6 +388,22 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
           else tab.removeAttribute('aria-current');
         });
 
+        var semana = root.dataset.semana || LATEST;
+        weekButtons.forEach(function (button) {
+          var on = button.getAttribute('data-semana') === semana;
+          button.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        var row = document.querySelector('.week-tabs');
+        if (row) {
+          var activeChip = row.querySelector('[aria-pressed="true"]');
+          if (activeChip) {
+            var start = activeChip.offsetLeft;
+            var end = start + activeChip.offsetWidth;
+            if (start < row.scrollLeft) row.scrollLeft = Math.max(0, start - 12);
+            else if (end > row.scrollLeft + row.clientWidth) row.scrollLeft = end - row.clientWidth + 12;
+          }
+        }
+
         document.querySelectorAll('[data-filter-group]').forEach(function (group) {
           var cards = group.querySelectorAll('article');
           var any = Array.prototype.some.call(cards, shown);
@@ -335,9 +411,13 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
         });
 
         document.querySelectorAll('[data-week]').forEach(function (week) {
+          var id = week.getAttribute('data-week');
+          var selected = !semana || semana === 'todas' || id === semana;
+          var cards = week.querySelectorAll('article');
+          var any = selected && Array.prototype.some.call(cards, tipoShown);
+          week.hidden = !selected || (cards.length > 0 && !any);
           var label = week.querySelector('[data-week-label]');
-          var any = Array.prototype.some.call(week.querySelectorAll('article'), shown);
-          if (label) label.hidden = !any;
+          if (label) label.hidden = !selected || !any;
         });
 
         document.querySelectorAll('[data-filter-section]').forEach(function (section) {
@@ -354,36 +434,63 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
             ? Array.prototype.filter.call(section.querySelectorAll('article'), shown).length
             : 0;
           if (aba === 'lista') counts.textContent = n + ' na lista';
-          else if (aba === 'familia') counts.textContent = n === 1 ? '1 com o filho' : n + ' com o filho';
           else if (aba === 'videos') counts.textContent = n === 1 ? '1 vídeo' : n + ' vídeos';
-          else counts.textContent = n === 1 ? '1 nesta semana' : n + ' nesta semana';
+          else if (!semana || semana === 'todas') {
+            counts.textContent = aba === 'familia'
+              ? (n === 1 ? '1 com o filho' : n + ' com o filho')
+              : (n === 1 ? '1 nas semanas' : n + ' nas semanas');
+          } else {
+            var when = shortWeek(semana);
+            counts.textContent = (n === 1 ? '1 na semana de ' : n + ' na semana de ') + when;
+          }
         }
       }
 
       function commit(state, mode) {
         root.dataset.aba = state.aba;
+        root.dataset.semana = state.semana || LATEST;
         if (state.tipo === 'todos') delete root.dataset.tipo;
         else root.dataset.tipo = state.tipo;
         sync();
         var url = new URL(location.href);
         url.searchParams.set('aba', state.aba);
+        if (state.semana) url.searchParams.set('semana', state.semana);
+        else url.searchParams.delete('semana');
         if (state.tipo === 'todos') url.searchParams.delete('tipo');
         else url.searchParams.set('tipo', state.tipo);
         var next = url.pathname + url.search + url.hash;
         var current = location.pathname + location.search + location.hash;
         if (next === current) return;
-        var hist = { aba: state.aba, tipo: state.tipo };
+        var hist = { aba: state.aba, tipo: state.tipo, semana: state.semana };
         if (mode === 'push') history.pushState(hist, '', next);
         else history.replaceState(hist, '', next);
+      }
+
+      function keepSemana() {
+        return root.dataset.semana || LATEST;
       }
 
       buttons.forEach(function (button) {
         button.addEventListener('click', function () {
           var tipo = button.getAttribute('data-filter');
           var aba = root.dataset.aba || 'semana';
-          if (tipo === 'video') commit({ aba: 'videos', tipo: 'todos' }, 'push');
-          else if (aba === 'videos' && tipo !== 'todos') commit({ aba: 'semana', tipo: tipo }, 'push');
-          else commit({ aba: aba, tipo: tipo }, 'push');
+          var semana = keepSemana();
+          if (tipo === 'video') commit({ aba: 'videos', tipo: 'todos', semana: semana }, 'push');
+          else if (aba === 'videos' && tipo !== 'todos') commit({ aba: 'semana', tipo: tipo, semana: semana }, 'push');
+          else commit({ aba: aba, tipo: tipo, semana: semana }, 'push');
+          window.scrollTo(0, 0);
+        });
+      });
+
+      weekButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var aba = root.dataset.aba || 'semana';
+          if (aba !== 'semana' && aba !== 'familia') aba = 'semana';
+          commit({
+            aba: aba,
+            tipo: root.dataset.tipo || 'todos',
+            semana: button.getAttribute('data-semana'),
+          }, 'push');
           window.scrollTo(0, 0);
         });
       });
@@ -395,7 +502,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
           var aba = tab.getAttribute('data-aba-link');
           var tipo = root.dataset.tipo || 'todos';
           if (aba === 'videos' || tipo === 'video') tipo = 'todos';
-          commit({ aba: aba, tipo: tipo }, 'push');
+          commit({ aba: aba, tipo: tipo, semana: keepSemana() }, 'push');
           window.scrollTo(0, 0);
         });
       });
@@ -617,6 +724,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
   </script>
 </Layout>
 
+<style is:global set:html={weekHideCss}></style>
 <style is:global>
   html[data-tipo="serie"] [data-type="movie"],
   html[data-tipo="serie"] [data-type="video"],
@@ -864,6 +972,30 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
     font: 600 15px/1.2 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
     color: #a8a8a8;
     cursor: pointer;
+  }
+
+  .feed-tabs.week-tabs {
+    flex-wrap: nowrap;
+    gap: 16px;
+    margin-top: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .feed-tabs.week-tabs::-webkit-scrollbar { display: none; }
+
+  .feed-tabs.week-tabs button { flex: 0 0 auto; }
+
+  .week-tabs button[aria-pressed="true"] {
+    color: #f5f5f5;
+    box-shadow: inset 0 -2px 0 #f5f5f5;
+  }
+
+  html[data-aba="lista"] .week-tabs,
+  html[data-aba="videos"] .week-tabs {
+    display: none;
   }
 
   html:not([data-tipo]) [data-filter="todos"],
