@@ -20,7 +20,6 @@ assertFilmes(filmes);
 
 const weeks = [...filmes.weeks].sort((a, b) => b.weekOf.localeCompare(a.weekOf));
 const allTitles = [...filmes.watchlist, ...filmes.weeks.flatMap((week) => week.picks)];
-const pickCount = weeks.reduce((sum, week) => sum + week.picks.length, 0);
 const family = familyWeeks(filmes);
 const series = allSeries(filmes);
 const lista = watchlistStories(filmes);
@@ -76,8 +75,18 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
 >
   <script is:inline>
     (function () {
-      var tipo = new URLSearchParams(location.search).get('tipo');
-      if (tipo === 'filme' || tipo === 'serie' || tipo === 'video') document.documentElement.dataset.tipo = tipo;
+      var params = new URLSearchParams(location.search);
+      var aba = params.get('aba');
+      if (aba !== 'lista' && aba !== 'familia' && aba !== 'videos') aba = 'semana';
+      var tipo = params.get('tipo');
+      if (tipo === 'video') {
+        aba = 'videos';
+        tipo = '';
+      } else if (aba === 'videos' && (tipo === 'filme' || tipo === 'serie')) {
+        aba = 'semana';
+      }
+      document.documentElement.dataset.aba = aba;
+      if (tipo === 'filme' || tipo === 'serie') document.documentElement.dataset.tipo = tipo;
     })();
   </script>
 
@@ -85,7 +94,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
     <h1 class="t-h1"><span class="text-terminal-green">❯</span> filmes & séries</h1>
     <p class="t-sub">lista pessoal · atualizada em {formatDate(filmes.updated)}</p>
     <p id="filmes-counts" class="text-dim text-[13px] mt-1">
-      {filmes.watchlist.length} na lista · {pickCount} na semana · {videos.length === 1 ? '1 vídeo' : `${videos.length} vídeos`}
+      {weeks.reduce((sum, week) => sum + week.picks.filter((pick) => pick.group !== 'familia').length, 0)} nesta semana
     </p>
     <nav class="story-row" aria-label="Stories">
       {bubbles.map((bubble) => (
@@ -113,7 +122,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
     </p>
   </section>
 
-  <section id="minha-lista" class="t-section t-fade" style="animation-delay: 80ms;" data-filter-section>
+  <section id="minha-lista" class="t-section t-fade" style="animation-delay: 80ms;" data-filter-section data-aba="lista">
     <div class="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
       <span class="t-label" style="margin-bottom: 0">## minha lista</span>
       <a class="t-btn" href={storyUrl('lista')}>ver em stories</a>
@@ -135,7 +144,7 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
     <p data-empty class="text-mid text-[13px]" hidden>nada com esse filtro.</p>
   </section>
 
-  <section id="videos" class="t-section t-fade" style="animation-delay: 120ms;" data-filter-section>
+  <section id="videos" class="t-section t-fade" style="animation-delay: 120ms;" data-filter-section data-aba="videos">
     <div class="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
       <span class="t-label" style="margin-bottom: 0">## vídeos para assistir</span>
       {videos.length > 0 && <a class="t-btn" href={storyUrl('videos')}>ver em stories</a>}
@@ -153,14 +162,13 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
     <p data-empty class="text-mid text-[13px]" hidden>nada com esse filtro.</p>
   </section>
 
-  <section id="semana" class="t-fade" style="animation-delay: 160ms;" data-filter-section>
+  <section id="semana" class="t-fade" style="animation-delay: 160ms;" data-filter-section data-aba="semana">
     <span class="t-label">## recomendações da semana</span>
     {weeks.length === 0 ? (
       <p class="text-mid text-[13px]">nenhuma semana ainda.</p>
     ) : (
       weeks.map((week) => {
         const main = week.picks.filter((pick) => pick.group !== 'familia');
-        const family = week.picks.filter((pick) => pick.group === 'familia');
         const linked = alreadyOnPage(week.weekOf, week.picks);
         return (
           <div class="mb-4" data-week>
@@ -175,24 +183,13 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
                 <FeedPost title={title} collection="Semana" addedOn={week.weekOf} />
               ))}
             </div>
-            {family.length > 0 && (
-              <div class="mt-8" data-filter-group id={`com-o-filho-${week.weekOf}`}>
-                <div class="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                  <span class="t-label" style="margin-bottom: 0">## com o filho</span>
-                  <a class="t-btn" href={storyUrl('familia', week.weekOf)}>ver em stories</a>
-                </div>
-                {family.map((title) => (
-                  <FeedPost title={title} collection="Família" addedOn={week.weekOf} />
-                ))}
-              </div>
-            )}
             {linked.length > 0 && (
               <p class="text-[12px] text-dim mt-4 leading-6">
                 já na página:{' '}
                 {linked.map((title, index) => (
                   <>
                     {index > 0 && <span> · </span>}
-                    <a href={`#${title.id}`} class="t-link">{title.titlePt}</a>
+                    <a href={`${withBase('/filmes')}?aba=lista#${title.id}`} class="t-link">{title.titlePt}</a>
                   </>
                 ))}
               </p>
@@ -204,19 +201,106 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
     <p data-empty class="text-mid text-[13px]" hidden>nada com esse filtro.</p>
   </section>
 
+  <section id="familia" class="t-fade" data-filter-section data-aba="familia">
+    <div class="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+      <span class="t-label" style="margin-bottom: 0">## com o filho</span>
+    </div>
+    {family.length === 0 ? (
+      <p class="text-mid text-[13px]">nada por aqui.</p>
+    ) : (
+      family.map((week) => (
+        <div class="mb-4" data-week>
+          <div class="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+            <p data-week-label class="text-[12px] text-amber">semana de {formatDate(week.weekOf)}</p>
+            <a class="t-btn" href={storyUrl('familia', week.weekOf)}>ver em stories</a>
+          </div>
+          <div data-filter-group>
+            {week.picks.map((title) => (
+              <FeedPost title={title} collection="Família" addedOn={week.weekOf} />
+            ))}
+          </div>
+        </div>
+      ))
+    )}
+    <p data-empty class="text-mid text-[13px]" hidden>nada com esse filtro.</p>
+  </section>
+
   <p class="text-dim text-[11px] mt-10 leading-5">
     notas do IMDb lidas em {formatDate(filmes.updated)}. pôsteres ficam no repositório.
     para incluir um título, edite <span class="text-mid">src/data/filmes.json</span>.
   </p>
 
+  <nav class="aba-bar" data-ptr-ignore aria-label="Coleções">
+    <div class="aba-bar-row">
+      <a href={`${withBase('/filmes')}?aba=semana`} data-aba-link="semana">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <path class="aba-line" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 10.6 12 4l8 6.6V20a1 1 0 0 1-1 1h-5.2v-5.6h-3.6V21H5a1 1 0 0 1-1-1z" />
+          <path class="aba-fill" d="M4 10.6 12 4l8 6.6V20a1 1 0 0 1-1 1h-5.2v-5.6h-3.6V21H5a1 1 0 0 1-1-1z" />
+        </svg>
+        <span>Semana</span>
+      </a>
+      <a href={`${withBase('/filmes')}?aba=lista`} data-aba-link="lista">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <path class="aba-line" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M7 3.8h10a1 1 0 0 1 1 1V20l-6-3.1L6 20V4.8a1 1 0 0 1 1-1z" />
+          <path class="aba-fill" d="M7 3.8h10a1 1 0 0 1 1 1V20l-6-3.1L6 20V4.8a1 1 0 0 1 1-1z" />
+        </svg>
+        <span>Minha lista</span>
+      </a>
+      <a href={`${withBase('/filmes')}?aba=familia`} data-aba-link="familia">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <g class="aba-line" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="9" cy="8" r="2.3" />
+            <circle cx="16.2" cy="9.1" r="1.8" />
+            <path d="M4.2 18.6c.7-2.7 2.7-4.1 4.8-4.1s4.1 1.4 4.8 4.1" />
+            <path d="M14.2 14.7c1.4-.3 2.9.3 3.8 2.1" />
+          </g>
+          <g class="aba-fill" fill="currentColor">
+            <circle cx="9" cy="8" r="2.3" />
+            <circle cx="16.2" cy="9.1" r="1.8" />
+            <path d="M4.2 18.8c.8-3 3-4.5 4.8-4.5s4 1.5 4.8 4.5z" />
+            <path d="M14.4 15.2c1.3-.2 2.7.4 3.5 1.8.5.9.7 1.8.6 2.2h-2.2c-.4-1.2-1.2-2.1-1.9-2.6z" />
+          </g>
+        </svg>
+        <span>Família</span>
+      </a>
+      <a href={`${withBase('/filmes')}?aba=videos`} data-aba-link="videos">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <g class="aba-line" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+            <rect x="3.5" y="5" width="17" height="14" rx="2.2" />
+            <path d="M10.2 9.2v5.6l4.8-2.8z" />
+          </g>
+          <g class="aba-fill">
+            <rect x="3.5" y="5" width="17" height="14" rx="2.2" fill="currentColor" />
+            <path d="M10.4 9.3v5.4l4.6-2.7z" fill="#0a0a0a" />
+          </g>
+        </svg>
+        <span>Vídeos</span>
+      </a>
+    </div>
+  </nav>
+
   <script is:inline>
     (function () {
       var root = document.documentElement;
       var buttons = document.querySelectorAll('[data-filter]');
+      var tabs = document.querySelectorAll('[data-aba-link]');
+
+      function abaFromUrl() {
+        var aba = new URLSearchParams(location.search).get('aba');
+        return aba === 'lista' || aba === 'familia' || aba === 'videos' ? aba : 'semana';
+      }
 
       function tipoFromUrl() {
         var tipo = new URLSearchParams(location.search).get('tipo');
         return tipo === 'filme' || tipo === 'serie' || tipo === 'video' ? tipo : 'todos';
+      }
+
+      function readState() {
+        var aba = abaFromUrl();
+        var tipo = tipoFromUrl();
+        if (tipo === 'video') return { aba: 'videos', tipo: 'todos' };
+        if (aba === 'videos' && tipo !== 'todos') return { aba: 'semana', tipo: tipo };
+        return { aba: aba, tipo: tipo };
       }
 
       // Match the card's data-type, not its computed display. A group set to
@@ -230,16 +314,18 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
         return true;
       }
 
-      function visibleCount(selector) {
-        return Array.prototype.filter.call(document.querySelectorAll(selector), shown).length;
-      }
-
       function sync() {
         var tipo = root.dataset.tipo || 'todos';
+        var aba = root.dataset.aba || 'semana';
         buttons.forEach(function (button) {
           var on = button.getAttribute('data-filter') === tipo;
           button.setAttribute('aria-pressed', on ? 'true' : 'false');
           button.classList.toggle('t-chip-on', on);
+        });
+        tabs.forEach(function (tab) {
+          var on = tab.getAttribute('data-aba-link') === aba;
+          if (on) tab.setAttribute('aria-current', 'page');
+          else tab.removeAttribute('aria-current');
         });
 
         document.querySelectorAll('[data-filter-group]').forEach(function (group) {
@@ -263,43 +349,62 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
 
         var counts = document.getElementById('filmes-counts');
         if (counts) {
-          var nVideos = visibleCount('#videos article');
-          counts.textContent =
-            visibleCount('#minha-lista article') +
-            ' na lista · ' +
-            visibleCount('#semana article') +
-            ' na semana · ' +
-            nVideos +
-            (nVideos === 1 ? ' vídeo' : ' vídeos');
+          var section = document.querySelector('section[data-aba="' + aba + '"]');
+          var n = section
+            ? Array.prototype.filter.call(section.querySelectorAll('article'), shown).length
+            : 0;
+          if (aba === 'lista') counts.textContent = n + ' na lista';
+          else if (aba === 'familia') counts.textContent = n === 1 ? '1 com o filho' : n + ' com o filho';
+          else if (aba === 'videos') counts.textContent = n === 1 ? '1 vídeo' : n + ' vídeos';
+          else counts.textContent = n === 1 ? '1 nesta semana' : n + ' nesta semana';
         }
       }
 
-      function apply(tipo, push) {
-        if (tipo === 'todos') delete root.dataset.tipo;
-        else root.dataset.tipo = tipo;
+      function commit(state, mode) {
+        root.dataset.aba = state.aba;
+        if (state.tipo === 'todos') delete root.dataset.tipo;
+        else root.dataset.tipo = state.tipo;
+        sync();
         var url = new URL(location.href);
-        if (tipo === 'todos') url.searchParams.delete('tipo');
-        else url.searchParams.set('tipo', tipo);
+        url.searchParams.set('aba', state.aba);
+        if (state.tipo === 'todos') url.searchParams.delete('tipo');
+        else url.searchParams.set('tipo', state.tipo);
         var next = url.pathname + url.search + url.hash;
         var current = location.pathname + location.search + location.hash;
-        if (next !== current) {
-          if (push) history.pushState({ tipo: tipo }, '', next);
-          else history.replaceState({ tipo: tipo }, '', next);
-        }
-        sync();
+        if (next === current) return;
+        var hist = { aba: state.aba, tipo: state.tipo };
+        if (mode === 'push') history.pushState(hist, '', next);
+        else history.replaceState(hist, '', next);
       }
 
       buttons.forEach(function (button) {
         button.addEventListener('click', function () {
-          apply(button.getAttribute('data-filter'), true);
+          var tipo = button.getAttribute('data-filter');
+          var aba = root.dataset.aba || 'semana';
+          if (tipo === 'video') commit({ aba: 'videos', tipo: 'todos' }, 'push');
+          else if (aba === 'videos' && tipo !== 'todos') commit({ aba: 'semana', tipo: tipo }, 'push');
+          else commit({ aba: aba, tipo: tipo }, 'push');
+          window.scrollTo(0, 0);
+        });
+      });
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function (event) {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          var aba = tab.getAttribute('data-aba-link');
+          var tipo = root.dataset.tipo || 'todos';
+          if (aba === 'videos' || tipo === 'video') tipo = 'todos';
+          commit({ aba: aba, tipo: tipo }, 'push');
+          window.scrollTo(0, 0);
         });
       });
 
       window.addEventListener('popstate', function () {
-        apply(tipoFromUrl(), false);
+        commit(readState(), 'replace');
       });
 
-      apply(tipoFromUrl(), false);
+      commit(readState(), 'replace');
     })();
   </script>
   <script is:inline>
@@ -524,8 +629,12 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
 
   #minha-lista,
   #semana,
+  #familia,
   #videos,
-  [id^="com-o-filho-"] { scroll-margin-top: 4.5rem; }
+  [id^="com-o-filho-"] {
+    scroll-margin-top: 4.5rem;
+    scroll-margin-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
 
   .story-row {
     display: flex;
@@ -656,6 +765,88 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
   html[data-variant="feed"] main.t-main {
     max-width: 520px;
     padding-top: 1.25rem;
+  }
+
+  html[data-variant="feed"] .t-footer {
+    padding-bottom: calc(2rem + 58px + env(safe-area-inset-bottom, 0px));
+  }
+
+  html[data-variant="feed"] {
+    scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
+  html[data-aba="semana"] [data-aba]:not([data-aba="semana"]),
+  html[data-aba="lista"] [data-aba]:not([data-aba="lista"]),
+  html[data-aba="familia"] [data-aba]:not([data-aba="familia"]),
+  html[data-aba="videos"] [data-aba]:not([data-aba="videos"]) {
+    display: none;
+  }
+
+  .aba-bar {
+    position: fixed;
+    z-index: 45;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #0a0a0a;
+    border-top: 1px solid #1f1f1f;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .aba-bar-row {
+    display: flex;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .aba-bar a {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 50px;
+    min-width: 0;
+    padding: 6px 2px 5px;
+    color: #8e8e8e;
+    text-decoration: none;
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+  }
+
+  .aba-bar a span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .aba-bar svg { display: block; flex: none; }
+  .aba-bar .aba-fill { display: none; }
+
+  html[data-aba="semana"] .aba-bar [data-aba-link="semana"],
+  html[data-aba="lista"] .aba-bar [data-aba-link="lista"],
+  html[data-aba="familia"] .aba-bar [data-aba-link="familia"],
+  html[data-aba="videos"] .aba-bar [data-aba-link="videos"] {
+    color: #f5f5f5;
+  }
+
+  html[data-aba="semana"] .aba-bar [data-aba-link="semana"] .aba-line,
+  html[data-aba="lista"] .aba-bar [data-aba-link="lista"] .aba-line,
+  html[data-aba="familia"] .aba-bar [data-aba-link="familia"] .aba-line,
+  html[data-aba="videos"] .aba-bar [data-aba-link="videos"] .aba-line {
+    display: none;
+  }
+
+  html[data-aba="semana"] .aba-bar [data-aba-link="semana"] .aba-fill,
+  html[data-aba="lista"] .aba-bar [data-aba-link="lista"] .aba-fill,
+  html[data-aba="familia"] .aba-bar [data-aba-link="familia"] .aba-fill,
+  html[data-aba="videos"] .aba-bar [data-aba-link="videos"] .aba-fill {
+    display: inline;
   }
 
   .feed-tabs {
