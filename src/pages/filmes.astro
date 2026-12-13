@@ -1,5 +1,5 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import FilmesApp from '../layouts/FilmesApp.astro';
 import FeedPost from '../components/FeedPost.astro';
 import data from '../data/filmes.json';
 import { withBase } from '../config/site';
@@ -89,10 +89,9 @@ const weekHideCss = weeks
   .join('\n');
 ---
 
-<Layout
-  variant="feed"
-  title="filmes & séries"
-  description="Lista pessoal de filmes e séries do Felipe: o que indicaram para ele e as recomendações da semana."
+<FilmesApp
+  title="Filmes"
+  description="Filmes, séries e vídeos para assistir."
 >
   <script is:inline define:vars={{ weekIds }}>
     (function () {
@@ -116,8 +115,7 @@ const weekHideCss = weeks
   </script>
 
   <header class="t-fade">
-    <h1 class="t-h1"><span class="text-terminal-green">❯</span> filmes & séries</h1>
-    <p class="t-sub">lista pessoal · atualizada em {formatDate(filmes.updated)}</p>
+    <p class="text-dim text-[13px]">atualizada em {formatDate(filmes.updated)}</p>
     <p id="filmes-counts" class="text-dim text-[13px] mt-1">
       {latestAdultCount === 1 ? '1' : String(latestAdultCount)} na semana de {weekChip(latestWeek)}
     </p>
@@ -253,11 +251,6 @@ const weekHideCss = weeks
     )}
     <p data-empty class="text-mid text-[13px]" hidden>nada com esse filtro.</p>
   </section>
-
-  <p class="text-dim text-[11px] mt-10 leading-5">
-    notas do IMDb lidas em {formatDate(filmes.updated)}. pôsteres ficam no repositório.
-    para incluir um título, edite <span class="text-mid">src/data/filmes.json</span>.
-  </p>
 
   <nav class="aba-bar" data-ptr-ignore aria-label="Coleções">
     <div class="aba-bar-row">
@@ -706,7 +699,7 @@ const weekHideCss = weeks
       syncAll();
     })();
   </script>
-</Layout>
+</FilmesApp>
 
 <style is:global set:html={weekHideCss}></style>
 <style is:global>
@@ -836,31 +829,6 @@ const weekHideCss = weeks
     background: #0a0a0a;
     color: #f5f5f5;
     font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  }
-
-  html[data-variant="feed"] .t-header {
-    background: rgba(10, 10, 10, 0.92);
-    border-bottom-color: #1f1f1f;
-  }
-
-  html[data-variant="feed"] .t-logo,
-  html[data-variant="feed"] .t-h1 {
-    color: #f5f5f5;
-    font-family: inherit;
-  }
-
-  html[data-variant="feed"] .t-sub,
-  html[data-variant="feed"] #filmes-counts {
-    font-family: inherit;
-  }
-
-  html[data-variant="feed"] main.t-main {
-    max-width: 520px;
-    padding-top: 1.25rem;
-  }
-
-  html[data-variant="feed"] .t-footer {
-    padding-bottom: calc(2rem + 58px + env(safe-area-inset-bottom, 0px));
   }
 
   html[data-variant="feed"] {
