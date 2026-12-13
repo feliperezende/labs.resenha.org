@@ -17,7 +17,12 @@
 // Optional, closer to the live IMDb record:
 //   OMDB_API_KEY  (free key from https://www.omdbapi.com/apikey.aspx)
 //   When set, empty rating / votes / plot / cast / runtime / year / poster
-//   prefer OMDb. The key is read from the environment, never from argv.
+//   and the Country line prefer OMDb. The key is read from the environment,
+//   never from argv.
+//
+// Production countries (ISO 3166-1 alpha-2, main country first):
+//   OMDb Country, else the name-matched Cinemeta country string, else
+//   Wikidata P495. English names are mapped; an unknown name is skipped.
 //
 // Hand-written fields are left alone: synopsisPt, whereToWatch, titlePt,
 // recommendation, status, myRating, opinion, reason, group, aka, id.
@@ -104,6 +109,112 @@ async function fromCinemeta(imdbId, acceptedNames) {
     console.warn(`  cinemeta ignorado (${found.map((meta) => meta.name).join(' / ')}) — não bate com o título do IMDb`);
   }
   return null;
+}
+
+// English names as OMDb and Cinemeta print them. Not a guess about a title.
+const COUNTRY_CODES = {
+  'united states': 'US',
+  'united states of america': 'US',
+  usa: 'US',
+  'u.s.': 'US',
+  'u.s.a.': 'US',
+  'united kingdom': 'GB',
+  uk: 'GB',
+  'great britain': 'GB',
+  brazil: 'BR',
+  spain: 'ES',
+  france: 'FR',
+  australia: 'AU',
+  canada: 'CA',
+  venezuela: 'VE',
+  colombia: 'CO',
+  'new zealand': 'NZ',
+  japan: 'JP',
+  austria: 'AT',
+  'czech republic': 'CZ',
+  czechia: 'CZ',
+  germany: 'DE',
+  iceland: 'IS',
+  iraq: 'IQ',
+  mexico: 'MX',
+  italy: 'IT',
+  argentina: 'AR',
+  portugal: 'PT',
+  ireland: 'IE',
+  'republic of ireland': 'IE',
+  'south korea': 'KR',
+  'korea, republic of': 'KR',
+  'republic of korea': 'KR',
+  china: 'CN',
+  'hong kong': 'HK',
+  taiwan: 'TW',
+  india: 'IN',
+  'south africa': 'ZA',
+  sweden: 'SE',
+  norway: 'NO',
+  denmark: 'DK',
+  finland: 'FI',
+  netherlands: 'NL',
+  belgium: 'BE',
+  switzerland: 'CH',
+  poland: 'PL',
+  russia: 'RU',
+  'russian federation': 'RU',
+  ukraine: 'UA',
+  turkey: 'TR',
+  israel: 'IL',
+  greece: 'GR',
+  hungary: 'HU',
+  romania: 'RO',
+  chile: 'CL',
+  peru: 'PE',
+  uruguay: 'UY',
+  cuba: 'CU',
+  'puerto rico': 'PR',
+  luxembourg: 'LU',
+  'united arab emirates': 'AE',
+  qatar: 'QA',
+  singapore: 'SG',
+  thailand: 'TH',
+  indonesia: 'ID',
+  philippines: 'PH',
+  'west germany': 'DE',
+  'soviet union': 'SU',
+  yugoslavia: 'YU',
+};
+
+function codesFromCountryText(text) {
+  if (!text || text === 'N/A') return [];
+  const codes = [];
+  for (const part of String(text).split(',')) {
+    const key = part.trim().toLowerCase();
+    if (!key) continue;
+    const code = COUNTRY_CODES[key];
+    if (!code) {
+      console.warn(`  país não mapeado: ${part.trim()}`);
+      continue;
+    }
+    if (!codes.includes(code)) codes.push(code);
+  }
+  return codes;
+}
+
+async function fromWikidata(imdbId) {
+  const query = `
+    SELECT ?code WHERE {
+      ?item wdt:P345 "${imdbId}" .
+      ?item p:P495 ?stmt .
+      ?stmt ps:P495 ?country .
+      ?country wdt:P297 ?code .
+    }`;
+  const url = `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(query)}`;
+  const body = await getJson(url);
+  const codes = [];
+  for (const row of body.results?.bindings ?? []) {
+    const code = row.code?.value;
+    if (code && /^[A-Z]{2}$/.test(code) && !codes.includes(code)) codes.push(code);
+  }
+  return codes;
 }
 
 async function fromOmdb(imdbId) {
@@ -237,6 +348,18 @@ async function enrich(title) {
 
   const votes = omdb?.imdbVotes && omdb.imdbVotes !== 'N/A' ? votesLabel(omdb.imdbVotes) : null;
   fill(title, 'imdbVotesLabel', votes);
+
+  let countries = codesFromCountryText(omdb?.Country);
+  if (countries.length === 0) countries = codesFromCountryText(meta?.country);
+  if (countries.length === 0) {
+    try {
+      countries = await fromWikidata(title.imdbId);
+    } catch (error) {
+      console.warn(`  wikidata: ${error.message}`);
+    }
+  }
+  if (countries.length === 0) console.log('  country: fonte sem país — deixado vazio');
+  fill(title, 'country', countries);
 
   try {
     await downloadPoster(title.imdbId, hit);

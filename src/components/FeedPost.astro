@@ -7,6 +7,7 @@ import {
   imdbUrl,
   kindLabel,
   lengthText,
+  originFlags,
   posterSrc,
   relativeWhen,
   statusLabel,
@@ -55,6 +56,8 @@ const seasonEpisodesAttr = seasonEpisodes.join(',');
 const slideCount = isVideo ? 4 : 4 + (showWhy ? 1 : 0) + (hasEpisodes ? 1 : 0);
 const caption =
   title.synopsisPt.length > 180 ? `${title.synopsisPt.slice(0, 177).replace(/\s+\S*$/, '')}…` : title.synopsisPt;
+const flags = originFlags(title);
+const flagNames = flags.map((flag) => flag.name).join(', ');
 
 const palettes = [
   { bg: '#3a0a15', fg: '#ffb3a0' },
@@ -77,6 +80,11 @@ const palette = palettes[[...service].reduce((sum, char) => sum + char.charCodeA
 
   <h2 class="post-hook">
     {title.titlePt}
+    {flags.length > 0 && (
+      <span class="origin-flags" title={flagNames} aria-label={flagNames}>
+        {flags.map((flag) => <span class="origin-flag">{flag.emoji}</span>)}
+      </span>
+    )}
     {sameName ? null : <span>{title.titleOriginal}</span>}
   </h2>
 

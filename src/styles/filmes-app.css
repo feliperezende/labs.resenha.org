@@ -82,6 +82,22 @@
   display: block;
 }
 
+.origin-flags {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  vertical-align: -0.05em;
+}
+
+.origin-flag {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-variant-emoji: emoji;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
 .app-main {
   box-sizing: border-box;
   width: 100%;

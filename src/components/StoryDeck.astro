@@ -5,6 +5,7 @@ import {
   formatRating,
   imdbUrl,
   lengthText,
+  originFlags,
   posterSrc,
   statusLabel,
   watchChip,
@@ -69,6 +70,8 @@ function stickerFor(title: TitleEntry): string | null {
     const sticker = stickerFor(title);
     const rating = title.imdbRating == null ? 'sem nota' : formatRating(title.imdbRating);
     const also = title.whereToWatch.slice(1);
+    const flags = originFlags(title);
+    const flagNames = flags.map((flag) => flag.name).join(', ');
     return (
       <article class="stories-slide" data-slide data-label={title.titlePt} hidden>
         <img class="stories-bg" src={posterSrc(title)} alt="" />
@@ -84,7 +87,15 @@ function stickerFor(title: TitleEntry): string | null {
           <div class="stories-copy">
             {sticker && <p class="stories-sticker">{sticker}</p>}
             <h2>{title.titlePt}</h2>
-            <p class="stories-meta">{slideLabel(title)}</p>
+            <p class="stories-meta">
+              {flags.length > 0 && (
+                <span class="origin-flags" title={flagNames} aria-label={flagNames}>
+                  {flags.map((flag) => <span class="origin-flag">{flag.emoji}</span>)}
+                </span>
+              )}
+              {flags.length > 0 && slideLabel(title) ? ' · ' : ''}
+              {slideLabel(title)}
+            </p>
             <p class="stories-chip">
               <span>onde assistir</span>
               <strong>{chip.label}</strong>

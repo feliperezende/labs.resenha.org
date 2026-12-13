@@ -115,6 +115,11 @@ export interface TitleEntry {
   via?: { by: string; url: string; on?: string | null } | null;
   /** When the video was added to the page. YYYY-MM-DD. */
   addedAt?: string | null;
+  /**
+   * Production countries, ISO 3166-1 alpha-2, main country first.
+   * Omitted when no source lists one (videos, usually).
+   */
+  country?: string[] | null;
 }
 
 export interface Week {
@@ -188,6 +193,21 @@ export function lengthText(title: TitleEntry): string | null {
 
 export function imdbUrl(imdbId: string): string {
   return `https://www.imdb.com/title/${imdbId}/`;
+}
+
+const REGION_NAMES = new Intl.DisplayNames(['pt-BR'], { type: 'region' });
+
+/** Up to three flag emojis, main country first, with the pt-BR country name. */
+export function originFlags(title: TitleEntry, limit = 3): { emoji: string; name: string }[] {
+  const flags = [];
+  for (const code of title.country ?? []) {
+    if (!/^[A-Za-z]{2}$/.test(code)) continue;
+    const iso = code.toUpperCase();
+    const emoji = String.fromCodePoint(...iso.split('').map((char) => 0x1f1e6 + char.charCodeAt(0) - 65));
+    flags.push({ emoji, name: REGION_NAMES.of(iso) ?? iso });
+    if (flags.length >= limit) break;
+  }
+  return flags;
 }
 
 export function posterSrc(title: TitleEntry): string {
@@ -402,6 +422,12 @@ export function assertFilmes(data: FilmesData): void {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(week)) {
         throw new Error(`filmes.json: alsoWeeks inválido em ${title.id}`);
       }
+    }
+    if (title.type !== 'video') {
+      if (!title.country?.length) throw new Error(`filmes.json: country ausente em ${title.id}`);
+    }
+    for (const code of title.country ?? []) {
+      if (!/^[A-Z]{2}$/.test(code)) throw new Error(`filmes.json: country inválido em ${title.id}: ${code}`);
     }
     posterSrc(title);
   }
