@@ -37,7 +37,8 @@ const people = [
   title.creators?.length ? `Criação: ${title.creators.join(', ')}` : null,
 ].filter(Boolean);
 const why = [badge, sticker, title.reason].filter(Boolean).join(' · ');
-const showWhy = Boolean(title.reason || badge || sticker);
+const showWhy = Boolean(title.reason || badge || sticker || title.opinion);
+const opinionAside = title.opinion && title.myRating != null ? title.opinion : null;
 const episodeCount = title.type === 'series' ? title.episodes ?? 0 : 0;
 const seasonEpisodes =
   title.type === 'series'
@@ -162,6 +163,7 @@ const palette = palettes[[...service].reduce((sum, char) => sum + char.charCodeA
           <p class="slide-kicker">{badge || 'Por que'}</p>
           <h3>{title.reason ? 'Por que entra' : badge}</h3>
           {title.reason && <p>{title.reason}</p>}
+          {opinionAside && <p class="slide-note">{opinionAside}</p>}
           {sticker && <p class="slide-note">{sticker}</p>}
         </section>
       )}
