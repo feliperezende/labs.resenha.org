@@ -1,5 +1,5 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import FilmesApp from '../../layouts/FilmesApp.astro';
 import StoryDeck from '../../components/StoryDeck.astro';
 import data from '../../data/filmes.json';
 import { withBase } from '../../config/site';
@@ -37,9 +37,9 @@ function sectionHash(collection: string, weekOf?: string | null): string {
 }
 ---
 
-<Layout
-  bare
-  title="stories · filmes"
+<FilmesApp
+  stories
+  title="Stories · Filmes"
   description="Sessão em stories dos filmes para ver com o Antonio."
 >
   <script is:inline>
@@ -331,7 +331,7 @@ function sectionHash(collection: string, weekOf?: string | null): string {
       requestAnimationFrame(tick);
     })();
   </script>
-</Layout>
+</FilmesApp>
 
 <style is:global>
   html:has(.stories-stage),
@@ -403,7 +403,7 @@ function sectionHash(collection: string, weekOf?: string | null): string {
   .stories-bars {
     position: absolute;
     z-index: 5;
-    top: 12px;
+    top: calc(12px + env(safe-area-inset-top, 0px));
     left: 12px;
     right: 52px;
     display: flex;
@@ -429,7 +429,7 @@ function sectionHash(collection: string, weekOf?: string | null): string {
   .stories-close {
     position: absolute;
     z-index: 6;
-    top: 22px;
+    top: calc(10px + env(safe-area-inset-top, 0px));
     right: 8px;
     width: 40px;
     height: 40px;
@@ -485,7 +485,7 @@ function sectionHash(collection: string, weekOf?: string | null): string {
     flex-direction: column;
     align-items: center;
     box-sizing: border-box;
-    padding: 42px 16px 12px;
+    padding: calc(42px + env(safe-area-inset-top, 0px)) 16px calc(12px + env(safe-area-inset-bottom, 0px));
     overflow: hidden;
   }
 
