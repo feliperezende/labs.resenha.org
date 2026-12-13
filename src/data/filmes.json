@@ -57,6 +57,9 @@
       "opinion": "Bom",
       "alsoWeeks": [
         "2026-11-28"
+      ],
+      "country": [
+        "US"
       ]
     },
     {
@@ -100,7 +103,11 @@
       },
       "status": "to-watch",
       "myRating": null,
-      "opinion": null
+      "opinion": null,
+      "country": [
+        "ES",
+        "FR"
+      ]
     },
     {
       "id": "tudo-pode-ser-visto",
@@ -146,7 +153,10 @@
       "status": "watched",
       "myRating": null,
       "watchedOn": "2026-11-29",
-      "opinion": "gostei"
+      "opinion": "gostei",
+      "country": [
+        "US"
+      ]
     },
     {
       "id": "dinheiro-facil",
@@ -202,6 +212,9 @@
       "alsoWeeks": [
         "2026-12-04",
         "2026-12-11"
+      ],
+      "country": [
+        "US"
       ]
     },
     {
@@ -253,7 +266,10 @@
       },
       "status": "to-watch",
       "myRating": null,
-      "opinion": null
+      "opinion": null,
+      "country": [
+        "US"
+      ]
     },
     {
       "id": "paradise",
@@ -296,6 +312,9 @@
       "alsoWeeks": [
         "2026-12-04",
         "2026-12-11"
+      ],
+      "country": [
+        "US"
       ]
     },
     {
@@ -339,7 +358,12 @@
       "watchedOn": "2026-11-28",
       "watchedWith": "o filho Antonio",
       "familyFriendly": true,
-      "opinion": null
+      "opinion": null,
+      "country": [
+        "US",
+        "AU",
+        "CA"
+      ]
     },
     {
       "id": "the-rehearsal",
@@ -380,7 +404,10 @@
       "opinion": null,
       "releaseDate": "2022-07-15",
       "imdbFetchedAt": "2026-12-06",
-      "imdbSource": "https://v3-cinemeta.strem.io"
+      "imdbSource": "https://v3-cinemeta.strem.io",
+      "country": [
+        "US"
+      ]
     },
     {
       "id": "a-historia-do-concreto",
@@ -421,7 +448,10 @@
       "status": "to-watch",
       "myRating": null,
       "opinion": null,
-      "ageRating": "14"
+      "ageRating": "14",
+      "country": [
+        "US"
+      ]
     }
   ],
   "weeks": [
@@ -465,7 +495,10 @@
             }
           ],
           "reason": "Documentário de true crime, no Netflix.",
-          "group": null
+          "group": null,
+          "country": [
+            "ES"
+          ]
         },
         {
           "id": "o-assobiador",
@@ -500,7 +533,12 @@
             }
           ],
           "reason": "Terror, no ar na HBO Max desde 11 dez.",
-          "group": null
+          "group": null,
+          "country": [
+            "VE",
+            "US",
+            "CO"
+          ]
         },
         {
           "id": "virtuosas",
@@ -536,7 +574,10 @@
             }
           ],
           "reason": "Terror e suspense. Premiado na 49ª Mostra de São Paulo; no Netflix desde 10 dez.",
-          "group": null
+          "group": null,
+          "country": [
+            "BR"
+          ]
         },
         {
           "id": "dia-d",
@@ -585,7 +626,13 @@
             }
           ],
           "reason": "O grande suspense de ficção científica da semana. Spielberg, no Prime Video a partir de 12 dez.",
-          "group": null
+          "group": null,
+          "country": [
+            "US",
+            "CA",
+            "NZ",
+            "JP"
+          ]
         },
         {
           "id": "a-maravilhosa-arvore-encantada",
@@ -637,7 +684,12 @@
           ],
           "reason": "Fantasia para ver com o Antonio.",
           "group": "familia",
-          "familyFriendly": true
+          "familyFriendly": true,
+          "country": [
+            "GB",
+            "US",
+            "FR"
+          ]
         },
         {
           "id": "rio-2",
@@ -680,7 +732,11 @@
           ],
           "reason": "Animação para a família. Foi o nº 1 do Top 10 de filmes da Netflix no Brasil de 30 nov a 6 dez.",
           "group": "familia",
-          "familyFriendly": true
+          "familyFriendly": true,
+          "country": [
+            "US",
+            "IQ"
+          ]
         }
       ]
     },
@@ -725,7 +781,10 @@
             }
           ],
           "reason": "Documentário de fraude, no mesmo chão de Tudo Pode Ser Visto, que ele já viu e gostou. Três episódios, todos no ar.",
-          "group": null
+          "group": null,
+          "country": [
+            "US"
+          ]
         },
         {
           "id": "a-hora-do-diabo",
@@ -767,7 +826,10 @@
             }
           ],
           "reason": "Horror e suspense. A temporada final estreou nesta semana e a série está no Prime Video.",
-          "group": null
+          "group": null,
+          "country": [
+            "GB"
+          ]
         },
         {
           "id": "noite-violenta-2",
@@ -805,7 +867,10 @@
             }
           ],
           "reason": "Ação de Natal, com o Papai Noel de David Harbour. Não é sessão para a família.",
-          "group": null
+          "group": null,
+          "country": [
+            "US"
+          ]
         },
         {
           "id": "diario-banana-natal",
@@ -843,7 +908,10 @@
           ],
           "reason": "Animação para ver com o Antonio, depois de Tipo Irmãs, que ele deu 10.",
           "group": "familia",
-          "familyFriendly": true
+          "familyFriendly": true,
+          "country": [
+            "US"
+          ]
         },
         {
           "id": "toy-story-5",
@@ -886,7 +954,10 @@
           ],
           "reason": "Pixar no auge, aventura engraçada e com coração, pra repetir o sucesso de Tipo Irmãs.",
           "group": "familia",
-          "familyFriendly": true
+          "familyFriendly": true,
+          "country": [
+            "US"
+          ]
         },
         {
           "id": "super-mario-galaxy",
@@ -927,7 +998,11 @@
           ],
           "reason": "Colorido, rápido e cheio de ação.",
           "group": "familia",
-          "familyFriendly": true
+          "familyFriendly": true,
+          "country": [
+            "JP",
+            "US"
+          ]
         },
         {
           "id": "zootopia-2",
@@ -969,7 +1044,14 @@
           ],
           "reason": "Animação de investigação: suspense pra você, bichos pro Antonio.",
           "group": "familia",
-          "familyFriendly": true
+          "familyFriendly": true,
+          "country": [
+            "US",
+            "AU",
+            "CA",
+            "JP",
+            "GB"
+          ]
         },
         {
           "id": "klaus",
@@ -1007,7 +1089,15 @@
           ],
           "reason": "Um dos filmes de Natal mais lindos já feitos.",
           "group": "familia",
-          "familyFriendly": true
+          "familyFriendly": true,
+          "country": [
+            "ES",
+            "GB",
+            "US",
+            "AT",
+            "CA",
+            "FR"
+          ]
         },
         {
           "id": "gatola-da-cartola",
@@ -1047,7 +1137,10 @@
           ],
           "reason": "Animação nova, bem infantil, pra um passeio de cinema.",
           "group": "familia",
-          "familyFriendly": true
+          "familyFriendly": true,
+          "country": [
+            "US"
+          ]
         },
         {
           "id": "shrek",
@@ -1094,7 +1187,10 @@
           ],
           "reason": "O clássico que todo pai adora rever, agora na telona com o Antonio.",
           "group": "familia",
-          "familyFriendly": true
+          "familyFriendly": true,
+          "country": [
+            "US"
+          ]
         },
         {
           "id": "galinha-pintadinha",
@@ -1138,7 +1234,10 @@
           "reason": "Para os pequenos. Animação brasileira em cartaz, sessão curta.",
           "group": "familia",
           "familyFriendly": true,
-          "audienceLabel": "para os pequenos"
+          "audienceLabel": "para os pequenos",
+          "country": [
+            "BR"
+          ]
         }
       ]
     },
@@ -1179,7 +1278,10 @@
             }
           ],
           "reason": "Suspense policial: a vítima de um serial killer reaparece e a investigação vira infiltração. É a tensão que ele procura em true crime.",
-          "group": null
+          "group": null,
+          "country": [
+            "US"
+          ]
         },
         {
           "id": "backrooms",
@@ -1216,7 +1318,11 @@
             }
           ],
           "reason": "Terror com trechos em found footage, no espírito de A Bruxa de Blair — um dos favoritos — dentro da lenda dos backrooms.",
-          "group": null
+          "group": null,
+          "country": [
+            "US",
+            "CA"
+          ]
         },
         {
           "id": "o-crime-de-pazos",
@@ -1263,7 +1369,10 @@
             }
           ],
           "reason": "True crime espanhol, em três episódios: um ataque numa vila e um sargento que não acredita no marido.",
-          "group": null
+          "group": null,
+          "country": [
+            "ES"
+          ]
         },
         {
           "id": "natalee-holloway",
@@ -1303,7 +1412,10 @@
             }
           ],
           "reason": "Documentário true crime. O desaparecimento de Natalee Holloway contado pela mãe, vinte anos depois.",
-          "group": null
+          "group": null,
+          "country": [
+            "US"
+          ]
         },
         {
           "id": "a-odisseia",
@@ -1345,7 +1457,14 @@
             }
           ],
           "reason": "Nolan, um dos favoritos, numa epopeia de ação. A Odisseia está no centro do gosto dele.",
-          "group": null
+          "group": null,
+          "country": [
+            "GB",
+            "US",
+            "CA",
+            "NZ",
+            "IS"
+          ]
         },
         {
           "id": "blade-runner-2099",
@@ -1384,7 +1503,11 @@
             }
           ],
           "reason": "Ficção científica de ação no universo de Blade Runner, cinquenta anos depois de 2049.",
-          "group": null
+          "group": null,
+          "country": [
+            "US",
+            "CZ"
+          ]
         },
         {
           "id": "cidade-de-deus",
@@ -1425,7 +1548,10 @@
             }
           ],
           "reason": "Crime brasileiro, ação e tensão. A continuação de Cidade de Deus, com tráfico, polícia e milícia.",
-          "group": null
+          "group": null,
+          "country": [
+            "BR"
+          ]
         },
         {
           "id": "quasimodo",
@@ -1463,7 +1589,10 @@
             }
           ],
           "reason": "Releitura sombria e gótica do Corcunda. Mais suspense de época do que conto infantil — o lado escuro da semana.",
-          "group": null
+          "group": null,
+          "country": [
+            "FR"
+          ]
         },
         {
           "id": "homem-aranha",
@@ -1500,7 +1629,13 @@
             }
           ],
           "reason": "Ação em escala grande. Peter sozinho numa cidade que esqueceu o nome dele, contra uma ameaça invisível.",
-          "group": null
+          "group": null,
+          "country": [
+            "US",
+            "CA",
+            "GB",
+            "DE"
+          ]
         },
         {
           "id": "terra-de-bandidos",
@@ -1541,7 +1676,11 @@
             }
           ],
           "reason": "Crime e ação de gângster, no espírito de Tarantino: lealdade, traição e bala. Nota alta e em alta no Paramount+.",
-          "group": null
+          "group": null,
+          "country": [
+            "GB",
+            "US"
+          ]
         },
         {
           "id": "yellowjackets",
@@ -1581,7 +1720,10 @@
             }
           ],
           "reason": "Terror de sobrevivência: isolamento, paranoia e o que a fome faz com um grupo. O lado A Bruxa de Blair da semana.",
-          "group": null
+          "group": null,
+          "country": [
+            "US"
+          ]
         },
         {
           "id": "karen-read",
@@ -1622,6 +1764,9 @@
           ],
           "reason": "True crime curto, três episódios, caso real de tribunal. É o formato de documentário que ele mais procura.",
           "group": null,
+          "country": [
+            "US"
+          ],
           "alsoWeeks": [
             "2026-12-04"
           ]
@@ -1663,7 +1808,10 @@
             }
           ],
           "reason": "Horror de cidade presa, noite após noite. Tensão constante e uma das mais bem avaliadas do gênero.",
-          "group": null
+          "group": null,
+          "country": [
+            "US"
+          ]
         },
         {
           "id": "pinguim",
@@ -1699,7 +1847,10 @@
             }
           ],
           "reason": "Crime e ação: um vilão subindo no império. Minissérie curta, nota alta, no HBO Max.",
-          "group": null
+          "group": null,
+          "country": [
+            "US"
+          ]
         },
         {
           "id": "slow-horses",
@@ -1740,7 +1891,11 @@
             }
           ],
           "reason": "Suspense de espionagem, das mais bem avaliadas. Espiões falhos, trama fria, no espírito de Nolan.",
-          "group": null
+          "group": null,
+          "country": [
+            "GB",
+            "US"
+          ]
         },
         {
           "id": "black-doves",
@@ -1776,7 +1931,10 @@
             }
           ],
           "reason": "Suspense e ação de espionagem, identidades duplas em Londres. A segunda temporada está na Netflix.",
-          "group": null
+          "group": null,
+          "country": [
+            "GB"
+          ]
         },
         {
           "id": "crystal-lake",
@@ -1812,7 +1970,10 @@
             }
           ],
           "reason": "Terror de acampamento, a origem de Jason. Horror direto, do tipo que ele já separa na lista.",
-          "group": null
+          "group": null,
+          "country": [
+            "US"
+          ]
         },
         {
           "id": "mickey-esqueceram-de-mim",
@@ -1848,7 +2009,10 @@
             }
           ],
           "reason": "Sessão com o filho. Especial de Natal do Mickey, curto, no Disney+.",
-          "group": "familia"
+          "group": "familia",
+          "country": [
+            "US"
+          ]
         },
         {
           "id": "enfeiticadas",
@@ -1887,7 +2051,10 @@
             }
           ],
           "reason": "Sessão com o filho. Animação da Disney nos cinemas: uma adolescente descobre que é bruxa.",
-          "group": "familia"
+          "group": "familia",
+          "country": [
+            "US"
+          ]
         },
         {
           "id": "o-pequeno-guerreiro",
@@ -1921,7 +2088,10 @@
             }
           ],
           "reason": "Sessão com o filho. O tio, um Navy SEAL, ensina coragem a um menino que apanha na escola.",
-          "group": "familia"
+          "group": "familia",
+          "country": [
+            "US"
+          ]
         }
       ]
     }
