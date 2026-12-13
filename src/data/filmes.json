@@ -1,8 +1,64 @@
 {
   "schemaVersion": 2,
-  "updated": "2026-12-11",
+  "updated": "2026-12-13",
   "taste": "documentários true crime, horror, suspense e ação. favoritos: a bruxa de blair, matrix, a odisseia, inception, tarantino, nolan.",
   "watchlist": [
+    {
+      "id": "obsessao",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Obsessão",
+      "titleOriginal": "Obsession",
+      "aka": [
+        "Obsession: A Felicidade é Relativa"
+      ],
+      "year": 2026,
+      "imdbId": "tt37287335",
+      "imdbRating": 7.8,
+      "imdbVotesLabel": "452 mil",
+      "imdbFetchedAt": "2026-12-13",
+      "imdbSource": "https://www.justwatch.com/br/filme/obsessao-2026",
+      "poster": null,
+      "synopsisPt": "Depois de quebrar o misterioso Salgueiro de Um Desejo para conquistar a paixão, um romântico vê o pedido se realizar e descobre que alguns desejos têm um preço sinistro.",
+      "synopsisEn": "After breaking the mysterious One Wish Willow to win his crush's heart, a hopeless romantic gets exactly what he asked for and discovers that some desires come at a dark, sinister price.",
+      "cast": [
+        "Michael Johnston",
+        "Inde Navarrette",
+        "Cooper Tomlinson"
+      ],
+      "directors": [
+        "Curry Barker"
+      ],
+      "releaseDate": "2026-05-15",
+      "runtimeMinutes": 111,
+      "whereToWatch": [
+        {
+          "name": "Prime Video",
+          "kind": "stream",
+          "detail": "no catálogo desde 14 nov 2026"
+        },
+        {
+          "name": "Apple TV",
+          "kind": "buy",
+          "detail": "aluguel ou compra"
+        },
+        {
+          "name": "Amazon",
+          "kind": "buy",
+          "detail": "aluguel ou compra"
+        }
+      ],
+      "reason": "Terror sobrenatural: um desejo romântico vira pesadelo. Horror direto, do jeito que a lista pede.",
+      "group": null,
+      "ageRating": "18",
+      "status": "watched",
+      "myRating": 6,
+      "watchedOn": "2026-12-13",
+      "opinion": "Bom",
+      "alsoWeeks": [
+        "2026-11-28"
+      ]
+    },
     {
       "id": "a-bola-preta",
       "kind": "film",
@@ -1123,43 +1179,6 @@
             }
           ],
           "reason": "Suspense policial: a vítima de um serial killer reaparece e a investigação vira infiltração. É a tensão que ele procura em true crime.",
-          "group": null
-        },
-        {
-          "id": "obsessao",
-          "kind": "film",
-          "type": "movie",
-          "titlePt": "Obsession: A Felicidade é Relativa",
-          "titleOriginal": "Obsession",
-          "aka": [
-            "Obsessão"
-          ],
-          "year": 2026,
-          "imdbId": "tt37287335",
-          "imdbRating": 7.8,
-          "imdbVotesLabel": "442 mil",
-          "imdbFetchedAt": "2026-11-28",
-          "imdbSource": "https://www.justwatch.com/us/movie/obsession-2026",
-          "poster": null,
-          "synopsisPt": "Depois de quebrar o misterioso Salgueiro de Um Desejo para conquistar a paixão, um romântico vê o pedido se realizar e descobre que alguns desejos têm um preço sinistro.",
-          "synopsisEn": "After breaking the mysterious One Wish Willow to win his crush's heart, a hopeless romantic gets exactly what he asked for and discovers that some desires come at a dark, sinister price.",
-          "cast": [
-            "Michael Johnston",
-            "Inde Navarrette",
-            "Cooper Tomlinson"
-          ],
-          "directors": [
-            "Curry Barker"
-          ],
-          "releaseDate": "2026-05-15",
-          "runtimeMinutes": 109,
-          "whereToWatch": [
-            {
-              "name": "Prime Video",
-              "kind": "stream"
-            }
-          ],
-          "reason": "Terror sobrenatural: um desejo romântico vira pesadelo. Horror direto, do jeito que a lista pede.",
           "group": null
         },
         {
