@@ -9,6 +9,7 @@ import {
   lengthText,
   originFlags,
   posterSrc,
+  recommendationText,
   relativeWhen,
   statusLabel,
   watchedBadge,
@@ -229,5 +230,14 @@ const palette = palettes[[...service].reduce((sum, char) => sum + char.charCodeA
     </p>
   )}
   <p class="post-caption"><strong>{service}</strong> {caption}</p>
+  {title.recommendation && (
+    <p class="post-source">
+      {title.recommendation.url ? (
+        <a href={title.recommendation.url} target="_blank" rel="noopener">{recommendationText(title.recommendation)}</a>
+      ) : (
+        recommendationText(title.recommendation)
+      )}
+    </p>
+  )}
   <time class="post-time" datetime={addedOn}>{relativeWhen(addedOn)}</time>
 </article>

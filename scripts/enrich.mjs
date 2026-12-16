@@ -91,9 +91,10 @@ async function imdbSuggestion(imdbId) {
 // Cinemeta's /movie/ route sometimes returns a different film for a series id
 // (same imdb id, wrong name). Only keep a record whose name matches the IMDb
 // suggestion or the title already in the file.
-async function fromCinemeta(imdbId, acceptedNames) {
+async function fromCinemeta(imdbId, acceptedNames, preferredType = 'movie') {
   const found = [];
-  for (const type of ['movie', 'series']) {
+  const order = preferredType === 'series' ? ['series', 'movie'] : ['movie', 'series'];
+  for (const type of order) {
     try {
       const body = await getJson(`https://v3-cinemeta.strem.io/meta/${type}/${imdbId}.json`);
       const meta = body.meta;
@@ -292,7 +293,11 @@ async function enrich(title) {
   const hit = await imdbSuggestion(title.imdbId);
   const accepted = [hit?.l, title.titleOriginal, title.titlePt];
   const [meta, omdb] = await Promise.all([
-    fromCinemeta(title.imdbId, accepted),
+    fromCinemeta(
+      title.imdbId,
+      accepted,
+      title.type === 'series' || ['series', 'miniseries', 'docuseries'].includes(title.kind) ? 'series' : 'movie',
+    ),
     fromOmdb(title.imdbId),
   ]);
   if (!meta && !omdb) console.warn('  nenhuma fonte devolveu ficha');
