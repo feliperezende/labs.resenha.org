@@ -32,6 +32,8 @@ export interface Recommendation {
   on: string;
   /** Where it was seen, when nobody in particular recommended it. e.g. "TikTok". */
   channel?: string | null;
+  /** Link to the recommendation, when there is one. */
+  url?: string | null;
 }
 
 export interface TitleEntry {
