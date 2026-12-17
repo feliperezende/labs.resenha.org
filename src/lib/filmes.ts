@@ -240,7 +240,10 @@ export function posterSrc(title: TitleEntry): string {
 export function recommendationText(rec: Recommendation): string {
   const when = formatDate(rec.on);
   if (rec.by) return `indicado por ${rec.by} · ${when}`;
-  if (rec.channel) return `visto no ${rec.channel} · ${when}`;
+  if (rec.channel) {
+    const source = /^lista\b/i.test(rec.channel) ? rec.channel : `visto no ${rec.channel}`;
+    return `${source} · ${when}`;
+  }
   return when;
 }
 

@@ -1,8 +1,1705 @@
 {
   "schemaVersion": 2,
-  "updated": "2026-12-13",
+  "updated": "2026-12-16",
   "taste": "documentários true crime, horror, suspense e ação. favoritos: a bruxa de blair, matrix, a odisseia, inception, tarantino, nolan.",
   "watchlist": [
+    {
+      "id": "depois-de-horas",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Depois de Horas",
+      "titleOriginal": "After Hours",
+      "year": 1985,
+      "imdbId": "tt0088680",
+      "imdbRating": 7.6,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Um homem perde o último trem em Manhattan e cada encontro da noite piora a situação.",
+      "synopsisEn": "Ordinary word processor Paul Hackett experiences the worst night of his life after he agrees to visit Marcy, a Soho resident that he met that evening at a coffee shop.",
+      "cast": [
+        "Griffin Dunne",
+        "Rosanna Arquette",
+        "Verna Bloom"
+      ],
+      "directors": [
+        "Martin Scorsese"
+      ],
+      "releaseDate": "1985-10-11",
+      "runtimeMinutes": 97,
+      "whereToWatch": [
+        {
+          "name": "HBO Max",
+          "kind": "stream"
+        },
+        {
+          "name": "Looke",
+          "kind": "stream"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2133231023936946355"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "aka": [
+        "Nova Iorque Fora de Horas"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "bom-comportamento",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Bom Comportamento",
+      "titleOriginal": "Good Time",
+      "year": 2017,
+      "imdbId": "tt4846232",
+      "imdbRating": 7.3,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Dois irmãos tentam um assalto e a fuga vira uma noite sem saída pela cidade.",
+      "synopsisEn": "After a botched robbery lands his brother in jail, a small-time criminal traverses the depraved underbelly of New York City in search of bail money.",
+      "cast": [
+        "Robert Pattinson",
+        "Benny Safdie",
+        "Jennifer Jason Leigh"
+      ],
+      "directors": [
+        "Benny Safdie",
+        "Josh Safdie"
+      ],
+      "releaseDate": "2017-08-25",
+      "runtimeMinutes": 101,
+      "whereToWatch": [
+        {
+          "name": "Prime Video",
+          "kind": "stream"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2133231023936946355"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "LU",
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "o-odio",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "O Ódio",
+      "titleOriginal": "La Haine",
+      "year": 1995,
+      "imdbId": "tt0113247",
+      "imdbRating": 8.1,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Depois de um protesto em Paris, três jovens passam um dia inteiro entre a polícia e o bairro.",
+      "synopsisEn": "24 hours in the lives of three young men in the French suburbs the day after a violent riot.",
+      "cast": [
+        "Vincent Cassel",
+        "Hubert Koundé",
+        "Saïd Taghmaoui"
+      ],
+      "directors": [
+        "Mathieu Kassovitz"
+      ],
+      "releaseDate": "1996-02-23",
+      "runtimeMinutes": 98,
+      "whereToWatch": [
+        {
+          "name": "Reserva Imovision",
+          "kind": "stream",
+          "detail": "canal da Amazon"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2133231023936946355"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "FR"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "colateral",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Colateral",
+      "titleOriginal": "Collateral",
+      "year": 2004,
+      "imdbId": "tt0369339",
+      "imdbRating": 7.5,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Um taxista vira refém de um assassino de aluguel, e a noite em Los Angeles vira uma lista de alvos.",
+      "synopsisEn": "A cab driver finds himself the hostage of an engaging contract killer as he makes his rounds from hit to hit during one night in Los Angeles.",
+      "cast": [
+        "Tom Cruise",
+        "Jamie Foxx",
+        "Jada Pinkett Smith"
+      ],
+      "directors": [
+        "Michael Mann"
+      ],
+      "releaseDate": "2004-08-06",
+      "runtimeMinutes": 120,
+      "whereToWatch": [
+        {
+          "name": "Apple TV",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        },
+        {
+          "name": "Amazon Video",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2133231023936946355"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "victoria",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Victoria",
+      "titleOriginal": "Victoria",
+      "year": 2015,
+      "imdbId": "tt4226388",
+      "imdbRating": 7.5,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Uma jovem em Berlim acompanha quatro homens numa noite que começa num bar e termina num assalto.",
+      "synopsisEn": "A young Spanish woman who has recently moved to Berlin finds her flirtation with a local guy turn potentially deadly as their night out with his friends reveals a dangerous secret.",
+      "cast": [
+        "Laia Costa",
+        "Frederick Lau",
+        "Franz Rogowski"
+      ],
+      "directors": [
+        "Sebastian Schipper"
+      ],
+      "releaseDate": "2015-06-11",
+      "runtimeMinutes": 138,
+      "whereToWatch": [
+        {
+          "name": "Reserva Imovision",
+          "kind": "stream",
+          "detail": "canal da Amazon"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2133231023936946355"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "DE"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "dia-de-treinamento",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Dia de Treinamento",
+      "titleOriginal": "Training Day",
+      "year": 2001,
+      "imdbId": "tt0139654",
+      "imdbRating": 7.8,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Um recruta acompanha um detetive veterano por um dia de rua em Los Angeles e descobre o método do parceiro.",
+      "synopsisEn": "A rookie cop spends his first day as a Los Angeles narcotics officer with a rogue detective who isn't what he appears to be.",
+      "cast": [
+        "Denzel Washington",
+        "Ethan Hawke",
+        "Scott Glenn"
+      ],
+      "directors": [
+        "Antoine Fuqua"
+      ],
+      "releaseDate": "2001-10-05",
+      "runtimeMinutes": 122,
+      "whereToWatch": [
+        {
+          "name": "HBO Max",
+          "kind": "stream"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2133231023936946355"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "aka": [
+        "Dia de Treino"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "sala-verde",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Sala Verde",
+      "titleOriginal": "Green Room",
+      "year": 2016,
+      "imdbId": "tt4062536",
+      "imdbRating": 6.9,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Uma banda punk fica presa no camarim de um bar de neonazistas depois de um show.",
+      "synopsisEn": "A punk rock band is forced to fight for survival after witnessing something they shouldn't have at a neo-Nazi skinhead bar.",
+      "cast": [
+        "Anton Yelchin",
+        "Imogen Poots",
+        "Alia Shawkat"
+      ],
+      "directors": [
+        "Jeremy Saulnier"
+      ],
+      "releaseDate": "2016-05-13",
+      "runtimeMinutes": 95,
+      "whereToWatch": [
+        {
+          "name": "Apple TV",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        },
+        {
+          "name": "Amazon Video",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2133231023936946355"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "superbad",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Superbad: É Hoje",
+      "titleOriginal": "Superbad",
+      "year": 2007,
+      "imdbId": "tt0829482",
+      "imdbRating": 7.6,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Dois amigos do colégio tentam conseguir bebida para uma festa, na última noite antes da formatura.",
+      "synopsisEn": "Two co-dependent high school seniors are forced to deal with separation anxiety after their plan to stage a booze-soaked party goes awry.",
+      "cast": [
+        "Michael Cera",
+        "Jonah Hill",
+        "Christopher Mintz-Plasse"
+      ],
+      "directors": [
+        "Greg Mottola"
+      ],
+      "releaseDate": "2007-08-17",
+      "runtimeMinutes": 113,
+      "whereToWatch": [
+        {
+          "name": "HBO Max",
+          "kind": "stream"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2133231023936946355"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "climax",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Clímax",
+      "titleOriginal": "Climax",
+      "year": 2018,
+      "imdbId": "tt8359848",
+      "imdbRating": 6.9,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Um grupo de dança ensaia num prédio abandonado, e a festa depois do ensaio sai do controle.",
+      "synopsisEn": "French dancers gather in a remote, empty school building to rehearse on a wintry night. The all-night celebration morphs into a hallucinatory nightmare when they learn their sangria is laced with LSD.",
+      "cast": [
+        "Sofia Boutella",
+        "Romain Guillermic",
+        "Souheila Yacoub"
+      ],
+      "directors": [
+        "Gaspar Noé"
+      ],
+      "releaseDate": "2019-03-15",
+      "runtimeMinutes": 96,
+      "whereToWatch": [
+        {
+          "name": "Reserva Imovision",
+          "kind": "stream",
+          "detail": "canal da Amazon"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2133231023936946355"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "BE",
+        "FR",
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "se-beber-nao-case",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Se Beber, Não Case!",
+      "titleOriginal": "The Hangover",
+      "year": 2009,
+      "imdbId": "tt1119646",
+      "imdbRating": 7.7,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Quatro amigos acordam em Las Vegas sem memória da despedida de solteiro e sem o noivo.",
+      "synopsisEn": "Three buddies wake up from a bachelor party in Las Vegas with no memory of the previous night and the bachelor missing. They must make their way around the city in order to find their friend in time for his wedding.",
+      "cast": [
+        "Zach Galifianakis",
+        "Bradley Cooper",
+        "Justin Bartha"
+      ],
+      "directors": [
+        "Todd Phillips"
+      ],
+      "releaseDate": "2009-06-05",
+      "runtimeMinutes": 100,
+      "whereToWatch": [
+        {
+          "name": "HBO Max",
+          "kind": "stream"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2133231023936946355"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "jovens-loucos-e-rebeldes",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Jovens, Loucos e Rebeldes",
+      "titleOriginal": "Dazed and Confused",
+      "year": 1993,
+      "imdbId": "tt0106677",
+      "imdbRating": 7.6,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "O último dia de aula de 1976 numa cidade do Texas, entre carros, festas e o que vem depois.",
+      "synopsisEn": "The adventures of high school and junior high students on the last day of school in May 1976.",
+      "cast": [
+        "Jason London",
+        "Wiley Wiggins",
+        "Matthew McConaughey"
+      ],
+      "directors": [
+        "Richard Linklater"
+      ],
+      "releaseDate": "1993-09-24",
+      "runtimeMinutes": 102,
+      "whereToWatch": [
+        {
+          "name": "Apple TV",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        },
+        {
+          "name": "Amazon Video",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2133231023936946355"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "vamos-nessa",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Vamos Nessa",
+      "titleOriginal": "Go",
+      "year": 1999,
+      "imdbId": "tt0139239",
+      "imdbRating": 7.2,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Numa noite em Los Angeles se cruzam um assalto a um supermercado, um traficante e uma festa.",
+      "synopsisEn": "The aftermath of a drug deal as told from three different points of view.",
+      "cast": [
+        "Sarah Polley",
+        "Jay Mohr",
+        "Scott Wolf"
+      ],
+      "directors": [
+        "Doug Liman"
+      ],
+      "releaseDate": "1999-04-09",
+      "runtimeMinutes": 102,
+      "whereToWatch": [
+        {
+          "name": "Netflix",
+          "kind": "stream"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2133231023936946355"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "aka": [
+        "Go – Vida Que Segue"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "a-noite-do-jogo",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "A Noite do Jogo",
+      "titleOriginal": "Game Night",
+      "year": 2018,
+      "imdbId": "tt2704998",
+      "imdbRating": 6.9,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "A noite de jogos de um grupo de amigos vira um sequestro, e ninguém sabe o que é de verdade.",
+      "synopsisEn": "A group of friends who meet regularly for game nights find themselves entangled in a real-life mystery when the shady brother of one of them is seemingly kidnapped by dangerous gangsters.",
+      "cast": [
+        "Jason Bateman",
+        "Rachel McAdams",
+        "Kyle Chandler"
+      ],
+      "directors": [
+        "John Francis Daley",
+        "Jonathan Goldstein"
+      ],
+      "releaseDate": "2018-02-23",
+      "runtimeMinutes": 93,
+      "whereToWatch": [
+        {
+          "name": "HBO Max",
+          "kind": "stream"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2133231023936946355"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "herois-de-ressaca",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Heróis de Ressaca",
+      "titleOriginal": "The World's End",
+      "year": 2013,
+      "imdbId": "tt1213663",
+      "imdbRating": 6.9,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Cinco amigos refazem o pub crawl da juventude, e o último bar esconde algo que não é deste mundo.",
+      "synopsisEn": "Five friends who reunite in an attempt to top their epic pub crawl from twenty years earlier unwittingly become humanity's only hope for survival.",
+      "cast": [
+        "Simon Pegg",
+        "Nick Frost",
+        "Martin Freeman"
+      ],
+      "directors": [
+        "Edgar Wright"
+      ],
+      "releaseDate": "2013-08-23",
+      "runtimeMinutes": 109,
+      "whereToWatch": [
+        {
+          "name": "Apple TV",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        },
+        {
+          "name": "Amazon Video",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2133231023936946355"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "GB",
+        "US",
+        "JP"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "ataque-ao-predio",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Ataque ao Prédio",
+      "titleOriginal": "Attack the Block",
+      "year": 2011,
+      "imdbId": "tt1478964",
+      "imdbRating": 6.6,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Adolescentes de um conjunto em Londres enfrentam uma invasão alienígena no próprio prédio.",
+      "synopsisEn": "A teen gang in South London defend their block from an alien invasion.",
+      "cast": [
+        "John Boyega",
+        "Jodie Whittaker",
+        "Alex Esmail"
+      ],
+      "directors": [
+        "Joe Cornish"
+      ],
+      "releaseDate": "2011-05-13",
+      "runtimeMinutes": 88,
+      "whereToWatch": [
+        {
+          "name": "Apple TV",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        },
+        {
+          "name": "Amazon Video",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2133231023936946355"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "GB",
+        "FR"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "fora-de-serie",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Fora de Série",
+      "titleOriginal": "Booksmart",
+      "year": 2019,
+      "imdbId": "tt1489887",
+      "imdbRating": 7.1,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Duas alunas aplicadas descobrem, na véspera da formatura, as festas que perderam e tentam recuperar a noite.",
+      "synopsisEn": "On the eve of their high-school graduation, two academic superstars and best friends realize they should have worked less and played more. Determined not to fall short of their peers, the girls try to cram four years of fun into o...",
+      "cast": [
+        "Kaitlyn Dever",
+        "Beanie Feldstein",
+        "Jessica Williams"
+      ],
+      "directors": [
+        "Olivia Wilde"
+      ],
+      "releaseDate": "2019-05-24",
+      "runtimeMinutes": 102,
+      "whereToWatch": [
+        {
+          "name": "Prime Video",
+          "kind": "stream"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2133231023936946355"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "cloverfield-monstro",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Cloverfield: Monstro",
+      "titleOriginal": "Cloverfield",
+      "year": 2008,
+      "imdbId": "tt1060277",
+      "imdbRating": 7,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Uma festa de despedida em Nova York é interrompida por um ataque, registrado na câmera de um dos convidados.",
+      "synopsisEn": "A group of friends venture deep into the streets of New York on a rescue mission during a rampaging monster attack.",
+      "cast": [
+        "Mike Vogel",
+        "Jessica Lucas",
+        "Lizzy Caplan"
+      ],
+      "directors": [
+        "Matt Reeves"
+      ],
+      "releaseDate": "2008-01-18",
+      "runtimeMinutes": 85,
+      "whereToWatch": [
+        {
+          "name": "Apple TV",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        },
+        {
+          "name": "Amazon Video",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2133231023936946355"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "12-homens-e-uma-sentenca",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "12 Homens e uma Sentença",
+      "titleOriginal": "12 Angry Men",
+      "year": 1957,
+      "imdbId": "tt0050083",
+      "imdbRating": 9,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Doze jurados deliberam o destino de um rapaz acusado de matar o pai, trancados numa sala.",
+      "synopsisEn": "The jury in a New York City murder trial is frustrated by a single member whose skeptical caution forces them to more carefully consider the evidence before jumping to a hasty verdict.",
+      "cast": [
+        "Henry Fonda",
+        "Lee J. Cobb",
+        "Martin Balsam"
+      ],
+      "directors": [
+        "Sidney Lumet"
+      ],
+      "releaseDate": "1957-04-10",
+      "runtimeMinutes": 95,
+      "whereToWatch": [
+        {
+          "name": "Prime Video",
+          "kind": "stream"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "o-homem-da-terra",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "O Homem da Terra",
+      "titleOriginal": "The Man from Earth",
+      "year": 2007,
+      "imdbId": "tt0756683",
+      "imdbRating": 7.8,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Um professor reúne os colegas para dizer que vive há 14 mil anos, e a conversa não sai da sala.",
+      "synopsisEn": "A professor's impromptu retirement party becomes a mysterious interrogation when he reveals to his colleagues that he has a longer and stranger past than they can imagine.",
+      "cast": [
+        "David Lee Smith",
+        "Tony Todd",
+        "John Billingsley"
+      ],
+      "directors": [
+        "Richard Schenkman"
+      ],
+      "releaseDate": "2007-11-13",
+      "runtimeMinutes": 87,
+      "whereToWatch": [
+        {
+          "name": "Plex",
+          "kind": "stream",
+          "detail": "grátis"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "o-barco",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "O Barco: Inferno no Mar",
+      "titleOriginal": "Das Boot",
+      "year": 1981,
+      "imdbId": "tt0082096",
+      "imdbRating": 8.3,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "A tripulação de um submarino alemão passa semanas sob o Atlântico na Segunda Guerra.",
+      "synopsisEn": "During World War II, a German U-boat crew embarks on a perilous Atlantic patrol, confronting enemy attacks, isolation, and the crushing strain of life underwater.",
+      "cast": [
+        "Jürgen Prochnow",
+        "Herbert Grönemeyer",
+        "Klaus Wennemann"
+      ],
+      "directors": [
+        "Wolfgang Petersen"
+      ],
+      "releaseDate": "1982-02-10",
+      "runtimeMinutes": 150,
+      "whereToWatch": [
+        {
+          "name": "Apple TV",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        },
+        {
+          "name": "Amazon Video",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "DE"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "o-iluminado",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "O Iluminado",
+      "titleOriginal": "The Shining",
+      "year": 1980,
+      "imdbId": "tt0081505",
+      "imdbRating": 8.4,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Um escritor aceita cuidar de um hotel isolado no inverno, com a mulher e o filho, e o lugar começa a agir sobre ele.",
+      "synopsisEn": "A family heads to an isolated hotel for the winter, where a sinister presence influences the father into violence. At the same time, his psychic son sees horrifying forebodings from both the past and the future.",
+      "cast": [
+        "Jack Nicholson",
+        "Shelley Duvall",
+        "Danny Lloyd"
+      ],
+      "directors": [
+        "Stanley Kubrick"
+      ],
+      "releaseDate": "1980-06-13",
+      "runtimeMinutes": 144,
+      "whereToWatch": [
+        {
+          "name": "HBO Max",
+          "kind": "stream"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "GB",
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "caes-de-aluguel",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Cães de Aluguel",
+      "titleOriginal": "Reservoir Dogs",
+      "year": 1992,
+      "imdbId": "tt0105236",
+      "imdbRating": 8.2,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Depois de um roubo que dá errado, os criminosos se escondem num galpão e tentam descobrir quem os entregou.",
+      "synopsisEn": "When a simple jewelry heist goes horribly wrong, the surviving criminals begin to suspect that one of them is a police informant.",
+      "cast": [
+        "Harvey Keitel",
+        "Tim Roth",
+        "Michael Madsen"
+      ],
+      "directors": [
+        "Quentin Tarantino"
+      ],
+      "releaseDate": "1992-09-02",
+      "runtimeMinutes": 99,
+      "whereToWatch": [
+        {
+          "name": "Belas Artes à La Carte",
+          "kind": "stream",
+          "detail": "canal da Amazon"
+        },
+        {
+          "name": "Universal+",
+          "kind": "stream",
+          "detail": "canal da Amazon"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "o-quarto-de-jack",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "O Quarto de Jack",
+      "titleOriginal": "Room",
+      "year": 2015,
+      "imdbId": "tt3170832",
+      "imdbRating": 8.1,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Uma mãe e o filho de cinco anos vivem presos num quarto. O mundo lá fora é só o que ela conta para ele.",
+      "synopsisEn": "A little boy is held captive in a room with his mother since his birth, so he has never known the world outside.",
+      "cast": [
+        "Brie Larson",
+        "Jacob Tremblay",
+        "Sean Bridgers"
+      ],
+      "directors": [
+        "Lenny Abrahamson"
+      ],
+      "releaseDate": "2016-01-22",
+      "runtimeMinutes": 118,
+      "whereToWatch": [
+        {
+          "name": "Apple TV",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        },
+        {
+          "name": "Amazon Video",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "CA",
+        "IE",
+        "GB"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "o-farol",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "O Farol",
+      "titleOriginal": "The Lighthouse",
+      "year": 2019,
+      "imdbId": "tt7984734",
+      "imdbRating": 7.3,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Dois faroleiros passam semanas isolados numa ilha, e a convivência vira delírio.",
+      "synopsisEn": "Two lighthouse keepers try to maintain their sanity while living on a remote and mysterious New England island in the 1890s.",
+      "cast": [
+        "Robert Pattinson",
+        "Willem Dafoe",
+        "Valeriia Karaman"
+      ],
+      "directors": [
+        "Robert Eggers"
+      ],
+      "releaseDate": "2019-11-01",
+      "runtimeMinutes": 109,
+      "whereToWatch": [
+        {
+          "name": "Apple TV",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        },
+        {
+          "name": "Amazon Video",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US",
+        "CA"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "os-oito-odiados",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Os Oito Odiados",
+      "titleOriginal": "The Hateful Eight",
+      "year": 2015,
+      "imdbId": "tt3460252",
+      "imdbRating": 7.8,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "No meio de uma nevasca, oito desconhecidos ficam presos numa estalagem no Wyoming.",
+      "synopsisEn": "In the dead of a Wyoming winter with a blizzard on the way, a bounty hunter and his prisoner find shelter in a remote stagecoach way station inhabited by a collection of nefarious characters.",
+      "cast": [
+        "Samuel L. Jackson",
+        "Kurt Russell",
+        "Jennifer Jason Leigh"
+      ],
+      "directors": [
+        "Quentin Tarantino"
+      ],
+      "releaseDate": "2015-12-30",
+      "runtimeMinutes": 168,
+      "whereToWatch": [
+        {
+          "name": "Diamond Films",
+          "kind": "stream",
+          "detail": "canal da Amazon"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "o-menu",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "O Menu",
+      "titleOriginal": "The Menu",
+      "year": 2022,
+      "imdbId": "tt9764362",
+      "imdbRating": 7.1,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Um casal janta num restaurante numa ilha, onde o chef serve um menu que os clientes não pediram.",
+      "synopsisEn": "A young couple travels to a remote island to eat at an exclusive restaurant where the chef has prepared a lavish menu, with some shocking surprises.",
+      "cast": [
+        "Ralph Fiennes",
+        "Anya Taylor-Joy",
+        "Nicholas Hoult"
+      ],
+      "directors": [
+        "Mark Mylod"
+      ],
+      "releaseDate": "2022-11-18",
+      "runtimeMinutes": 107,
+      "whereToWatch": [
+        {
+          "name": "Disney+",
+          "kind": "stream"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "violencia-gratuita",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Violência Gratuita",
+      "titleOriginal": "Funny Games",
+      "year": 1997,
+      "imdbId": "tt0119167",
+      "imdbRating": 7.5,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Dois jovens entram numa casa de férias e submetem a família a uma noite de jogos.",
+      "synopsisEn": "Two violent young men take a mother, father, and son hostage in their vacation cabin and force them to play sadistic \"games\" with one another for their own amusement.",
+      "cast": [
+        "Susanne Lothar",
+        "Ulrich Mühe",
+        "Arno Frisch"
+      ],
+      "directors": [
+        "Michael Haneke"
+      ],
+      "releaseDate": "1998-03-11",
+      "runtimeMinutes": 108,
+      "whereToWatch": [
+        {
+          "name": "Reserva Imovision",
+          "kind": "stream",
+          "detail": "canal da Amazon"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "AT"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "identidade",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Identidade",
+      "titleOriginal": "Identity",
+      "year": 2003,
+      "imdbId": "tt0309698",
+      "imdbRating": 7.3,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Num motel isolado pela chuva, estranhos descobrem que as mortes entre eles seguem uma ordem.",
+      "synopsisEn": "Stranded at a desolate Nevada motel during a nasty rain storm, ten strangers become acquainted with each other when they realize that they're being killed off one by one.",
+      "cast": [
+        "John Cusack",
+        "Ray Liotta",
+        "Amanda Peet"
+      ],
+      "directors": [
+        "James Mangold"
+      ],
+      "releaseDate": "2003-04-25",
+      "runtimeMinutes": 90,
+      "whereToWatch": [
+        {
+          "name": "HBO Max",
+          "kind": "stream"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "rua-cloverfield-10",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Rua Cloverfield, 10",
+      "titleOriginal": "10 Cloverfield Lane",
+      "year": 2016,
+      "imdbId": "tt1179933",
+      "imdbRating": 7.2,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Uma mulher acorda num bunker. O homem que a mantém lá diz que o ar lá fora está contaminado.",
+      "synopsisEn": "A young woman is held in an underground bunker by a man who insists that a hostile event has left the surface of the Earth uninhabitable.",
+      "cast": [
+        "John Goodman",
+        "Mary Elizabeth Winstead",
+        "John Gallagher Jr."
+      ],
+      "directors": [
+        "Dan Trachtenberg"
+      ],
+      "releaseDate": "2016-03-11",
+      "runtimeMinutes": 103,
+      "whereToWatch": [
+        {
+          "name": "Universal+",
+          "kind": "stream",
+          "detail": "canal da Amazon"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "sombras-da-vida",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Sombras da Vida",
+      "titleOriginal": "A Ghost Story",
+      "year": 2017,
+      "imdbId": "tt6265828",
+      "imdbRating": 6.8,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Depois da morte, um homem volta para casa coberto por um lençol e observa quem ficou.",
+      "synopsisEn": "In this singular exploration of legacy, love, loss, and the enormity of existence, a recently deceased, white-sheeted ghost returns to his suburban home to try to reconnect with his bereft wife.",
+      "cast": [
+        "Casey Affleck",
+        "Rooney Mara",
+        "McColm Cephas Jr."
+      ],
+      "directors": [
+        "David Lowery"
+      ],
+      "releaseDate": "2017-07-28",
+      "runtimeMinutes": 93,
+      "whereToWatch": [
+        {
+          "name": "Apple TV",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        },
+        {
+          "name": "Amazon Video",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "127-horas",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "127 Horas",
+      "titleOriginal": "127 Hours",
+      "year": 2010,
+      "imdbId": "tt1542344",
+      "imdbRating": 7.5,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Um alpinista fica com o braço preso numa fenda no cânion e precisa decidir como sair.",
+      "synopsisEn": "A mountain climber becomes trapped under a boulder while canyoneering alone near Moab, Utah and resorts to desperate measures in order to survive.",
+      "cast": [
+        "James Franco",
+        "Amber Tamblyn",
+        "Kate Mara"
+      ],
+      "directors": [
+        "Danny Boyle"
+      ],
+      "releaseDate": "2011-01-28",
+      "runtimeMinutes": 94,
+      "whereToWatch": [
+        {
+          "name": "Disney+",
+          "kind": "stream"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "GB",
+        "US",
+        "FR"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "ex-machina",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Ex Machina: Instinto Artificial",
+      "titleOriginal": "Ex Machina",
+      "year": 2015,
+      "imdbId": "tt0470752",
+      "imdbRating": 7.7,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Um programador passa uma semana numa casa isolada para testar uma inteligência artificial com corpo de mulher.",
+      "synopsisEn": "A young programmer is selected to participate in a ground-breaking experiment in synthetic intelligence by evaluating the human qualities of a highly advanced humanoid A.I.",
+      "cast": [
+        "Alicia Vikander",
+        "Domhnall Gleeson",
+        "Oscar Isaac"
+      ],
+      "directors": [
+        "Alex Garland"
+      ],
+      "releaseDate": "2015-04-24",
+      "runtimeMinutes": 108,
+      "whereToWatch": [
+        {
+          "name": "Apple TV",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        },
+        {
+          "name": "Amazon Video",
+          "kind": "buy",
+          "detail": "só aluguel ou compra"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "GB"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "lunar",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Lunar",
+      "titleOriginal": "Moon",
+      "year": 2009,
+      "imdbId": "tt1182345",
+      "imdbRating": 7.8,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Sozinho numa base na Lua, um minerador começa a desconfiar da empresa que o mandou para lá.",
+      "synopsisEn": "Astronaut Sam Bell has a personal encounter toward the end of his three-year stint on the Moon, where he, working alongside his computer, GERTY, sends home a resource that has helped diminish Earth's power problems.",
+      "cast": [
+        "Sam Rockwell",
+        "Kevin Spacey",
+        "Dominique McElligott"
+      ],
+      "directors": [
+        "Duncan Jones"
+      ],
+      "releaseDate": "2009-07-10",
+      "runtimeMinutes": 97,
+      "whereToWatch": [
+        {
+          "name": "Sony One",
+          "kind": "stream",
+          "detail": "canal da Amazon"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "GB",
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "zona-de-interesse",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Zona de Interesse",
+      "titleOriginal": "The Zone of Interest",
+      "year": 2023,
+      "imdbId": "tt7160372",
+      "imdbRating": 7.3,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "A família do comandante de Auschwitz vive a rotina da casa ao lado do campo.",
+      "synopsisEn": "The commandant of Auschwitz and his wife strive to build a dream life for their family in a house next to the camp.",
+      "cast": [
+        "Christian Friedel",
+        "Sandra Hüller",
+        "Johann Karthaus"
+      ],
+      "directors": [
+        "Jonathan Glazer"
+      ],
+      "releaseDate": "2024-02-20",
+      "runtimeMinutes": 105,
+      "whereToWatch": [
+        {
+          "name": "Prime Video",
+          "kind": "stream"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "GB",
+        "PL",
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "a-baleia",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "A Baleia",
+      "titleOriginal": "The Whale",
+      "year": 2022,
+      "imdbId": "tt13833688",
+      "imdbRating": 7.6,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Um professor recluso, à beira da morte, tenta se reconectar com a filha adolescente.",
+      "synopsisEn": "A reclusive, morbidly obese English teacher attempts to reconnect with his estranged teenage daughter.",
+      "cast": [
+        "Brendan Fraser",
+        "Sadie Sink",
+        "Ty Simpkins"
+      ],
+      "directors": [
+        "Darren Aronofsky"
+      ],
+      "releaseDate": "2022-12-21",
+      "runtimeMinutes": 117,
+      "whereToWatch": [
+        {
+          "name": "Netflix",
+          "kind": "stream"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
+    {
+      "id": "meu-pai",
+      "kind": "film",
+      "type": "movie",
+      "titlePt": "Meu Pai",
+      "titleOriginal": "The Father",
+      "year": 2020,
+      "imdbId": "tt10272386",
+      "imdbRating": 8.2,
+      "imdbVotesLabel": null,
+      "poster": null,
+      "synopsisPt": "Um homem idoso resiste a aceitar que precisa de ajuda, e a casa à sua volta deixa de fazer sentido.",
+      "synopsisEn": "A man refuses all assistance from his daughter as he ages. When he tries to understand what is happening around him, he begins to doubt his loved ones, his own mind and even the fabric of his reality.",
+      "cast": [
+        "Anthony Hopkins",
+        "Olivia Colman",
+        "Mark Gatiss"
+      ],
+      "directors": [
+        "Florian Zeller"
+      ],
+      "releaseDate": "2021-02-26",
+      "runtimeMinutes": 97,
+      "whereToWatch": [
+        {
+          "name": "Telecine",
+          "kind": "stream",
+          "detail": "canal da Amazon"
+        }
+      ],
+      "recommendation": {
+        "by": null,
+        "on": "2026-12-16",
+        "channel": "lista @getmuvy",
+        "url": "https://x.com/getmuvy/status/2129983705641103387"
+      },
+      "status": "to-watch",
+      "myRating": null,
+      "opinion": null,
+      "country": [
+        "FR",
+        "GB",
+        "US"
+      ],
+      "imdbFetchedAt": "2026-12-17",
+      "imdbSource": "https://v3-cinemeta.strem.io"
+    },
     {
       "id": "twin-peaks",
       "kind": "series",
