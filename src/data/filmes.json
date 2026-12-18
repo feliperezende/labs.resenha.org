@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updated": "2026-12-16",
+  "updated": "2026-12-18",
   "taste": "documentários true crime, horror, suspense e ação. favoritos: a bruxa de blair, matrix, a odisseia, inception, tarantino, nolan.",
   "watchlist": [
     {
@@ -98,7 +98,10 @@
         "US"
       ],
       "imdbFetchedAt": "2026-12-17",
-      "imdbSource": "https://v3-cinemeta.strem.io"
+      "imdbSource": "https://v3-cinemeta.strem.io",
+      "alsoWeeks": [
+        "2026-12-18"
+      ]
     },
     {
       "id": "o-odio",
@@ -2579,6 +2582,9 @@
       "imdbSource": "https://v3-cinemeta.strem.io",
       "country": [
         "US"
+      ],
+      "alsoWeeks": [
+        "2026-12-18"
       ]
     },
     {
@@ -3279,6 +3285,201 @@
     }
   ],
   "weeks": [
+    {
+      "weekOf": "2026-12-18",
+      "picks": [
+        {
+          "id": "o-assassinato-de-jonbenet-ramsey",
+          "kind": "miniseries",
+          "type": "series",
+          "seasons": 1,
+          "episodes": 6,
+          "seasonEpisodes": [
+            6
+          ],
+          "titlePt": "O Assassinato de JonBenét Ramsey",
+          "titleOriginal": "The Murder of JonBenét Ramsey",
+          "year": 2026,
+          "imdbId": "tt31614143",
+          "imdbRating": null,
+          "imdbVotesLabel": null,
+          "poster": null,
+          "synopsisPt": "A vida aparentemente perfeita de um casal rico desaba no Natal de 1996. A série examina o casamento, a criação da filha e a imagem de perfeição que eles mantinham.",
+          "synopsisEn": "A wealthy couple's seemingly idyllic life crumbles when disaster strikes on Christmas 1996. The series examines their relationship, parenting, and the carefully constructed image of perfection they maintained before everything cha...",
+          "cast": [
+            "Melissa McCarthy",
+            "Clive Owen",
+            "Alison Pill"
+          ],
+          "directors": [],
+          "releaseDate": null,
+          "runtimeLabel": "46–56 min",
+          "whereToWatch": [
+            {
+              "name": "Netflix",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Minissérie true crime, nº 2 entre as séries no Top 10 da Netflix Brasil.",
+          "group": null,
+          "country": [
+            "US"
+          ]
+        },
+        {
+          "id": "codigo-preto",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Código Preto",
+          "titleOriginal": "Black Bag",
+          "year": 2025,
+          "imdbId": "tt30988739",
+          "imdbRating": 6.7,
+          "imdbVotesLabel": null,
+          "poster": null,
+          "synopsisPt": "Quando a agente Kathryn Woodhouse é suspeita de trair o país, o marido, também um agente, tem de escolher entre o casamento e a nação.",
+          "synopsisEn": "When intelligence agent Kathryn Woodhouse is suspected of betraying the nation, her husband - also a legendary agent - faces the ultimate test of whether to be loyal to his marriage, or his country.",
+          "cast": [
+            "Michael Fassbender",
+            "Gustaf Skarsgård",
+            "Cate Blanchett"
+          ],
+          "directors": [
+            "Steven Soderbergh"
+          ],
+          "releaseDate": "2025-03-14",
+          "runtimeMinutes": 94,
+          "whereToWatch": [
+            {
+              "name": "Netflix",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Thriller de espionagem do Steven Soderbergh.",
+          "group": null,
+          "imdbFetchedAt": "2026-12-18",
+          "imdbSource": "https://v3-cinemeta.strem.io",
+          "country": [
+            "US",
+            "CH"
+          ]
+        },
+        {
+          "id": "duna-parte-tres",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Duna: Parte Três",
+          "titleOriginal": "Dune: Part Three",
+          "year": 2026,
+          "imdbId": "tt31378509",
+          "imdbRating": null,
+          "imdbVotesLabel": null,
+          "poster": null,
+          "synopsisPt": "O imperador Paul Atreides enfrenta o que veio depois da própria ascensão. Intrigas políticas e uma guerra santa ameaçam o futuro que só ele enxerga.",
+          "synopsisEn": "Emperor Paul Atreides faces the fallout from his ascent to power as political plots and a galaxy-wide holy war endanger the future only he can see.",
+          "cast": [
+            "Timothée Chalamet",
+            "Zendaya",
+            "Jason Momoa"
+          ],
+          "directors": [
+            "Denis Villeneuve"
+          ],
+          "releaseDate": "2026-12-18",
+          "runtimeMinutes": 151,
+          "whereToWatch": [
+            {
+              "name": "Cinemas",
+              "kind": "theatrical",
+              "detail": "estreou 17 dez 2026"
+            }
+          ],
+          "reason": "Ficção científica e ação do Denis Villeneuve.",
+          "group": null,
+          "country": [
+            "US"
+          ]
+        },
+        {
+          "id": "ta-dando-onda",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Tá Dando Onda",
+          "titleOriginal": "Surf's Up",
+          "year": 2007,
+          "imdbId": "tt0423294",
+          "imdbRating": 6.7,
+          "imdbVotesLabel": null,
+          "poster": null,
+          "synopsisPt": "Por trás do Campeonato Mundial de Surfe dos Pinguins, o novato Cody Maverick tenta o seu lugar na onda.",
+          "synopsisEn": "A behind-the-scenes look at the annual Penguin World Surfing Championship, and its newest participant, up-and-comer Cody Maverick.",
+          "cast": [
+            "Shia LaBeouf",
+            "Zooey Deschanel",
+            "Jon Heder"
+          ],
+          "castLabel": "vozes",
+          "directors": [
+            "Ash Brannon",
+            "Chris Buck"
+          ],
+          "releaseDate": "2007-06-08",
+          "runtimeMinutes": 85,
+          "whereToWatch": [
+            {
+              "name": "Netflix",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Animação para ver com o Antonio.",
+          "group": "familia",
+          "familyFriendly": true,
+          "imdbFetchedAt": "2026-12-18",
+          "imdbSource": "https://v3-cinemeta.strem.io",
+          "country": [
+            "US"
+          ]
+        },
+        {
+          "id": "esqueceram-de-mim",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Esqueceram de Mim",
+          "titleOriginal": "Home Alone",
+          "year": 1990,
+          "imdbId": "tt0099785",
+          "imdbRating": 7.8,
+          "imdbVotesLabel": null,
+          "poster": null,
+          "synopsisPt": "Kevin, de oito anos, é esquecido em casa no Natal e precisa defender a casa de dois ladrões.",
+          "synopsisEn": "An eight-year-old troublemaker, mistakenly left home alone, must defend his home against a pair of burglars on Christmas Eve.",
+          "cast": [
+            "Macaulay Culkin",
+            "Joe Pesci",
+            "Daniel Stern"
+          ],
+          "directors": [
+            "Chris Columbus"
+          ],
+          "releaseDate": "1990-11-16",
+          "runtimeMinutes": 103,
+          "whereToWatch": [
+            {
+              "name": "Disney+",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Comédia de Natal para ver com o Antonio.",
+          "group": "familia",
+          "familyFriendly": true,
+          "imdbFetchedAt": "2026-12-18",
+          "imdbSource": "https://v3-cinemeta.strem.io",
+          "country": [
+            "US"
+          ]
+        }
+      ]
+    },
     {
       "weekOf": "2026-12-11",
       "picks": [
