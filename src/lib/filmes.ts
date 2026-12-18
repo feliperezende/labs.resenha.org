@@ -122,6 +122,8 @@ export interface TitleEntry {
    * Omitted when no source lists one (videos, usually).
    */
   country?: string[] | null;
+  /** Genres in pt-BR, e.g. "Suspense", "Ficção Científica". */
+  genres?: string[] | null;
 }
 
 export interface Week {
@@ -210,6 +212,12 @@ export function originFlags(title: TitleEntry, limit = 3): { emoji: string; name
     if (flags.length >= limit) break;
   }
   return flags;
+}
+
+/** First four-digit year, so "2014–" and "1990–1991" filter as 2014 and 1990. */
+export function startYear(year: number | string | null | undefined): string {
+  const match = String(year ?? '').match(/\d{4}/);
+  return match ? match[0] : '';
 }
 
 export function posterSrc(title: TitleEntry): string {
