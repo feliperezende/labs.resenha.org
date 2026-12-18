@@ -9,6 +9,7 @@ import {
   lengthText,
   originFlags,
   posterSrc,
+  startYear,
   recommendationText,
   relativeWhen,
   statusLabel,
@@ -70,7 +71,14 @@ const palettes = [
 const palette = palettes[[...service].reduce((sum, char) => sum + char.charCodeAt(0), 0) % palettes.length];
 ---
 
-<article id={title.id} class="post" data-type={title.type}>
+<article
+  id={title.id}
+  class="post"
+  data-type={title.type}
+  data-year={startYear(title.year)}
+  data-genres={(title.genres ?? []).join('|')}
+  data-countries={(title.country ?? []).join(' ')}
+>
   <header class="post-author">
     <span class="post-avatar" style={`background:${palette.bg};color:${palette.fg}`}>{service.slice(0, 1)}</span>
     <div class="post-who">

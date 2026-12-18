@@ -5,12 +5,9 @@ import data from '../../data/filmes.json';
 import { withBase } from '../../config/site';
 import {
   adultWeekPicks,
-  allSeries,
-  allVideos,
   assertFilmes,
   familyWeeks,
   formatDate,
-  watchlistStories,
   type FilmesData,
 } from '../../lib/filmes';
 
@@ -20,10 +17,9 @@ assertFilmes(filmes);
 const home = withBase('/filmes');
 const family = familyWeeks(filmes);
 const weeks = [...filmes.weeks].sort((a, b) => b.weekOf.localeCompare(a.weekOf));
-const series = allSeries(filmes);
-const lista = watchlistStories(filmes);
-const videos = allVideos(filmes);
-const defaultWeek = family[0]?.weekOf ?? weeks[0]?.weekOf ?? '';
+const latestWeek = weeks[0]?.weekOf ?? '';
+const currentFamily = family.filter((week) => week.weekOf === latestWeek);
+const defaultWeek = latestWeek;
 
 function storyCount(count: number, one: string, many: string): string {
   return count === 1 ? `1 ${one}` : `${count} ${many}`;
@@ -45,7 +41,7 @@ function sectionHash(collection: string, weekOf?: string | null): string {
   <script is:inline>
     (function () {
       var c = new URLSearchParams(location.search).get('c') || 'familia';
-      if (c !== 'semana' && c !== 'series' && c !== 'lista' && c !== 'videos') c = 'familia';
+      if (c !== 'semana') c = 'familia';
       document.documentElement.dataset.stories = c;
     })();
   </script>
@@ -56,7 +52,7 @@ function sectionHash(collection: string, weekOf?: string | null): string {
       <p class="stories-hint" id="hint" hidden>toque nas laterais para passar</p>
       <p class="stories-pause" id="pause" hidden aria-hidden="true"><span></span><span></span></p>
 
-      {family.map((week) => (
+      {currentFamily.map((week) => (
         <StoryDeck
           collection="familia"
           weekOf={week.weekOf}
@@ -70,50 +66,16 @@ function sectionHash(collection: string, weekOf?: string | null): string {
         />
       ))}
 
-      {weeks.map((week) => {
-        const picks = adultWeekPicks(filmes, week.weekOf);
-        if (picks.length === 0) return null;
-        return (
-          <StoryDeck
-            collection="semana"
-            weekOf={week.weekOf}
-            isDefault={week.weekOf === defaultWeek}
-            picks={picks}
-            kicker={`semana de ${formatDate(week.weekOf)}`}
-            intro="pro fim de semana 🍿"
-            count={storyCount(picks.length, 'título', 'títulos')}
-            backHref={`${home}${sectionHash('semana', week.weekOf)}`}
-          />
-        );
-      })}
-
-      {series.length > 0 && (
+      {latestWeek && adultWeekPicks(filmes, latestWeek).length > 0 && (
         <StoryDeck
-          collection="series"
-          picks={series}
-          intro="séries pra maratonar 📺"
-          count={storyCount(series.length, 'série', 'séries')}
-          backHref={`${home}${sectionHash('series')}`}
-        />
-      )}
-
-      {lista.length > 0 && (
-        <StoryDeck
-          collection="lista"
-          picks={lista}
-          intro="minha lista 📝"
-          count={storyCount(lista.length, 'título', 'títulos')}
-          backHref={`${home}${sectionHash('lista')}`}
-        />
-      )}
-
-      {videos.length > 0 && (
-        <StoryDeck
-          collection="videos"
-          picks={videos}
-          intro="vídeos pra assistir ▶️"
-          count={storyCount(videos.length, 'vídeo', 'vídeos')}
-          backHref={`${home}${sectionHash('videos')}`}
+          collection="semana"
+          weekOf={latestWeek}
+          isDefault={true}
+          picks={adultWeekPicks(filmes, latestWeek)}
+          kicker={`semana de ${formatDate(latestWeek)}`}
+          intro="pro fim de semana 🍿"
+          count={storyCount(adultWeekPicks(filmes, latestWeek).length, 'título', 'títulos')}
+          backHref={`${home}${sectionHash('semana', latestWeek)}`}
         />
       )}
     </div>
@@ -136,8 +98,8 @@ function sectionHash(collection: string, weekOf?: string | null): string {
       var params = new URLSearchParams(location.search);
       var askedWeek = params.get('semana');
       var asked = params.get('c');
-      if (asked !== 'familia' && asked !== 'semana' && asked !== 'series' && asked !== 'lista' && asked !== 'videos') asked = 'familia';
-      var order = ['familia', 'semana', 'series', 'lista', 'videos'];
+      if (asked !== 'semana') asked = 'familia';
+      var order = ['familia', 'semana'];
       var allDecks = root.querySelectorAll('[data-collection]');
 
       function deckFor(collection, week) {

@@ -5,13 +5,13 @@ import data from '../data/filmes.json';
 import { withBase } from '../config/site';
 import {
   adultWeekPicks,
-  allSeries,
   allVideos,
   assertFilmes,
   familyWeeks,
   formatDate,
+  originFlags,
   posterSrc,
-  watchlistStories,
+  startYear,
   type FilmesData,
 } from '../lib/filmes';
 
@@ -21,9 +21,9 @@ assertFilmes(filmes);
 const weeks = [...filmes.weeks].sort((a, b) => b.weekOf.localeCompare(a.weekOf));
 const allTitles = [...filmes.watchlist, ...filmes.weeks.flatMap((week) => week.picks)];
 const family = familyWeeks(filmes);
-const series = allSeries(filmes);
-const lista = watchlistStories(filmes);
 const videos = allVideos(filmes);
+const latestWeek = weeks[0]?.weekOf ?? '';
+const latestFamily = family.find((week) => week.weekOf === latestWeek);
 
 function storyUrl(collection: string, weekOf?: string) {
   const params = new URLSearchParams();
@@ -35,32 +35,28 @@ function storyUrl(collection: string, weekOf?: string) {
 const bubbles = [
   {
     label: 'Família',
-    href: storyUrl('familia', family[0]?.weekOf),
-    poster: family[0]?.picks[0] ? posterSrc(family[0].picks[0]) : null,
+    href: storyUrl('familia', latestWeek),
+    poster: latestFamily?.picks[0] ? posterSrc(latestFamily.picks[0]) : null,
   },
   {
     label: 'Semana',
-    href: storyUrl('semana', weeks[0]?.weekOf),
-    poster: weeks[0] && adultWeekPicks(filmes, weeks[0].weekOf)[0]
-      ? posterSrc(adultWeekPicks(filmes, weeks[0].weekOf)[0])
+    href: storyUrl('semana', latestWeek),
+    poster: latestWeek && adultWeekPicks(filmes, latestWeek)[0]
+      ? posterSrc(adultWeekPicks(filmes, latestWeek)[0])
       : null,
   },
-  {
-    label: 'Séries',
-    href: storyUrl('series'),
-    poster: series[0] ? posterSrc(series[0]) : null,
-  },
-  {
-    label: 'Minha lista',
-    href: storyUrl('lista'),
-    poster: lista[0] ? posterSrc(lista[0]) : null,
-  },
-  {
-    label: 'Vídeos',
-    href: storyUrl('videos'),
-    poster: videos[0] ? posterSrc(videos[0]) : null,
-  },
 ].filter((bubble) => bubble.poster);
+
+const listaYears = [...new Set(filmes.watchlist.map((title) => startYear(title.year)).filter(Boolean))]
+  .sort((a, b) => b.localeCompare(a));
+const listaGenres = [...new Set(filmes.watchlist.flatMap((title) => title.genres ?? []))]
+  .sort((a, b) => a.localeCompare(b, 'pt'));
+const listaCountries = [...new Set(filmes.watchlist.flatMap((title) => title.country ?? []))]
+  .map((code) => {
+    const flag = originFlags({ country: [code] } as FilmesData['watchlist'][number], 1)[0];
+    return { code, label: flag ? `${flag.emoji} ${flag.name}` : code };
+  })
+  .sort((a, b) => a.label.localeCompare(b.label, 'pt'));
 
 function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[] | null }[]) {
   const ids = new Set(picks.map((pick) => pick.id));
@@ -68,7 +64,6 @@ function alreadyOnPage(weekOf: string, picks: { id: string; alsoWeeks?: string[]
 }
 
 const WEEK_MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-const latestWeek = weeks[0]?.weekOf ?? '';
 const weekIds = weeks.map((week) => week.weekOf);
 
 function weekChip(weekOf: string): string {
@@ -137,6 +132,30 @@ const weekHideCss = weeks
       <button type="button" data-filter="serie" aria-pressed="false">Séries</button>
       <button type="button" data-filter="video" aria-pressed="false">Vídeos</button>
     </div>
+    <div class="lista-filters" data-ptr-ignore>
+      <label>
+        Ano
+        <select data-lista-ano aria-label="Filtrar por ano">
+          <option value="">Todos</option>
+          {listaYears.map((year) => <option value={year}>{year}</option>)}
+        </select>
+      </label>
+      <label>
+        Gênero
+        <select data-lista-genero aria-label="Filtrar por gênero">
+          <option value="">Todos</option>
+          {listaGenres.map((genre) => <option value={genre}>{genre}</option>)}
+        </select>
+      </label>
+      <label>
+        País
+        <select data-lista-pais aria-label="Filtrar por país">
+          <option value="">Todos</option>
+          {listaCountries.map((country) => <option value={country.code}>{country.label}</option>)}
+        </select>
+      </label>
+      <button type="button" data-lista-clear hidden>Limpar filtros</button>
+    </div>
     <div class="feed-tabs week-tabs" data-ptr-ignore role="group" aria-label="Filtrar por semana">
       {weeks.map((week, index) => (
         <button type="button" data-semana={week.weekOf} aria-pressed={index === 0 ? 'true' : 'false'}>
@@ -152,7 +171,6 @@ const weekHideCss = weeks
   <section id="minha-lista" class="t-section t-fade" style="animation-delay: 80ms;" data-filter-section data-aba="lista">
     <div class="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
       <span class="t-label" style="margin-bottom: 0">## minha lista</span>
-      <a class="t-btn" href={storyUrl('lista')}>ver em stories</a>
     </div>
     <p class="text-dim text-[12px] -mt-2 mb-2">o que indicaram, e o que ele ainda vai ver.</p>
     {filmes.watchlist.length === 0 ? (
@@ -174,7 +192,6 @@ const weekHideCss = weeks
   <section id="videos" class="t-section t-fade" style="animation-delay: 120ms;" data-filter-section data-aba="videos">
     <div class="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
       <span class="t-label" style="margin-bottom: 0">## vídeos para assistir</span>
-      {videos.length > 0 && <a class="t-btn" href={storyUrl('videos')}>ver em stories</a>}
     </div>
     <p class="text-dim text-[12px] -mt-2 mb-2">palestras e vídeos, no YouTube.</p>
     {videos.length === 0 ? (
@@ -201,7 +218,7 @@ const weekHideCss = weeks
           <div class="mb-4" data-week={week.weekOf}>
             <div class="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
               <p data-week-label class="text-[12px] text-amber">semana de {formatDate(week.weekOf)}</p>
-              {(main.length > 0 || linked.length > 0) && (
+              {week.weekOf === latestWeek && (main.length > 0 || linked.length > 0) && (
                 <a class="t-btn" href={storyUrl('semana', week.weekOf)}>ver em stories</a>
               )}
             </div>
@@ -239,7 +256,9 @@ const weekHideCss = weeks
         <div class="mb-4" data-week={week.weekOf}>
           <div class="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <p data-week-label class="text-[12px] text-amber">semana de {formatDate(week.weekOf)}</p>
-            <a class="t-btn" href={storyUrl('familia', week.weekOf)}>ver em stories</a>
+            {week.weekOf === latestWeek && (
+              <a class="t-btn" href={storyUrl('familia', week.weekOf)}>ver em stories</a>
+            )}
           </div>
           <div data-filter-group>
             {week.picks.map((title) => (
@@ -316,13 +335,20 @@ const weekHideCss = weeks
         return LATEST;
       }
 
+      function paramFromUrl(name) {
+        return new URLSearchParams(location.search).get(name) || '';
+      }
+
       function readState() {
         var aba = abaFromUrl();
         var tipo = tipoFromUrl();
         var semana = semanaFromUrl();
-        if (tipo === 'video') return { aba: 'videos', tipo: 'todos', semana: semana };
-        if (aba === 'videos' && tipo !== 'todos') return { aba: 'semana', tipo: tipo, semana: semana };
-        return { aba: aba, tipo: tipo, semana: semana };
+        var ano = paramFromUrl('ano');
+        var genero = paramFromUrl('genero');
+        var pais = paramFromUrl('pais');
+        if (tipo === 'video') return { aba: 'videos', tipo: 'todos', semana: semana, ano: ano, genero: genero, pais: pais };
+        if (aba === 'videos' && tipo !== 'todos') return { aba: 'semana', tipo: tipo, semana: semana, ano: ano, genero: genero, pais: pais };
+        return { aba: aba, tipo: tipo, semana: semana, ano: ano, genero: genero, pais: pais };
       }
 
       // Match the card's data-type, not its computed display. A group set to
@@ -336,13 +362,30 @@ const weekHideCss = weeks
         return true;
       }
 
+      function listaShown(card) {
+        if ((root.dataset.aba || 'semana') !== 'lista') return true;
+        var ano = root.dataset.ano || '';
+        var genero = root.dataset.genero || '';
+        var pais = root.dataset.pais || '';
+        if (ano && card.getAttribute('data-year') !== ano) return false;
+        if (genero) {
+          var genres = (card.getAttribute('data-genres') || '').split('|');
+          if (genres.indexOf(genero) < 0) return false;
+        }
+        if (pais) {
+          var countries = (card.getAttribute('data-countries') || '').split(' ');
+          if (countries.indexOf(pais) < 0) return false;
+        }
+        return true;
+      }
+
       function shown(card) {
         var semana = root.dataset.semana;
         if (semana && semana !== 'todas') {
           var block = card.closest('[data-week]');
           if (block && block.getAttribute('data-week') !== semana) return false;
         }
-        return tipoShown(card);
+        return tipoShown(card) && listaShown(card);
       }
 
       function shortWeek(iso) {
@@ -404,6 +447,18 @@ const weekHideCss = weeks
           if (empty) empty.hidden = cards.length === 0 || any;
         });
 
+        var anoSelect = document.querySelector('[data-lista-ano]');
+        var generoSelect = document.querySelector('[data-lista-genero]');
+        var paisSelect = document.querySelector('[data-lista-pais]');
+        if (anoSelect) anoSelect.value = root.dataset.ano || '';
+        if (generoSelect) generoSelect.value = root.dataset.genero || '';
+        if (paisSelect) paisSelect.value = root.dataset.pais || '';
+        var clear = document.querySelector('[data-lista-clear]');
+        if (clear) {
+          var tipoOn = root.dataset.tipo && root.dataset.tipo !== 'todos';
+          clear.hidden = !(root.dataset.ano || root.dataset.genero || root.dataset.pais || tipoOn);
+        }
+
         var counts = document.getElementById('filmes-counts');
         if (counts) {
           var section = document.querySelector('section[data-aba="' + aba + '"]');
@@ -428,6 +483,12 @@ const weekHideCss = weeks
         root.dataset.semana = state.semana || LATEST;
         if (state.tipo === 'todos') delete root.dataset.tipo;
         else root.dataset.tipo = state.tipo;
+        if (state.ano) root.dataset.ano = state.ano;
+        else delete root.dataset.ano;
+        if (state.genero) root.dataset.genero = state.genero;
+        else delete root.dataset.genero;
+        if (state.pais) root.dataset.pais = state.pais;
+        else delete root.dataset.pais;
         sync();
         var url = new URL(location.href);
         url.searchParams.set('aba', state.aba);
@@ -435,10 +496,16 @@ const weekHideCss = weeks
         else url.searchParams.delete('semana');
         if (state.tipo === 'todos') url.searchParams.delete('tipo');
         else url.searchParams.set('tipo', state.tipo);
+        if (state.ano) url.searchParams.set('ano', state.ano);
+        else url.searchParams.delete('ano');
+        if (state.genero) url.searchParams.set('genero', state.genero);
+        else url.searchParams.delete('genero');
+        if (state.pais) url.searchParams.set('pais', state.pais);
+        else url.searchParams.delete('pais');
         var next = url.pathname + url.search + url.hash;
         var current = location.pathname + location.search + location.hash;
         if (next === current) return;
-        var hist = { aba: state.aba, tipo: state.tipo, semana: state.semana };
+        var hist = { aba: state.aba, tipo: state.tipo, semana: state.semana, ano: state.ano, genero: state.genero, pais: state.pais };
         if (mode === 'push') history.pushState(hist, '', next);
         else history.replaceState(hist, '', next);
       }
@@ -452,9 +519,10 @@ const weekHideCss = weeks
           var tipo = button.getAttribute('data-filter');
           var aba = root.dataset.aba || 'semana';
           var semana = keepSemana();
-          if (tipo === 'video') commit({ aba: 'videos', tipo: 'todos', semana: semana }, 'push');
-          else if (aba === 'videos' && tipo !== 'todos') commit({ aba: 'semana', tipo: tipo, semana: semana }, 'push');
-          else commit({ aba: aba, tipo: tipo, semana: semana }, 'push');
+          var lista = { ano: root.dataset.ano || '', genero: root.dataset.genero || '', pais: root.dataset.pais || '' };
+          if (tipo === 'video') commit({ aba: 'videos', tipo: 'todos', semana: semana, ano: lista.ano, genero: lista.genero, pais: lista.pais }, 'push');
+          else if (aba === 'videos' && tipo !== 'todos') commit({ aba: 'semana', tipo: tipo, semana: semana, ano: lista.ano, genero: lista.genero, pais: lista.pais }, 'push');
+          else commit({ aba: aba, tipo: tipo, semana: semana, ano: lista.ano, genero: lista.genero, pais: lista.pais }, 'push');
           window.scrollTo(0, 0);
         });
       });
@@ -467,6 +535,9 @@ const weekHideCss = weeks
             aba: aba,
             tipo: root.dataset.tipo || 'todos',
             semana: button.getAttribute('data-semana'),
+            ano: root.dataset.ano || '',
+            genero: root.dataset.genero || '',
+            pais: root.dataset.pais || '',
           }, 'push');
           window.scrollTo(0, 0);
         });
@@ -479,10 +550,46 @@ const weekHideCss = weeks
           var aba = tab.getAttribute('data-aba-link');
           var tipo = root.dataset.tipo || 'todos';
           if (aba === 'videos' || tipo === 'video') tipo = 'todos';
-          commit({ aba: aba, tipo: tipo, semana: keepSemana() }, 'push');
+          commit({
+            aba: aba,
+            tipo: tipo,
+            semana: keepSemana(),
+            ano: root.dataset.ano || '',
+            genero: root.dataset.genero || '',
+            pais: root.dataset.pais || '',
+          }, 'push');
           window.scrollTo(0, 0);
         });
       });
+
+      function listaState() {
+        return {
+          aba: root.dataset.aba || 'lista',
+          tipo: root.dataset.tipo || 'todos',
+          semana: keepSemana(),
+          ano: root.dataset.ano || '',
+          genero: root.dataset.genero || '',
+          pais: root.dataset.pais || '',
+        };
+      }
+
+      document.querySelectorAll('[data-lista-ano], [data-lista-genero], [data-lista-pais]').forEach(function (select) {
+        select.addEventListener('change', function () {
+          var state = listaState();
+          state.aba = 'lista';
+          if (select.hasAttribute('data-lista-ano')) state.ano = select.value;
+          if (select.hasAttribute('data-lista-genero')) state.genero = select.value;
+          if (select.hasAttribute('data-lista-pais')) state.pais = select.value;
+          commit(state, 'push');
+        });
+      });
+
+      var clearFilters = document.querySelector('[data-lista-clear]');
+      if (clearFilters) {
+        clearFilters.addEventListener('click', function () {
+          commit({ aba: 'lista', tipo: 'todos', semana: keepSemana(), ano: '', genero: '', pais: '' }, 'push');
+        });
+      }
 
       window.addEventListener('popstate', function () {
         commit(readState(), 'replace');
@@ -962,6 +1069,50 @@ const weekHideCss = weeks
   html[data-aba="lista"] .week-tabs,
   html[data-aba="videos"] .week-tabs {
     display: none;
+  }
+
+  .lista-filters {
+    display: none;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  html[data-aba="lista"] .lista-filters {
+    display: grid;
+  }
+
+  .lista-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    color: #a8a8a8;
+    font: 600 11px/1.2 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .lista-filters select {
+    width: 100%;
+    min-width: 0;
+    appearance: none;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    background: #141414;
+    color: #f5f5f5;
+    padding: 8px 8px;
+    font: 500 16px/1.2 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .lista-filters button {
+    grid-column: 1 / -1;
+    appearance: none;
+    border: 0;
+    background: none;
+    color: #f5f5f5;
+    padding: 4px 0 0;
+    font: 600 13px/1.2 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    text-align: left;
+    cursor: pointer;
   }
 
   html:not([data-tipo]) [data-filter="todos"],

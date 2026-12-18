@@ -112,6 +112,78 @@ async function fromCinemeta(imdbId, acceptedNames, preferredType = 'movie') {
   return null;
 }
 
+// Genre labels as Cinemeta, OMDb and JustWatch print them, mapped to pt-BR.
+// An unknown label is skipped, never guessed.
+const GENRE_PT = {
+  action: 'Ação',
+  adventure: 'Aventura',
+  animation: 'Animação',
+  biography: 'Biografia',
+  comedy: 'Comédia',
+  crime: 'Crime',
+  documentary: 'Documentário',
+  drama: 'Drama',
+  family: 'Família',
+  'kids family': 'Família',
+  fantasy: 'Fantasia',
+  history: 'História',
+  horror: 'Terror',
+  music: 'Música',
+  musical: 'Musical',
+  mystery: 'Mistério',
+  romance: 'Romance',
+  'sci fi': 'Ficção Científica',
+  'science fiction': 'Ficção Científica',
+  thriller: 'Suspense',
+  'mystery thriller': 'Suspense',
+  war: 'Guerra',
+  western: 'Faroeste',
+  sport: 'Esporte',
+};
+
+function genresPt(labels) {
+  const out = [];
+  for (const raw of labels) {
+    const key = String(raw || '')
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+    const mapped = GENRE_PT[key];
+    if (!mapped) {
+      if (key) console.warn(`  gênero sem tradução: ${raw}`);
+      continue;
+    }
+    if (!out.includes(mapped)) out.push(mapped);
+  }
+  return out;
+}
+
+async function fromJustWatch(title) {
+  const query = `query ($q: String!) {
+    popularTitles(country: BR, first: 8, filter: {searchQuery: $q}) {
+      edges { node { content(country: BR, language: "pt-BR") { externalIds { imdbId } genres { translation(language: "en") } } } }
+    }
+  }`;
+  const searches = [title.titleOriginal, title.titlePt].filter(Boolean);
+  for (const q of searches) {
+    const response = await fetch('https://apis.justwatch.com/graphql', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json', 'user-agent': 'labs.resenha.org enrich (personal site)' },
+      body: JSON.stringify({ query, variables: { q } }),
+    });
+    if (!response.ok) throw new Error(`${response.status} justwatch`);
+    const body = await response.json();
+    for (const edge of body.data?.popularTitles?.edges || []) {
+      const content = edge.node?.content;
+      if (content?.externalIds?.imdbId !== title.imdbId) continue;
+      return (content.genres || []).map((genre) => genre.translation).filter(Boolean);
+    }
+  }
+  return [];
+}
+
 // English names as OMDb and Cinemeta print them. Not a guess about a title.
 const COUNTRY_CODES = {
   'united states': 'US',
@@ -365,6 +437,17 @@ async function enrich(title) {
   }
   if (countries.length === 0) console.log('  country: fonte sem país — deixado vazio');
   fill(title, 'country', countries);
+
+  let genres = genresPt(omdb?.Genre && omdb.Genre !== 'N/A' ? omdb.Genre.split(',') : meta?.genres || meta?.genre || []);
+  if (genres.length === 0) {
+    try {
+      genres = genresPt(await fromJustWatch(title));
+    } catch (error) {
+      console.warn(`  justwatch: ${error.message}`);
+    }
+  }
+  if (genres.length === 0) console.log('  genres: fonte sem gênero — deixado vazio');
+  fill(title, 'genres', genres);
 
   try {
     await downloadPoster(title.imdbId, hit);
