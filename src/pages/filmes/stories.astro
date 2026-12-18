@@ -475,9 +475,10 @@ function sectionHash(collection: string, weekOf?: string | null): string {
     object-fit: cover;
     object-position: center;
     flex: 0 0 auto;
-    border-radius: 18px;
+    border-radius: 16px;
+    border: 1px solid rgb(255 255 255 / 0.1);
     box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
-    background: #111;
+    background: #131316;
   }
 
   .stories-poster.is-wide {
@@ -501,7 +502,7 @@ function sectionHash(collection: string, weekOf?: string | null): string {
   }
 
   .stories-kicker {
-    color: #fbbf24;
+    color: #e4c48a;
     font-size: 12px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -510,9 +511,10 @@ function sectionHash(collection: string, weekOf?: string | null): string {
 
   .stories-center h1,
   .stories-body h2 {
-    color: #f5f5f5;
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    color: #f4f4f5;
+    font-family: Newsreader, Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.03em;
   }
 
   .stories-center h1 {
@@ -532,16 +534,17 @@ function sectionHash(collection: string, weekOf?: string | null): string {
 
   .stories-count {
     margin-top: 14px;
-    color: #a8a8a8;
+    color: #a1a1aa;
     font-size: 13px;
   }
 
   .stories-meta,
   .stories-also,
   .stories-imdb {
-    color: #a8a8a8;
+    color: #a1a1aa;
     font-size: 12px;
-    line-height: 1.3;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
   }
 
   .stories-meta { margin-top: 3px; }
@@ -552,9 +555,11 @@ function sectionHash(collection: string, weekOf?: string | null): string {
     align-items: baseline;
     gap: 6px 8px;
     margin-top: 8px;
-    padding: 7px 10px;
-    background: #f5f5f5;
-    color: #0a0a0a;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    background: rgb(19 19 22 / 0.88);
+    color: #f4f4f5;
   }
 
   .stories-chip span {
@@ -576,31 +581,27 @@ function sectionHash(collection: string, weekOf?: string | null): string {
 
   .stories-also { margin-top: 4px; }
   .stories-imdb { margin-top: 4px; }
-  .stories-imdb a { color: #fbbf24; }
+  .stories-imdb a { color: #e4c48a; }
 
   .stories-why {
     margin-top: 6px;
-    color: #f5f5f5;
+    color: #f4f4f5;
     font-size: 13px;
-    line-height: 1.35;
+    line-height: 1.5;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
 
-  .stories-why::before {
-    content: "// ";
-    color: #4ade80;
-  }
-
   .stories-back {
     margin-top: 22px;
     padding: 12px 16px;
-    border: 1px solid rgba(245, 245, 245, 0.35);
-    color: #f5f5f5;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 999px;
+    color: #f4f4f5;
     font-size: 14px;
   }
 
-  .stories-back:hover { color: #fbbf24; border-color: #fbbf24; }
+  .stories-back:hover { color: #e4c48a; border-color: #e4c48a; }
 </style>

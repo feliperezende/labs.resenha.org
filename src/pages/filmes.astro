@@ -831,10 +831,10 @@ const weekHideCss = weeks
   .story-row {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    margin-top: 18px;
+    gap: 14px;
+    margin-top: 16px;
     overflow-x: auto;
-    padding: 2px 0 6px;
+    padding: 4px 0 8px;
     scrollbar-width: none;
   }
 
@@ -846,7 +846,8 @@ const weekHideCss = weeks
     align-items: center;
     gap: 8px;
     flex: 0 0 auto;
-    width: 80px;
+    width: 84px;
+    min-height: 108px;
     text-decoration: none;
     color: #fff;
   }
@@ -864,7 +865,7 @@ const weekHideCss = weeks
     flex: 0 0 72px;
     padding: 2px;
     border-radius: 50%;
-    background: conic-gradient(from 200deg, #fbbf24, #4ade80, #fb7185, #fbbf24);
+    background: conic-gradient(from 210deg, #f4f4f5, #e4c48a, #a1a1aa, #f4f4f5);
     overflow: hidden;
   }
 
@@ -877,7 +878,7 @@ const weekHideCss = weeks
     min-height: 0;
     padding: 2px;
     border-radius: 50%;
-    background: #0a0a0a;
+    background: #09090b;
     overflow: hidden;
   }
 
@@ -896,46 +897,25 @@ const weekHideCss = weeks
     width: 100%;
     max-width: 100%;
     margin: 0;
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 13px;
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-size: 12px;
     font-weight: 600;
+    letter-spacing: -0.01em;
     line-height: 1.2;
-    color: #f5f5f5;
+    color: #f4f4f5;
     text-align: center;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .story-bubble:hover .story-label { color: #f5f5f5; }
-
-  @font-face {
-    font-family: "IBM Plex Sans";
-    src: url("/fonts/plex-sans-400.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: "IBM Plex Sans";
-    src: url("/fonts/plex-sans-600.woff2") format("woff2");
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: "Newsreader";
-    src: url("/fonts/newsreader-500.woff2") format("woff2");
-    font-weight: 500;
-    font-style: normal;
-    font-display: swap;
-  }
+  .story-bubble:hover .story-label { color: #f4f4f5; }
 
   html[data-variant="feed"],
   html[data-variant="feed"] body {
-    background: #0a0a0a;
-    color: #f5f5f5;
-    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    background: #09090b;
+    color: #f4f4f5;
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
   }
 
   html[data-variant="feed"] {
@@ -955,14 +935,16 @@ const weekHideCss = weeks
     left: 0;
     right: 0;
     bottom: 0;
-    background: #0a0a0a;
-    border-top: 1px solid #1f1f1f;
+    background: rgb(9 9 11 / 0.78);
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   .aba-bar-row {
     display: flex;
-    max-width: 520px;
+    max-width: 560px;
     margin: 0 auto;
   }
 
@@ -978,7 +960,7 @@ const weekHideCss = weeks
     padding: 6px 2px 5px;
     color: #8e8e8e;
     text-decoration: none;
-    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
     font-size: 10px;
     font-weight: 600;
     line-height: 1.15;
@@ -1026,31 +1008,37 @@ const weekHideCss = weeks
   }
 
   html[data-aba="videos"] .aba-bar [data-aba-link="videos"] svg .aba-cut {
-    fill: #0a0a0a;
+    fill: #09090b;
     stroke: none;
   }
 
   .feed-tabs {
     display: flex;
-    gap: 18px;
-    margin-top: 16px;
-    border-bottom: 1px solid #1f1f1f;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
+
+  .feed-tabs::-webkit-scrollbar { display: none; }
 
   .feed-tabs button {
     appearance: none;
-    background: none;
-    border: 0;
-    padding: 8px 0 10px;
-    font: 600 15px/1.2 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-    color: #a8a8a8;
+    flex: 0 0 auto;
+    background: #131316;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font: 600 13px/1.2 "Inter", ui-sans-serif, system-ui, sans-serif;
+    color: #a1a1aa;
     cursor: pointer;
   }
 
   .feed-tabs.week-tabs {
     flex-wrap: nowrap;
-    gap: 16px;
-    margin-top: 0;
+    gap: 8px;
+    margin-top: 10px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
@@ -1062,8 +1050,10 @@ const weekHideCss = weeks
   .feed-tabs.week-tabs button { flex: 0 0 auto; }
 
   .week-tabs button[aria-pressed="true"] {
-    color: #f5f5f5;
-    box-shadow: inset 0 -2px 0 #f5f5f5;
+    color: #09090b;
+    background: #f4f4f5;
+    border-color: #f4f4f5;
+    box-shadow: none;
   }
 
   html[data-aba="lista"] .week-tabs,
@@ -1087,20 +1077,20 @@ const weekHideCss = weeks
     flex-direction: column;
     gap: 4px;
     min-width: 0;
-    color: #a8a8a8;
-    font: 600 11px/1.2 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    color: #a1a1aa;
+    font: 600 11px/1.2 "Inter", ui-sans-serif, system-ui, sans-serif;
   }
 
   .lista-filters select {
     width: 100%;
     min-width: 0;
     appearance: none;
-    border: 1px solid #2a2a2a;
-    border-radius: 8px;
-    background: #141414;
-    color: #f5f5f5;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 10px;
+    background: #131316;
+    color: #f4f4f5;
     padding: 8px 8px;
-    font: 500 16px/1.2 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font: 500 16px/1.2 "Inter", ui-sans-serif, system-ui, sans-serif;
   }
 
   .lista-filters button {
@@ -1108,9 +1098,9 @@ const weekHideCss = weeks
     appearance: none;
     border: 0;
     background: none;
-    color: #f5f5f5;
+    color: #e4c48a;
     padding: 4px 0 0;
-    font: 600 13px/1.2 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font: 600 13px/1.2 "Inter", ui-sans-serif, system-ui, sans-serif;
     text-align: left;
     cursor: pointer;
   }
@@ -1119,8 +1109,10 @@ const weekHideCss = weeks
   html[data-tipo="filme"] [data-filter="filme"],
   html[data-tipo="serie"] [data-filter="serie"],
   html[data-tipo="video"] [data-filter="video"] {
-    color: #f5f5f5;
-    box-shadow: inset 0 -2px 0 #f5f5f5;
+    color: #09090b;
+    background: #f4f4f5;
+    border-color: #f4f4f5;
+    box-shadow: none;
   }
 
   .carousel.is-video { aspect-ratio: 16 / 9; background: #111; }
@@ -1176,9 +1168,9 @@ const weekHideCss = weeks
 
   html[data-variant="feed"] .t-label,
   html[data-variant="feed"] [data-week-label] {
-    color: #f5f5f5;
+    color: #f4f4f5;
     font-family: inherit;
-    letter-spacing: 0;
+    letter-spacing: -0.02em;
     text-transform: none;
     font-size: 15px;
     font-weight: 600;
@@ -1190,8 +1182,8 @@ const weekHideCss = weeks
   }
 
   .post {
-    padding: 18px 0 22px;
-    border-bottom: 1px solid #1f1f1f;
+    padding: 20px 0 24px;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
   }
 
   .post-author {
@@ -1216,7 +1208,7 @@ const weekHideCss = weeks
   .post-who strong { font-size: 15px; font-weight: 600; }
   .post-who p {
     margin: 1px 0 0;
-    color: #a8a8a8;
+    color: #a1a1aa;
     font-size: 12.5px;
     white-space: nowrap;
     overflow: hidden;
@@ -1224,23 +1216,51 @@ const weekHideCss = weeks
   }
 
   .post-hook {
-    margin: 12px 0 10px;
+    margin: 14px 0 8px;
     font-family: Newsreader, Georgia, serif;
-    font-size: 28px;
+    font-size: 30px;
     font-weight: 500;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    color: #f5f5f5;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: #f4f4f5;
   }
 
   .post-hook span {
     display: block;
     margin-top: 4px;
-    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
     font-size: 13px;
     font-weight: 400;
     letter-spacing: 0;
-    color: #a8a8a8;
+    color: #a1a1aa;
+  }
+
+  .post-chips,
+  .post-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 8px;
+  }
+
+  .post-chips span,
+  .post-genres span {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    background: #131316;
+    color: #a1a1aa;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .post-genres span {
+    color: #71717a;
+    background: transparent;
   }
 
   .post-hook .origin-flags {
@@ -1262,14 +1282,12 @@ const weekHideCss = weeks
   .carousel {
     position: relative;
     overflow: hidden;
-    background: #0f0f0f;
-    border-radius: 0;
+    background: #131316;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 14px;
     aspect-ratio: 4 / 5;
     touch-action: pan-y;
-  }
-
-  @media (min-width: 720px) {
-    .carousel { border-radius: 10px; }
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.28);
   }
 
   .carousel-track {
@@ -1330,7 +1348,7 @@ const weekHideCss = weeks
   .slide-copy li {
     margin: 0 0 8px;
     font-size: 15px;
-    line-height: 1.45;
+    line-height: 1.5;
   }
 
   .slide-copy ol,
@@ -1375,7 +1393,7 @@ const weekHideCss = weeks
     border-radius: 6px;
     background: rgba(255, 255, 255, 0.04);
     color: #f4ebe9;
-    font: 600 13px/1 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font: 600 13px/1 "Inter", ui-sans-serif, system-ui, sans-serif;
     cursor: pointer;
     transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
   }
@@ -1383,14 +1401,14 @@ const weekHideCss = weeks
   .episode:hover { border-color: #ffb3a0; }
 
   .episode:focus-visible {
-    outline: 2px solid #fbbf24;
+    outline: 2px solid #e4c48a;
     outline-offset: 2px;
   }
 
   .episode.is-watched {
     background: #4ade80;
     border-color: #4ade80;
-    color: #0a0a0a;
+    color: #09090b;
   }
 
   .episode-progress {
@@ -1398,7 +1416,7 @@ const weekHideCss = weeks
     align-items: center;
     gap: 8px;
     margin: 8px 0 0;
-    color: #a8a8a8;
+    color: #a1a1aa;
     font-size: 12px;
   }
 
@@ -1408,7 +1426,7 @@ const weekHideCss = weeks
     max-width: 120px;
     height: 3px;
     border-radius: 99px;
-    background: #1f1f1f;
+    background: rgb(255 255 255 / 0.08);
     overflow: hidden;
   }
 
@@ -1484,32 +1502,36 @@ const weekHideCss = weeks
   .post-time { margin: 0; }
 
   .post-meta {
-    margin-top: 10px;
-    font-size: 14px;
-    color: #f5f5f5;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #f4f4f5;
+    font-variant-numeric: tabular-nums;
   }
 
   .post-source {
-    margin: 4px 0 0;
+    margin: 6px 0 0;
     font-size: 13px;
-    color: #a8a8a8;
+    color: #a1a1aa;
   }
 
   .post-source a {
-    color: #f5f5f5;
+    color: #f4f4f5;
     text-decoration: none;
   }
 
   .post-caption {
-    margin-top: 6px;
+    margin-top: 8px;
+    max-width: 38em;
+    color: #d4d4d8;
     font-size: 14px;
-    line-height: 1.45;
+    line-height: 1.5;
   }
 
   .post-time {
     display: block;
     margin-top: 8px;
-    color: #6e6e6e;
+    color: #71717a;
     font-size: 12px;
+    font-variant-numeric: tabular-nums;
   }
 </style>

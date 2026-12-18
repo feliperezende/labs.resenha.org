@@ -97,6 +97,20 @@ const palette = palettes[[...service].reduce((sum, char) => sum + char.charCodeA
     {sameName ? null : <span>{title.titleOriginal}</span>}
   </h2>
 
+  {!isVideo && (
+    <p class="post-chips">
+      {startYear(title.year) && <span>{startYear(title.year)}</span>}
+      {runtime && <span>{runtime}</span>}
+      <span>IMDb {rating}</span>
+      {badge && <span>{badge}</span>}
+    </p>
+  )}
+  {title.genres && title.genres.length > 0 && (
+    <p class="post-genres">
+      {title.genres.slice(0, 3).map((genre) => <span>{genre}</span>)}
+    </p>
+  )}
+
   <div class:list={['carousel', { 'is-video': isVideo }]} data-carousel>
     <div class="carousel-dots" data-dots>
       {Array.from({ length: slideCount }, (_, index) => (
