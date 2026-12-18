@@ -129,6 +129,7 @@ const places = title.whereToWatch.map((item) => ({
             ) : recommendationText(title.recommendation)}
           </p>
         )}
+        <button type="button" class="details-toggle" data-expand aria-expanded="false">Detalhes</button>
       </div>
     </>
   ) : (
@@ -159,13 +160,17 @@ const places = title.whereToWatch.map((item) => ({
     </>
   )}
 
-  <div class="card-details" hidden={layout === 'row' || undefined}>
+  <div class="card-details" hidden>
+    {layout === 'hero' && title.cast.length > 0 && (
+      <p class="detail-line detail-cast">{title.castLabel || 'Elenco'}: {title.cast.join(', ')}</p>
+    )}
+    {layout === 'hero' && people.map((line) => <p class="detail-line">{line}</p>)}
     {layout === 'row' && (
       <>
         {!sameName && <p class="detail-line">{title.titleOriginal}</p>}
         <p class="detail-synopsis">{title.synopsisPt}</p>
         {title.cast.length > 0 && (
-          <p class="detail-line">{title.castLabel || 'Elenco'}: {title.cast.join(', ')}</p>
+          <p class="detail-line detail-cast">{title.castLabel || 'Elenco'}: {title.cast.join(', ')}</p>
         )}
         {people.map((line) => <p class="detail-line">{line}</p>)}
         <p class="detail-line">
