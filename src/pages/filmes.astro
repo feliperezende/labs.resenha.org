@@ -110,27 +110,25 @@ const weekHideCss = weeks
   </script>
 
   <header class="t-fade">
-    <p class="text-dim text-[13px]">atualizada em {formatDate(filmes.updated)}</p>
-    <p id="filmes-counts" class="text-dim text-[13px] mt-1">
-      {latestAdultCount === 1 ? '1' : String(latestAdultCount)} na semana de {weekChip(latestWeek)}
-    </p>
-    <nav class="story-row" aria-label="Stories">
-      {bubbles.map((bubble) => (
-        <a class="story-bubble" href={bubble.href}>
-          <span class="story-ring">
-            <span class="story-photo">
-              <img src={bubble.poster} alt="" width="72" height="72" />
+    <div class="story-block">
+      <p class="story-kicker">Stories da semana</p>
+      <nav class="story-row" aria-label="Stories">
+        {bubbles.map((bubble) => (
+          <a class="story-bubble" href={bubble.href}>
+            <span class="story-ring">
+              <span class="story-photo">
+                <img src={bubble.poster} alt="" width="72" height="72" />
+              </span>
             </span>
-          </span>
-          <span class="story-label">{bubble.label}</span>
-        </a>
-      ))}
-    </nav>
+            <span class="story-label">{bubble.label}</span>
+          </a>
+        ))}
+      </nav>
+    </div>
     <div class="feed-tabs" role="group" aria-label="Filtrar por tipo">
       <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
       <button type="button" data-filter="filme" aria-pressed="false">Filmes</button>
       <button type="button" data-filter="serie" aria-pressed="false">Séries</button>
-      <button type="button" data-filter="video" aria-pressed="false">Vídeos</button>
     </div>
     <div class="lista-filters" data-ptr-ignore>
       <label>
@@ -154,7 +152,7 @@ const weekHideCss = weeks
           {listaCountries.map((country) => <option value={country.code}>{country.label}</option>)}
         </select>
       </label>
-      <button type="button" data-lista-clear hidden>Limpar filtros</button>
+      <button type="button" data-lista-clear hidden>Limpar</button>
     </div>
     <div class="feed-tabs week-tabs" data-ptr-ignore role="group" aria-label="Filtrar por semana">
       {weeks.map((week, index) => (
@@ -170,9 +168,8 @@ const weekHideCss = weeks
 
   <section id="minha-lista" class="t-section t-fade" style="animation-delay: 80ms;" data-filter-section data-aba="lista">
     <div class="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-      <span class="t-label" style="margin-bottom: 0">## minha lista</span>
+      <span class="t-label" style="margin-bottom: 0">Minha lista</span>
     </div>
-    <p class="text-dim text-[12px] -mt-2 mb-2">o que indicaram, e o que ele ainda vai ver.</p>
     {filmes.watchlist.length === 0 ? (
       <p class="text-mid text-[13px]">nada por aqui.</p>
     ) : (
@@ -182,6 +179,7 @@ const weekHideCss = weeks
             title={title}
             collection="Minha lista"
             addedOn={title.recommendation?.on || title.watchedOn || filmes.updated}
+            layout="row"
           />
         ))}
       </div>
@@ -191,15 +189,14 @@ const weekHideCss = weeks
 
   <section id="videos" class="t-section t-fade" style="animation-delay: 120ms;" data-filter-section data-aba="videos">
     <div class="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-      <span class="t-label" style="margin-bottom: 0">## vídeos para assistir</span>
+      <span class="t-label" style="margin-bottom: 0">Vídeos</span>
     </div>
-    <p class="text-dim text-[12px] -mt-2 mb-2">palestras e vídeos, no YouTube.</p>
     {videos.length === 0 ? (
       <p class="text-mid text-[13px]">nada por aqui.</p>
     ) : (
       <div data-filter-group>
         {videos.map((title) => (
-          <FeedPost title={title} collection="Vídeos" addedOn={title.addedAt || filmes.updated} />
+          <FeedPost title={title} collection="Vídeos" addedOn={title.addedAt || filmes.updated} layout="hero" />
         ))}
       </div>
     )}
@@ -207,7 +204,10 @@ const weekHideCss = weeks
   </section>
 
   <section id="semana" class="t-fade" style="animation-delay: 160ms;" data-filter-section data-aba="semana">
-    <span class="t-label">## recomendações da semana</span>
+    <div class="section-head">
+      <span class="t-label">Esta semana</span>
+      <a class="t-btn" href={storyUrl('semana', latestWeek)}>Stories</a>
+    </div>
     {weeks.length === 0 ? (
       <p class="text-mid text-[13px]">nenhuma semana ainda.</p>
     ) : (
@@ -217,9 +217,8 @@ const weekHideCss = weeks
         return (
           <div class="mb-4" data-week={week.weekOf}>
             <div class="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-              <p data-week-label class="text-[12px] text-amber">semana de {formatDate(week.weekOf)}</p>
-              {week.weekOf === latestWeek && (main.length > 0 || linked.length > 0) && (
-                <a class="t-btn" href={storyUrl('semana', week.weekOf)}>ver em stories</a>
+              {week.weekOf !== latestWeek && (
+                <p data-week-label class="week-label">Semana de {formatDate(week.weekOf)}</p>
               )}
             </div>
             <div data-filter-group>
@@ -247,7 +246,7 @@ const weekHideCss = weeks
 
   <section id="familia" class="t-fade" data-filter-section data-aba="familia">
     <div class="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-      <span class="t-label" style="margin-bottom: 0">## com o filho</span>
+      <span class="t-label" style="margin-bottom: 0">Com o Antonio</span>
     </div>
     {family.length === 0 ? (
       <p class="text-mid text-[13px]">nada por aqui.</p>
@@ -255,9 +254,9 @@ const weekHideCss = weeks
       family.map((week) => (
         <div class="mb-4" data-week={week.weekOf}>
           <div class="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-            <p data-week-label class="text-[12px] text-amber">semana de {formatDate(week.weekOf)}</p>
+            <p data-week-label class="week-label">{week.weekOf === latestWeek ? 'Esta semana' : `Semana de ${formatDate(week.weekOf)}`}</p>
             {week.weekOf === latestWeek && (
-              <a class="t-btn" href={storyUrl('familia', week.weekOf)}>ver em stories</a>
+              <a class="t-btn" href={storyUrl('familia', week.weekOf)}>Stories</a>
             )}
           </div>
           <div data-filter-group>
@@ -465,16 +464,9 @@ const weekHideCss = weeks
           var n = section
             ? Array.prototype.filter.call(section.querySelectorAll('article'), shown).length
             : 0;
-          if (aba === 'lista') counts.textContent = n + ' na lista';
+          if (aba === 'lista') counts.textContent = n === 1 ? '1 título' : n + ' títulos';
           else if (aba === 'videos') counts.textContent = n === 1 ? '1 vídeo' : n + ' vídeos';
-          else if (!semana || semana === 'todas') {
-            counts.textContent = aba === 'familia'
-              ? (n === 1 ? '1 com o filho' : n + ' com o filho')
-              : (n === 1 ? '1 nas semanas' : n + ' nas semanas');
-          } else {
-            var when = shortWeek(semana);
-            counts.textContent = (n === 1 ? '1 na semana de ' : n + ' na semana de ') + when;
-          }
+          else counts.textContent = n === 1 ? '1 título' : n + ' títulos';
         }
       }
 
@@ -597,6 +589,18 @@ const weekHideCss = weeks
 
       commit(readState(), 'replace');
     })();
+  </script>
+  <script is:inline>
+    document.addEventListener('click', function (event) {
+      var toggle = event.target.closest && event.target.closest('[data-expand]');
+      if (!toggle) return;
+      var card = toggle.closest('.media-row');
+      var details = card && card.querySelector('.card-details');
+      if (!details) return;
+      var open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      details.hidden = open;
+    });
   </script>
   <script is:inline>
     (function () {
@@ -1534,4 +1538,284 @@ const weekHideCss = weeks
     font-size: 12px;
     font-variant-numeric: tabular-nums;
   }
+
+  html[data-aba="lista"] .story-block,
+  html[data-aba="videos"] .story-block,
+  html[data-aba="videos"] .feed-tabs:not(.week-tabs) {
+    display: none;
+  }
+
+  .story-kicker {
+    margin: 4px 0 0;
+    color: #71717a;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .section-head .t-label { margin-bottom: 0; }
+
+  .episode-details { margin-top: 10px; }
+  .episode-details summary {
+    cursor: pointer;
+    color: #a1a1aa;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .week-label {
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .feed-tabs:not(.week-tabs) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background: #141418;
+    overflow: visible;
+  }
+
+  .feed-tabs:not(.week-tabs) button {
+    border: 0;
+    background: transparent;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  html:not([data-tipo]) .feed-tabs:not(.week-tabs) [data-filter="todos"],
+  html[data-tipo="filme"] .feed-tabs:not(.week-tabs) [data-filter="filme"],
+  html[data-tipo="serie"] .feed-tabs:not(.week-tabs) [data-filter="serie"] {
+    background: #f4f4f5;
+    color: #09090b;
+  }
+
+  .lista-filters select {
+    background-image: linear-gradient(45deg, transparent 50%, #a1a1aa 50%), linear-gradient(135deg, #a1a1aa 50%, transparent 50%);
+    background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 22px;
+  }
+
+  .media-card {
+    margin: 0 0 14px;
+    background: #141418;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    overflow: hidden;
+  }
+
+  .media-hero { border-radius: 20px; box-shadow: 0 18px 40px rgb(0 0 0 / 0.28); }
+  .media-row { border-radius: 16px; }
+
+  .hero-visual {
+    position: relative;
+    min-height: 168px;
+    overflow: hidden;
+  }
+
+  .hero-blur {
+    position: absolute;
+    inset: -24px;
+    width: calc(100% + 48px);
+    height: calc(100% + 48px);
+    object-fit: cover;
+    filter: blur(22px) saturate(1.1);
+    transform: scale(1.08);
+    opacity: 0.55;
+  }
+
+  .hero-fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(20 20 24 / 0.15), #141418 92%);
+  }
+
+  .hero-main {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    align-items: flex-end;
+    padding: 16px 14px 8px;
+  }
+
+  .hero-poster,
+  .hero-play {
+    width: 102px;
+    height: 153px;
+    flex: none;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 12px 28px rgb(0 0 0 / 0.45);
+    background: #1c1c22;
+  }
+
+  .hero-play {
+    position: relative;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .hero-play img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .media-hero.is-video .hero-main { flex-direction: column; align-items: stretch; }
+
+  .hero-copy { min-width: 0; padding-bottom: 4px; }
+
+  .hero-copy h2 {
+    margin: 0;
+    color: #f4f4f5;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-copy .origin-flags { margin-left: 0.3em; font-size: 0.72em; }
+
+  .hero-original,
+  .hero-meta,
+  .genre-line,
+  .hero-note,
+  .hero-source {
+    margin: 4px 0 0;
+    color: #a1a1aa;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .hero-meta { font-variant-numeric: tabular-nums; }
+
+  .hero-badges,
+  .row-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .imdb-badge,
+  .service-pill,
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .imdb-badge { background: rgb(228 196 138 / 0.16); color: #e4c48a; }
+  .service-pill { background: #1c1c22; color: #f4f4f5; }
+  .tone-netflix { background: rgb(229 9 20 / 0.18); color: #ff8b90; }
+  .tone-hbo { background: rgb(151 99 255 / 0.18); color: #cbb6ff; }
+  .tone-prime { background: rgb(0 168 225 / 0.16); color: #7ad7f0; }
+  .tone-disney { background: rgb(17 160 180 / 0.16); color: #7ee0ea; }
+  .tone-cinema { background: rgb(228 196 138 / 0.16); color: #e4c48a; }
+  .tone-mubi { background: rgb(255 255 255 / 0.08); color: #f4f4f5; }
+  .status-pill { background: rgb(255 255 255 / 0.06); color: #d4d4d8; }
+
+  .hero-body { padding: 4px 14px 14px; }
+
+  .hero-synopsis {
+    margin: 0;
+    color: #d4d4d8;
+    font-size: 14px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .genre-line { color: #71717a; }
+
+  .hero-source a, .detail-line a { color: #e4c48a; text-decoration: none; }
+
+  .row-toggle {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .row-poster {
+    width: 68px;
+    height: 102px;
+    flex: none;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #1c1c22;
+  }
+
+  .row-copy { display: flex; flex-direction: column; min-width: 0; gap: 3px; }
+
+  .row-title {
+    color: #f4f4f5;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .row-title .origin-flags { margin-left: 0.3em; font-size: 0.85em; }
+
+  .row-meta {
+    color: #a1a1aa;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-details { padding: 0 14px 14px; }
+
+  .media-row .card-details { padding-top: 0; }
+
+  .detail-synopsis {
+    margin: 0 0 8px;
+    color: #d4d4d8;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .detail-line {
+    margin: 0 0 6px;
+    color: #a1a1aa;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .row-play {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .episode-panel { margin-top: 8px; }
 </style>

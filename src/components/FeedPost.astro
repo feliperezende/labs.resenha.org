@@ -11,7 +11,6 @@ import {
   posterSrc,
   startYear,
   recommendationText,
-  relativeWhen,
   statusLabel,
   watchedBadge,
   type TitleEntry,
@@ -19,29 +18,23 @@ import {
 
 interface Props {
   title: TitleEntry;
-  /** Section name shown after "in". */
   collection: string;
-  /** ISO date the title landed on the page. */
   addedOn: string;
+  layout?: 'hero' | 'row';
 }
 
-const { title, collection, addedOn } = Astro.props;
+const { title, layout = 'hero' } = Astro.props;
 const isVideo = title.type === 'video';
-const place = title.whereToWatch[0];
-const service = place?.kind === 'theatrical' ? 'Cinema' : place?.name || 'Onde assistir';
 const sameName = title.titleOriginal.localeCompare(title.titlePt, 'pt', { sensitivity: 'accent' }) === 0;
 const runtime = lengthText(title);
 const badge = watchedBadge(title) ?? (title.status ? statusLabel(title.status) : null);
 const sticker = familySticker(title);
 const age = ageText(title.ageRating);
-const rating = title.imdbRating == null ? 'sem nota' : formatRating(title.imdbRating);
+const rating = title.imdbRating == null ? null : formatRating(title.imdbRating);
 const people = [
   title.directors?.length ? `Direção: ${title.directors.join(', ')}` : null,
   title.creators?.length ? `Criação: ${title.creators.join(', ')}` : null,
 ].filter(Boolean);
-const why = [badge, sticker, title.reason].filter(Boolean).join(' · ');
-const showWhy = Boolean(title.reason || badge || sticker || title.opinion);
-const opinionAside = title.opinion && title.myRating != null ? title.opinion : null;
 const episodeCount = title.type === 'series' ? title.episodes ?? 0 : 0;
 const seasonEpisodes =
   title.type === 'series'
@@ -55,211 +48,218 @@ const episodeTotal = seasonEpisodes.reduce((sum, count) => sum + count, 0);
 const hasEpisodes = episodeTotal > 0;
 const episodeNoun = episodeTotal === 1 ? 'episódio assistido' : 'episódios assistidos';
 const seasonEpisodesAttr = seasonEpisodes.join(',');
-const slideCount = isVideo ? 4 : 4 + (showWhy ? 1 : 0) + (hasEpisodes ? 1 : 0);
-const caption =
-  title.synopsisPt.length > 180 ? `${title.synopsisPt.slice(0, 177).replace(/\s+\S*$/, '')}…` : title.synopsisPt;
 const flags = originFlags(title);
 const flagNames = flags.map((flag) => flag.name).join(', ');
+const year = startYear(title.year);
+const meta = [year, runtime].filter(Boolean).join(' · ');
+const genres = (title.genres ?? []).slice(0, 3);
 
-const palettes = [
-  { bg: '#3a0a15', fg: '#ffb3a0' },
-  { bg: '#1b2430', fg: '#d5e2f0' },
-  { bg: '#14241c', fg: '#c7ead4' },
-  { bg: '#2c2116', fg: '#f3d7b0' },
-  { bg: '#24182c', fg: '#ead0f5' },
-];
-const palette = palettes[[...service].reduce((sum, char) => sum + char.charCodeAt(0), 0) % palettes.length];
+function serviceTone(name: string): string {
+  const key = name.toLowerCase();
+  if (key.includes('netflix')) return 'netflix';
+  if (key.includes('hbo')) return 'hbo';
+  if (key.includes('prime')) return 'prime';
+  if (key.includes('disney')) return 'disney';
+  if (key.includes('cinema')) return 'cinema';
+  if (key.includes('mubi')) return 'mubi';
+  return 'plain';
+}
+
+const places = title.whereToWatch.map((item) => ({
+  ...item,
+  label: item.kind === 'theatrical' ? 'Cinemas' : item.name,
+  tone: serviceTone(item.kind === 'theatrical' ? 'Cinemas' : item.name),
+}));
 ---
 
 <article
   id={title.id}
-  class="post"
+  class:list={['media-card', layout === 'row' ? 'media-row' : 'media-hero', { 'is-video': isVideo }]}
   data-type={title.type}
-  data-year={startYear(title.year)}
+  data-year={year}
   data-genres={(title.genres ?? []).join('|')}
   data-countries={(title.country ?? []).join(' ')}
 >
-  <header class="post-author">
-    <span class="post-avatar" style={`background:${palette.bg};color:${palette.fg}`}>{service.slice(0, 1)}</span>
-    <div class="post-who">
-      <strong>{service}</strong>
-      <p>{service} in {collection}</p>
-    </div>
-  </header>
-
-  <h2 class="post-hook">
-    {title.titlePt}
-    {flags.length > 0 && (
-      <span class="origin-flags" title={flagNames} aria-label={flagNames}>
-        {flags.map((flag) => <span class="origin-flag">{flag.emoji}</span>)}
-      </span>
-    )}
-    {sameName ? null : <span>{title.titleOriginal}</span>}
-  </h2>
-
-  {!isVideo && (
-    <p class="post-chips">
-      {startYear(title.year) && <span>{startYear(title.year)}</span>}
-      {runtime && <span>{runtime}</span>}
-      <span>IMDb {rating}</span>
-      {badge && <span>{badge}</span>}
-    </p>
+  {layout === 'hero' ? (
+    <>
+      <div class="hero-visual">
+        {!isVideo && <img class="hero-blur" src={posterSrc(title)} alt="" />}
+        <div class="hero-fade"></div>
+        <div class="hero-main">
+          {isVideo ? (
+            <button type="button" class="play-btn hero-play" data-youtube={title.youtubeId} aria-label={`Assistir ${title.titlePt}`}>
+              <img src={posterSrc(title)} alt="" />
+              <span class="play-icon" aria-hidden="true"></span>
+            </button>
+          ) : (
+            <img class="hero-poster" src={posterSrc(title)} alt={`Pôster de ${title.titlePt}`} />
+          )}
+          <div class="hero-copy">
+            <h2>
+              {title.titlePt}
+              {flags.length > 0 && (
+                <span class="origin-flags" title={flagNames} aria-label={flagNames}>
+                  {flags.map((flag) => <span class="origin-flag">{flag.emoji}</span>)}
+                </span>
+              )}
+            </h2>
+            {!sameName && <p class="hero-original">{title.titleOriginal}</p>}
+            {meta && <p class="hero-meta">{meta}</p>}
+            <div class="hero-badges">
+              {!isVideo && (
+                <a class="imdb-badge" href={imdbUrl(title.imdbId ?? '')}>★ {rating ?? 'sem nota'}</a>
+              )}
+              {places.map((place) => (
+                <span class:list={['service-pill', `tone-${place.tone}`]}>{place.label}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-body">
+        <p class="hero-synopsis">{title.synopsisPt}</p>
+        {genres.length > 0 && <p class="genre-line">{genres.join(' · ')}</p>}
+        {(title.reason || badge || sticker) && (
+          <p class="hero-note">{[badge, sticker, title.reason].filter(Boolean).join(' · ')}</p>
+        )}
+        {title.recommendation && (
+          <p class="hero-source">
+            {title.recommendation.url ? (
+              <a href={title.recommendation.url} target="_blank" rel="noopener">{recommendationText(title.recommendation)}</a>
+            ) : recommendationText(title.recommendation)}
+          </p>
+        )}
+      </div>
+    </>
+  ) : (
+    <>
+      <button type="button" class="row-toggle" data-expand aria-expanded="false">
+        <img class="row-poster" src={posterSrc(title)} alt="" />
+        <span class="row-copy">
+          <span class="row-title">
+            {title.titlePt}
+            {flags.length > 0 && (
+              <span class="origin-flags" title={flagNames} aria-label={flagNames}>
+                {flags.map((flag) => <span class="origin-flag">{flag.emoji}</span>)}
+              </span>
+            )}
+          </span>
+          <span class="row-meta">
+            {[year, runtime, rating ? `★ ${rating}` : null].filter(Boolean).join(' · ')}
+          </span>
+          {genres.length > 0 && <span class="genre-line">{genres.join(' · ')}</span>}
+          <span class="row-foot">
+            {places.slice(0, 2).map((place) => (
+              <span class:list={['service-pill', `tone-${place.tone}`]}>{place.label}</span>
+            ))}
+            {badge && <span class="status-pill">{badge}</span>}
+          </span>
+        </span>
+      </button>
+    </>
   )}
-  {title.genres && title.genres.length > 0 && (
-    <p class="post-genres">
-      {title.genres.slice(0, 3).map((genre) => <span>{genre}</span>)}
-    </p>
-  )}
 
-  <div class:list={['carousel', { 'is-video': isVideo }]} data-carousel>
-    <div class="carousel-dots" data-dots>
-      {Array.from({ length: slideCount }, (_, index) => (
-        <button type="button" data-dot={index} aria-label={`Slide ${index + 1}`}></button>
-      ))}
-    </div>
-    <p class="carousel-folio" data-folio>1/{slideCount}</p>
-    <button type="button" class="carousel-arrow prev" data-prev aria-label="Slide anterior">‹</button>
-    <button type="button" class="carousel-arrow next" data-next aria-label="Próximo slide">›</button>
-    <div class="carousel-track" data-track>
-      {isVideo ? (
-        <section class="slide slide-poster">
-          <button type="button" class="play-btn" data-youtube={title.youtubeId} aria-label={`Assistir ${title.titlePt}`}>
+  <div class="card-details" hidden={layout === 'row' || undefined}>
+    {layout === 'row' && (
+      <>
+        {!sameName && <p class="detail-line">{title.titleOriginal}</p>}
+        <p class="detail-synopsis">{title.synopsisPt}</p>
+        {title.cast.length > 0 && (
+          <p class="detail-line">{title.castLabel || 'Elenco'}: {title.cast.join(', ')}</p>
+        )}
+        {people.map((line) => <p class="detail-line">{line}</p>)}
+        <p class="detail-line">
+          {title.whereToWatch.map((item) => `${item.name}${item.detail ? ` — ${item.detail}` : ''}`).join(' · ')}
+        </p>
+        {age && <p class="detail-line">{age}</p>}
+        {title.releaseDate && <p class="detail-line">{formatDate(title.releaseDate)}</p>}
+        {!isVideo && (
+          <p class="detail-line">
+            <a href={imdbUrl(title.imdbId ?? '')}>IMDb {rating ?? 'sem nota'}</a>
+            {title.imdbVotesLabel ? ` · ${title.imdbVotesLabel}` : ''}
+          </p>
+        )}
+        {title.reason && <p class="detail-line">{title.reason}</p>}
+        {title.opinion && <p class="detail-line">{title.opinion}</p>}
+        {title.recommendation && (
+          <p class="detail-line">
+            {title.recommendation.url ? (
+              <a href={title.recommendation.url} target="_blank" rel="noopener">{recommendationText(title.recommendation)}</a>
+            ) : recommendationText(title.recommendation)}
+          </p>
+        )}
+        {isVideo && title.youtubeId && (
+          <button type="button" class="play-btn row-play" data-youtube={title.youtubeId} aria-label={`Assistir ${title.titlePt}`}>
             <img src={posterSrc(title)} alt="" />
             <span class="play-icon" aria-hidden="true"></span>
           </button>
-        </section>
-      ) : (
-        <section class="slide slide-poster">
-          <img src={posterSrc(title)} alt={`Pôster de ${title.titlePt}`} />
-        </section>
-      )}
-      {isVideo ? (
-        <>
-          <section class="slide slide-copy">
-            <p class="slide-kicker">Sobre</p>
-            <h3>{title.speaker || title.titlePt}</h3>
-            <p>{title.synopsisPt}</p>
-          </section>
-          <section class="slide slide-copy">
-            <p class="slide-kicker">{title.channel || 'YouTube'}</p>
-            <h3>{title.speaker}</h3>
-            {runtime && <p>{runtime}</p>}
-            {title.via && (
-              <p class="slide-note">
-                via <a href={title.via.url} target="_blank" rel="noopener">{title.via.by}</a>
-              </p>
-            )}
-          </section>
-          <section class="slide slide-copy">
-            <p class="slide-kicker">Status</p>
-            <h3>{badge}</h3>
-            {title.reason && <p>{title.reason}</p>}
-          </section>
-        </>
-      ) : (
-        <>
-      <section class="slide slide-copy">
-        <p class="slide-kicker">Sinopse</p>
-        <h3>{title.titlePt}</h3>
-        <p>{title.synopsisPt}</p>
-      </section>
-      <section class="slide slide-copy">
-        <p class="slide-kicker">{title.castLabel || 'Elenco'}</p>
-        <h3>{title.cast[0] || kindLabel(title.kind)}</h3>
-        {title.cast.length > 0 && (
-          <ol>
-            {title.cast.map((name) => <li>{name}</li>)}
-          </ol>
         )}
-        {people.map((line) => <p class="slide-note">{line}</p>)}
-      </section>
-      <section class="slide slide-copy">
-        <p class="slide-kicker">Onde assistir</p>
-        <h3>{service}</h3>
-        <ul class="slide-facts">
-          {title.whereToWatch.map((item) => (
-            <li>{item.name}{item.detail ? ` — ${item.detail}` : ''}</li>
-          ))}
-          {runtime && <li>{runtime}</li>}
-          {title.releaseDate && <li>{formatDate(title.releaseDate)}</li>}
-          {age && <li>{age}</li>}
-          <li>
-            <a href={imdbUrl(title.imdbId ?? '')}>IMDb {rating}</a>
-            {title.imdbVotesLabel ? ` · ${title.imdbVotesLabel}` : ''}
-          </li>
-        </ul>
-      </section>
-      {showWhy && (
-        <section class="slide slide-copy">
-          <p class="slide-kicker">{badge || 'Por que'}</p>
-          <h3>{title.reason ? 'Por que entra' : badge}</h3>
-          {title.reason && <p>{title.reason}</p>}
-          {opinionAside && <p class="slide-note">{opinionAside}</p>}
-          {sticker && <p class="slide-note">{sticker}</p>}
-        </section>
-      )}
-      {hasEpisodes && (
-        <section
-          class="slide slide-copy slide-episodes"
-          data-episodes
-          data-title-id={title.id}
-          data-season-episodes={seasonEpisodesAttr}
-        >
-          <p class="slide-kicker">Episódios</p>
-          <h3>marcar assistidos</h3>
-          <p class="slide-note" data-episode-progress-label>0/{episodeTotal} {episodeNoun}</p>
-          <div class="episode-seasons">
-            {seasonEpisodes.map((count, seasonIndex) => (
-              <section class="episode-season">
-                <p class="episode-season-label">temporada {seasonIndex + 1}</p>
-                <div class="episode-grid">
-                  {Array.from({ length: count }, (_, index) => (
-                    <button
-                      type="button"
-                      class="episode"
-                      data-season={seasonIndex + 1}
-                      data-episode={index + 1}
-                      aria-pressed="false"
-                      aria-label={`Temporada ${seasonIndex + 1}, episódio ${index + 1}`}
-                    >
-                      {index + 1}
-                    </button>
-                  ))}
-                </div>
-              </section>
-            ))}
+      </>
+    )}
+    {hasEpisodes && layout === 'hero' && (
+      <details class="episode-details">
+        <summary>Episódios</summary>
+        <div
+          class="episode-panel"
+        data-episodes
+        data-title-id={title.id}
+        data-season-episodes={seasonEpisodesAttr}
+      >
+        <p class="episode-progress" data-episode-progress data-title-id={title.id} data-season-episodes={seasonEpisodesAttr}>
+          <span data-episode-progress-label>0/{episodeTotal} {episodeNoun}</span>
+        </p>
+        {seasonEpisodes.map((count, seasonIndex) => (
+          <div class="episode-season">
+            <p class="episode-season-label">temporada {seasonIndex + 1}</p>
+            <div class="episode-grid">
+              {Array.from({ length: count }, (_, index) => (
+                <button
+                  type="button"
+                  class="episode"
+                  data-season={seasonIndex + 1}
+                  data-episode={index + 1}
+                  aria-pressed="false"
+                  aria-label={`Temporada ${seasonIndex + 1}, episódio ${index + 1}`}
+                >
+                  {index + 1}
+                </button>
+              ))}
+            </div>
           </div>
-          <p class="slide-note">toque para marcar. fica salvo neste navegador.</p>
-        </section>
-      )}
-        </>
-      )}
-    </div>
+        ))}
+        </div>
+      </details>
+    )}
+    {hasEpisodes && layout === 'row' && (
+      <div
+        class="episode-panel"
+        data-episodes
+        data-title-id={title.id}
+        data-season-episodes={seasonEpisodesAttr}
+      >
+        <p class="episode-progress" data-episode-progress data-title-id={title.id} data-season-episodes={seasonEpisodesAttr}>
+          <span data-episode-progress-label>0/{episodeTotal} {episodeNoun}</span>
+        </p>
+        {seasonEpisodes.map((count, seasonIndex) => (
+          <div class="episode-season">
+            <p class="episode-season-label">temporada {seasonIndex + 1}</p>
+            <div class="episode-grid">
+              {Array.from({ length: count }, (_, index) => (
+                <button
+                  type="button"
+                  class="episode"
+                  data-season={seasonIndex + 1}
+                  data-episode={index + 1}
+                  aria-pressed="false"
+                  aria-label={`Temporada ${seasonIndex + 1}, episódio ${index + 1}`}
+                >
+                  {index + 1}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
   </div>
-
-  <p class="post-meta"><strong>{slideCount} slides</strong>{runtime ? ` · ${runtime}` : ''}</p>
-  {hasEpisodes && (
-    <p
-      class="episode-progress"
-      data-episode-progress
-      data-title-id={title.id}
-      data-season-episodes={seasonEpisodesAttr}
-    >
-      <span class="episode-progress-label" data-episode-progress-label>0/{episodeTotal} {episodeNoun}</span>
-      <span class="episode-progress-track" aria-hidden="true">
-        <span class="episode-progress-fill" data-episode-progress-fill></span>
-      </span>
-    </p>
-  )}
-  <p class="post-caption"><strong>{service}</strong> {caption}</p>
-  {title.recommendation && (
-    <p class="post-source">
-      {title.recommendation.url ? (
-        <a href={title.recommendation.url} target="_blank" rel="noopener">{recommendationText(title.recommendation)}</a>
-      ) : (
-        recommendationText(title.recommendation)
-      )}
-    </p>
-  )}
-  <time class="post-time" datetime={addedOn}>{relativeWhen(addedOn)}</time>
 </article>
