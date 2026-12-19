@@ -74,7 +74,7 @@ const weekHideCss = weeks
 ---
 
 <FilmesApp
-  title="Filmes"
+  title="Tela Quente"
   description="Filmes, séries e vídeos para assistir."
 >
   <script is:inline define:vars={{ weekIds }}>
@@ -421,7 +421,7 @@ const weekHideCss = weeks
         if (titleEl) titleEl.textContent = title;
         if (subEl) subEl.textContent = sub;
         if (barTitle) barTitle.textContent = title;
-        document.title = title + ' · Filmes';
+        document.title = title + ' · Tela Quente';
 
         document.querySelectorAll('[data-filter-section]').forEach(function (section) {
           var cards = section.querySelectorAll('article');
@@ -499,9 +499,9 @@ const weekHideCss = weeks
       function withTransition(update) {
         if (!document.startViewTransition || (reduceMotion && reduceMotion.matches)) {
           update();
-          return;
+          return null;
         }
-        document.startViewTransition(update);
+        return document.startViewTransition(update);
       }
 
       // Top bar shows the compact title once the large one scrolls away; the
@@ -558,6 +558,116 @@ const weekHideCss = weeks
           window.scrollTo(0, 0);
         });
       });
+
+      // Swipe sideways on Semana / Família to change week: left goes to the
+      // previous (older) week, right back towards the newest one. The section
+      // follows the finger, then slides out while the next week slides in.
+      (function () {
+        var startX = 0;
+        var startY = 0;
+        var dx = 0;
+        var locked = '';
+        var section = null;
+
+        function currentSection() {
+          var aba = root.dataset.aba || 'semana';
+          if (aba !== 'semana' && aba !== 'familia') return null;
+          return document.querySelector('section[data-aba="' + aba + '"]');
+        }
+
+        function neighbour(step) {
+          var index = WEEK_IDS.indexOf(root.dataset.semana || LATEST);
+          if (index < 0) return null;
+          return WEEK_IDS[index + step] || null;
+        }
+
+        function scrollsSideways(el) {
+          for (; el && el !== document.body; el = el.parentElement) {
+            if (el.scrollWidth > el.clientWidth + 1) {
+              var overflow = getComputedStyle(el).overflowX;
+              if (overflow === 'auto' || overflow === 'scroll') return true;
+            }
+          }
+          return false;
+        }
+
+        function settle(el, animate) {
+          if (!el) return;
+          el.style.transition = animate ? 'transform 220ms ease, opacity 220ms ease' : '';
+          el.style.transform = '';
+          el.style.opacity = '';
+          if (animate) {
+            setTimeout(function () { el.style.transition = ''; }, 240);
+          }
+        }
+
+        function goWeek(step) {
+          var semana = neighbour(step);
+          if (!semana) return false;
+          var el = section;
+          root.dataset.swipe = step > 0 ? 'older' : 'newer';
+          var transition = withTransition(function () {
+            settle(el, false);
+            commit({
+              aba: root.dataset.aba || 'semana',
+              tipo: 'todos',
+              semana: semana,
+              ano: root.dataset.ano || '',
+              genero: root.dataset.genero || '',
+              pais: root.dataset.pais || '',
+            }, 'push');
+            window.scrollTo(0, 0);
+          });
+          var done = function () { delete root.dataset.swipe; };
+          if (transition) transition.finished.then(done, done);
+          else done();
+          return true;
+        }
+
+        function onMove(event) {
+          if (event.touches.length !== 1) return;
+          var mx = event.touches[0].clientX - startX;
+          var my = event.touches[0].clientY - startY;
+          if (!locked) {
+            if (Math.abs(mx) < 12 && Math.abs(my) < 12) return;
+            locked = Math.abs(mx) > Math.abs(my) * 1.4 ? 'x' : 'y';
+          }
+          if (locked !== 'x') return;
+          event.preventDefault();
+          dx = mx;
+          var canGo = neighbour(dx < 0 ? 1 : -1);
+          var shift = canGo ? dx * 0.55 : dx * 0.15;
+          section.style.transform = 'translateX(' + Math.round(shift) + 'px)';
+          section.style.opacity = String(Math.max(0.4, 1 - Math.abs(shift) / 400));
+        }
+
+        function onEnd() {
+          document.removeEventListener('touchmove', onMove);
+          document.removeEventListener('touchend', onEnd);
+          document.removeEventListener('touchcancel', onEnd);
+          if (locked === 'x' && Math.abs(dx) > 70 && goWeek(dx < 0 ? 1 : -1)) return;
+          settle(section, locked === 'x');
+        }
+
+        document.addEventListener('touchstart', function (event) {
+          if (event.touches.length !== 1) return;
+          section = currentSection();
+          if (!section || WEEK_IDS.length < 2) return;
+          var target = event.target;
+          if (!target || !target.closest || !section.contains(target)) return;
+          if (target.closest('[data-carousel], [data-episodes], [data-ptr-ignore], select, input')) return;
+          if (scrollsSideways(target)) return;
+          startX = event.touches[0].clientX;
+          startY = event.touches[0].clientY;
+          // Leave the screen edges to the browser's own back/forward swipe.
+          if (startX < 24 || startX > window.innerWidth - 24) return;
+          dx = 0;
+          locked = '';
+          document.addEventListener('touchmove', onMove, { passive: false });
+          document.addEventListener('touchend', onEnd);
+          document.addEventListener('touchcancel', onEnd);
+        }, { passive: true });
+      })();
 
       tabs.forEach(function (tab) {
         tab.addEventListener('click', function (event) {
@@ -1025,6 +1135,14 @@ const weekHideCss = weeks
   ::view-transition-old(root) { animation: 140ms ease-out both vt-out; }
   ::view-transition-new(root) { animation: 220ms ease-out both vt-in; }
   @keyframes vt-out { to { opacity: 0; } }
+  html[data-swipe="older"]::view-transition-old(root) { animation: 180ms ease-in both swipe-out-left; }
+  html[data-swipe="older"]::view-transition-new(root) { animation: 260ms ease-out both swipe-in-right; }
+  html[data-swipe="newer"]::view-transition-old(root) { animation: 180ms ease-in both swipe-out-right; }
+  html[data-swipe="newer"]::view-transition-new(root) { animation: 260ms ease-out both swipe-in-left; }
+  @keyframes swipe-out-left { to { opacity: 0; transform: translateX(-28%); } }
+  @keyframes swipe-out-right { to { opacity: 0; transform: translateX(28%); } }
+  @keyframes swipe-in-right { from { opacity: 0; transform: translateX(28%); } }
+  @keyframes swipe-in-left { from { opacity: 0; transform: translateX(-28%); } }
   @keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
 
   @media (prefers-reduced-motion: reduce) {
