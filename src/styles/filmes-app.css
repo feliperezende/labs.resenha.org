@@ -69,30 +69,40 @@
   }
 }
 
+/* Top bar. Transparent over the large title; turns to glass and shows the
+   compact title once the large one scrolls away (html.is-scrolled). Height
+   stays 52px + 1px border so sticky rows below can offset by --app-bar-h. */
+:root {
+  --app-bar-h: calc(53px + env(safe-area-inset-top, 0px));
+  --accent: #e4c48a;
+}
+
 .app-bar {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgb(9 9 11 / 0.82);
-  border-bottom: 1px solid rgb(255 255 255 / 0.08);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  padding-top: env(safe-area-inset-top, 0px);
-}
-
-.app-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  height: 52px;
   max-width: 560px;
   margin: 0 auto;
-  padding-left: 18px;
-  padding-right: 18px;
-  min-height: 52px;
+  padding: env(safe-area-inset-top, 0px) 18px 0;
+  background: rgb(9 9 11 / 0.92);
+  border-bottom: 1px solid transparent;
+  transition: background-color 200ms ease, border-color 200ms ease;
+  view-transition-name: app-bar;
 }
 
-.app-bar a {
+html.is-scrolled .app-bar {
+  background: rgb(9 9 11 / 0.72);
+  border-bottom-color: rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+.app-brand {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -102,14 +112,7 @@
   font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.03em;
-}
-
-.app-count {
-  margin: 0;
-  color: #a1a1aa;
-  font-size: 13px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
+  transition: opacity 200ms ease, transform 200ms ease;
 }
 
 .app-bar img {
@@ -117,6 +120,46 @@
   height: 28px;
   border-radius: 7px;
   display: block;
+}
+
+.app-bar-title {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 52px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  max-width: 60%;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition: opacity 200ms ease, transform 200ms ease;
+  pointer-events: none;
+}
+
+html.is-scrolled .app-bar-title {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+html.is-scrolled .app-brand span {
+  opacity: 0;
+}
+
+.app-brand span { transition: opacity 200ms ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .app-bar,
+  .app-brand,
+  .app-brand span,
+  .app-bar-title { transition: none; }
 }
 
 .origin-flags {
@@ -140,7 +183,7 @@
   width: 100%;
   max-width: 560px;
   margin: 0 auto;
-  padding: 16px 18px calc(84px + env(safe-area-inset-bottom, 0px));
+  padding: 4px 18px calc(112px + env(safe-area-inset-bottom, 0px));
 }
 
 .t-section {

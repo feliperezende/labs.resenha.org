@@ -184,11 +184,11 @@ const home = `${withBase('/filmes/')}?aba=semana`;
           })();
         </script>
         <header class="app-bar">
-          <a href={home}>
+          <a href={home} class="app-brand">
             <img src={icon} alt="" width="28" height="28" />
             <span>Filmes</span>
           </a>
-          <p id="filmes-counts" class="app-count"></p>
+          <p class="app-bar-title" data-app-title aria-hidden="true"></p>
         </header>
         <main class="app-main">
           <slot />
