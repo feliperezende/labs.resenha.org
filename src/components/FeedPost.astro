@@ -21,9 +21,13 @@ interface Props {
   collection: string;
   addedOn: string;
   layout?: 'hero' | 'row';
+  /** Where else this title lives ("Minha lista", "semana de 7 dez"). Marks a
+   *  repeated card: it gets a tag and no id, so #id anchors keep pointing at
+   *  the original. */
+  also?: string;
 }
 
-const { title, layout = 'hero' } = Astro.props;
+const { title, layout = 'hero', also } = Astro.props;
 const isVideo = title.type === 'video';
 const sameName = title.titleOriginal.localeCompare(title.titlePt, 'pt', { sensitivity: 'accent' }) === 0;
 const runtime = lengthText(title);
@@ -73,7 +77,7 @@ const places = title.whereToWatch.map((item) => ({
 ---
 
 <article
-  id={title.id}
+  id={also ? undefined : title.id}
   class:list={['media-card', layout === 'row' ? 'media-row' : 'media-hero', { 'is-video': isVideo }]}
   data-type={title.type}
   data-year={year}
@@ -95,6 +99,7 @@ const places = title.whereToWatch.map((item) => ({
             <img class="hero-poster" src={posterSrc(title)} alt={`Pôster de ${title.titlePt}`} />
           )}
           <div class="hero-copy">
+            {also && <p class="also-tag">↻ Também em {also}</p>}
             <h2>
               {title.titlePt}
               {flags.length > 0 && (
@@ -137,6 +142,7 @@ const places = title.whereToWatch.map((item) => ({
       <button type="button" class="row-toggle" data-expand aria-expanded="false">
         <img class="row-poster" src={posterSrc(title)} alt="" />
         <span class="row-copy">
+          {also && <span class="also-tag">↻ Também em {also}</span>}
           <span class="row-title">
             {title.titlePt}
             {flags.length > 0 && (
