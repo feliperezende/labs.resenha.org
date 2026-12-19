@@ -33,6 +33,17 @@ const listaCountries = [...new Set(filmes.watchlist.flatMap((title) => title.cou
   })
   .sort((a, b) => a.label.localeCompare(b.label, 'pt'));
 
+// Services ordered by how many titles in Minha lista use them.
+const serviceCounts = new Map<string, number>();
+for (const title of filmes.watchlist) {
+  for (const name of new Set(title.whereToWatch.map((item) => item.name))) {
+    serviceCounts.set(name, (serviceCounts.get(name) ?? 0) + 1);
+  }
+}
+const listaServices = [...serviceCounts.entries()]
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt'))
+  .map(([name]) => name);
+
 /** Titles from elsewhere (Minha lista, another week) also recommended for this
  *  week. They show as regular cards here, tagged with where they came from. */
 function alsoThisWeek(weekOf: string, picks: { id: string }[]) {
@@ -140,6 +151,13 @@ const weekHideCss = weeks
       <select data-lista-pais aria-label="Filtrar por país">
         <option value="">Todos</option>
         {listaCountries.map((country) => <option value={country.code}>{country.label}</option>)}
+      </select>
+    </label>
+    <label>
+      Onde assistir
+      <select data-lista-onde aria-label="Filtrar por onde assistir">
+        <option value="">Todos</option>
+        {listaServices.map((service) => <option value={service}>{service}</option>)}
       </select>
     </label>
     <button type="button" data-lista-clear hidden>Limpar filtros</button>
@@ -300,9 +318,10 @@ const weekHideCss = weeks
         var ano = paramFromUrl('ano');
         var genero = paramFromUrl('genero');
         var pais = paramFromUrl('pais');
-        if (tipo === 'video') return { aba: 'videos', tipo: 'todos', semana: semana, ano: ano, genero: genero, pais: pais };
-        if (aba === 'videos' && tipo !== 'todos') return { aba: 'semana', tipo: tipo, semana: semana, ano: ano, genero: genero, pais: pais };
-        return { aba: aba, tipo: tipo, semana: semana, ano: ano, genero: genero, pais: pais };
+        var onde = paramFromUrl('onde');
+        if (tipo === 'video') return { aba: 'videos', tipo: 'todos', semana: semana, ano: ano, genero: genero, pais: pais, onde: onde };
+        if (aba === 'videos' && tipo !== 'todos') return { aba: 'semana', tipo: tipo, semana: semana, ano: ano, genero: genero, pais: pais, onde: onde };
+        return { aba: aba, tipo: tipo, semana: semana, ano: ano, genero: genero, pais: pais, onde: onde };
       }
 
       // Match the card's data-type, not its computed display. A group set to
@@ -329,6 +348,11 @@ const weekHideCss = weeks
         if (pais) {
           var countries = (card.getAttribute('data-countries') || '').split(' ');
           if (countries.indexOf(pais) < 0) return false;
+        }
+        var onde = root.dataset.onde || '';
+        if (onde) {
+          var services = (card.getAttribute('data-services') || '').split('|');
+          if (services.indexOf(onde) < 0) return false;
         }
         return true;
       }
@@ -430,10 +454,12 @@ const weekHideCss = weeks
         if (anoSelect) anoSelect.value = root.dataset.ano || '';
         if (generoSelect) generoSelect.value = root.dataset.genero || '';
         if (paisSelect) paisSelect.value = root.dataset.pais || '';
+        var ondeSelect = document.querySelector('[data-lista-onde]');
+        if (ondeSelect) ondeSelect.value = root.dataset.onde || '';
         var clear = document.querySelector('[data-lista-clear]');
         if (clear) {
           var tipoOn = root.dataset.tipo && root.dataset.tipo !== 'todos';
-          clear.hidden = !(root.dataset.ano || root.dataset.genero || root.dataset.pais || tipoOn);
+          clear.hidden = !(root.dataset.ano || root.dataset.genero || root.dataset.pais || root.dataset.onde || tipoOn);
         }
 
         var counts = document.getElementById('filmes-counts');
@@ -461,6 +487,8 @@ const weekHideCss = weeks
         else delete root.dataset.genero;
         if (state.pais) root.dataset.pais = state.pais;
         else delete root.dataset.pais;
+        if (state.onde) root.dataset.onde = state.onde;
+        else delete root.dataset.onde;
         sync();
         var url = new URL(location.href);
         url.searchParams.set('aba', state.aba);
@@ -474,10 +502,12 @@ const weekHideCss = weeks
         else url.searchParams.delete('genero');
         if (state.pais) url.searchParams.set('pais', state.pais);
         else url.searchParams.delete('pais');
+        if (state.onde) url.searchParams.set('onde', state.onde);
+        else url.searchParams.delete('onde');
         var next = url.pathname + url.search + url.hash;
         var current = location.pathname + location.search + location.hash;
         if (next === current) return;
-        var hist = { aba: state.aba, tipo: state.tipo, semana: state.semana, ano: state.ano, genero: state.genero, pais: state.pais };
+        var hist = { aba: state.aba, tipo: state.tipo, semana: state.semana, ano: state.ano, genero: state.genero, pais: state.pais, onde: state.onde };
         if (mode === 'push') history.pushState(hist, '', next);
         else history.replaceState(hist, '', next);
       }
@@ -529,10 +559,10 @@ const weekHideCss = weeks
           var tipo = button.getAttribute('data-filter');
           var aba = root.dataset.aba || 'semana';
           var semana = keepSemana();
-          var lista = { ano: root.dataset.ano || '', genero: root.dataset.genero || '', pais: root.dataset.pais || '' };
-          if (tipo === 'video') commit({ aba: 'videos', tipo: 'todos', semana: semana, ano: lista.ano, genero: lista.genero, pais: lista.pais }, 'push');
-          else if (aba === 'videos' && tipo !== 'todos') commit({ aba: 'semana', tipo: tipo, semana: semana, ano: lista.ano, genero: lista.genero, pais: lista.pais }, 'push');
-          else commit({ aba: aba, tipo: tipo, semana: semana, ano: lista.ano, genero: lista.genero, pais: lista.pais }, 'push');
+          var lista = { ano: root.dataset.ano || '', genero: root.dataset.genero || '', pais: root.dataset.pais || '', onde: root.dataset.onde || '' };
+          if (tipo === 'video') commit({ aba: 'videos', tipo: 'todos', semana: semana, ano: lista.ano, genero: lista.genero, pais: lista.pais, onde: lista.onde }, 'push');
+          else if (aba === 'videos' && tipo !== 'todos') commit({ aba: 'semana', tipo: tipo, semana: semana, ano: lista.ano, genero: lista.genero, pais: lista.pais, onde: lista.onde }, 'push');
+          else commit({ aba: aba, tipo: tipo, semana: semana, ano: lista.ano, genero: lista.genero, pais: lista.pais, onde: lista.onde }, 'push');
           window.scrollTo(0, 0);
         });
       });
@@ -548,6 +578,7 @@ const weekHideCss = weeks
             ano: root.dataset.ano || '',
             genero: root.dataset.genero || '',
             pais: root.dataset.pais || '',
+            onde: root.dataset.onde || '',
           }, 'push');
           window.scrollTo(0, 0);
         });
@@ -609,6 +640,7 @@ const weekHideCss = weeks
               ano: root.dataset.ano || '',
               genero: root.dataset.genero || '',
               pais: root.dataset.pais || '',
+              onde: root.dataset.onde || '',
             }, 'push');
             window.scrollTo(0, 0);
           });
@@ -677,6 +709,7 @@ const weekHideCss = weeks
             ano: root.dataset.ano || '',
             genero: root.dataset.genero || '',
             pais: root.dataset.pais || '',
+            onde: root.dataset.onde || '',
           };
           // Tapping the active tab again just scrolls back to the top.
           if (aba === (root.dataset.aba || 'semana')) {
@@ -698,16 +731,18 @@ const weekHideCss = weeks
           ano: root.dataset.ano || '',
           genero: root.dataset.genero || '',
           pais: root.dataset.pais || '',
+          onde: root.dataset.onde || '',
         };
       }
 
-      document.querySelectorAll('[data-lista-ano], [data-lista-genero], [data-lista-pais]').forEach(function (select) {
+      document.querySelectorAll('[data-lista-ano], [data-lista-genero], [data-lista-pais], [data-lista-onde]').forEach(function (select) {
         select.addEventListener('change', function () {
           var state = listaState();
           state.aba = 'lista';
           if (select.hasAttribute('data-lista-ano')) state.ano = select.value;
           if (select.hasAttribute('data-lista-genero')) state.genero = select.value;
           if (select.hasAttribute('data-lista-pais')) state.pais = select.value;
+          if (select.hasAttribute('data-lista-onde')) state.onde = select.value;
           commit(state, 'push');
         });
       });
@@ -715,7 +750,7 @@ const weekHideCss = weeks
       var clearFilters = document.querySelector('[data-lista-clear]');
       if (clearFilters) {
         clearFilters.addEventListener('click', function () {
-          commit({ aba: 'lista', tipo: 'todos', semana: keepSemana(), ano: '', genero: '', pais: '' }, 'push');
+          commit({ aba: 'lista', tipo: 'todos', semana: keepSemana(), ano: '', genero: '', pais: '', onde: '' }, 'push');
         });
       }
 
@@ -1272,7 +1307,7 @@ const weekHideCss = weeks
 
   .lista-filters {
     display: none;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
     margin-top: 12px;
   }
