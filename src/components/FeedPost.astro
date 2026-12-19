@@ -13,7 +13,6 @@ import {
   posterSrc,
   startYear,
   recommendationText,
-  statusLabel,
   watchedBadge,
   type TitleEntry,
 } from '../lib/filmes';
@@ -33,7 +32,8 @@ const { title, layout = 'hero', also } = Astro.props;
 const isVideo = title.type === 'video';
 const sameName = title.titleOriginal.localeCompare(title.titlePt, 'pt', { sensitivity: 'accent' }) === 0;
 const runtime = lengthText(title);
-const badge = watchedBadge(title) ?? (title.status ? statusLabel(title.status) : null);
+// Only "assistido" gets a label; "a assistir" is the default and needs none.
+const badge = watchedBadge(title);
 const sticker = familySticker(title);
 const age = ageText(title.ageRating);
 const rating = title.imdbRating == null ? null : formatRating(title.imdbRating);
