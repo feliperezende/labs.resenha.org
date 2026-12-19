@@ -382,6 +382,12 @@ const weekHideCss = weeks
           }
         }
 
+        // Ano / gênero / país have no CSS rule like tipo does, so hide each
+        // card here. listaShown() is true outside Minha lista, which resets it.
+        document.querySelectorAll('section[data-aba="lista"] article').forEach(function (card) {
+          card.toggleAttribute('data-filtered-out', !listaShown(card));
+        });
+
         document.querySelectorAll('[data-filter-group]').forEach(function (group) {
           var cards = group.querySelectorAll('article');
           var any = Array.prototype.some.call(cards, shown);
@@ -838,6 +844,8 @@ const weekHideCss = weeks
 
 <style is:global set:html={weekHideCss}></style>
 <style is:global>
+  [data-filtered-out] { display: none !important; }
+
   html[data-tipo="serie"] [data-type="movie"],
   html[data-tipo="serie"] [data-type="video"],
   html[data-tipo="filme"] [data-type="series"],
