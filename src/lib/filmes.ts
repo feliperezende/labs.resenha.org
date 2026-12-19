@@ -107,6 +107,8 @@ export interface TitleEntry {
   aka?: string[];
   /** YouTube id, e.g. vwCx2FraWYg. Required when type is video. */
   youtubeId?: string | null;
+  /** YouTube id of the trailer. Without it, the trailer link opens a search. */
+  trailerYoutubeId?: string | null;
   /** Watch URL. Required when type is video. */
   videoUrl?: string | null;
   /** Person talking. */
@@ -198,6 +200,14 @@ export function lengthText(title: TitleEntry): string | null {
 /** IMDb people search for an exact name. The data has names only, no nm IDs. */
 export function imdbPersonUrl(name: string): string {
   return `https://www.imdb.com/find/?q=${encodeURIComponent(name)}&s=nm&exact=true`;
+}
+
+/** Trailer on YouTube: the video when trailerYoutubeId is set, else a search
+ *  for "original title + year + trailer". */
+export function trailerUrl(title: TitleEntry): string {
+  if (title.trailerYoutubeId) return `https://www.youtube.com/watch?v=${title.trailerYoutubeId}`;
+  const query = [title.titleOriginal || title.titlePt, startYear(title.year), 'trailer'].filter(Boolean).join(' ');
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
 }
 
 export function imdbUrl(imdbId: string): string {

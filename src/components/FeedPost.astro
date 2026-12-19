@@ -6,6 +6,7 @@ import {
   formatRating,
   imdbPersonUrl,
   imdbUrl,
+  trailerUrl,
   kindLabel,
   lengthText,
   originFlags,
@@ -115,6 +116,9 @@ const places = title.whereToWatch.map((item) => ({
               {!isVideo && (
                 <a class="imdb-badge" href={imdbUrl(title.imdbId ?? '')}>★ {rating ?? 'sem nota'}</a>
               )}
+              {!isVideo && (
+                <a class="trailer-badge" href={trailerUrl(title)} target="_blank" rel="noopener">▶ Trailer</a>
+              )}
               {places.map((place) => (
                 <span class:list={['service-pill', `tone-${place.tone}`]}>{place.label}</span>
               ))}
@@ -193,6 +197,7 @@ const places = title.whereToWatch.map((item) => ({
           <p class="detail-line">
             <a href={imdbUrl(title.imdbId ?? '')}>IMDb {rating ?? 'sem nota'}</a>
             {title.imdbVotesLabel ? ` · ${title.imdbVotesLabel}` : ''}
+            {' · '}<a class="trailer-link" href={trailerUrl(title)} target="_blank" rel="noopener">▶ Trailer no YouTube</a>
           </p>
         )}
         {title.reason && <p class="detail-line">{title.reason}</p>}
