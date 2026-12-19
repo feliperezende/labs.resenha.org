@@ -94,7 +94,7 @@ const weekHideCss = weeks
       if (semana !== 'todas' && weekIds.indexOf(semana) < 0) semana = latest;
       document.documentElement.dataset.aba = aba;
       document.documentElement.dataset.semana = semana;
-      if (tipo === 'filme' || tipo === 'serie') document.documentElement.dataset.tipo = tipo;
+      if (aba === 'lista' && (tipo === 'filme' || tipo === 'serie')) document.documentElement.dataset.tipo = tipo;
     })();
   </script>
 
@@ -455,6 +455,8 @@ const weekHideCss = weeks
       }
 
       function commit(state, mode) {
+        // The type filter only exists in Minha lista.
+        if (state.aba !== 'lista') state.tipo = 'todos';
         root.dataset.aba = state.aba;
         root.dataset.semana = state.semana || LATEST;
         if (state.tipo === 'todos') delete root.dataset.tipo;
@@ -1133,7 +1135,7 @@ const weekHideCss = weeks
   }
 
   .week-tabs {
-    margin: 10px -18px 0;
+    margin: 0 -18px;
     padding: 0 18px;
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
@@ -1620,7 +1622,8 @@ const weekHideCss = weeks
     font-variant-numeric: tabular-nums;
   }
 
-  html[data-aba="videos"] .type-tabs {
+  /* Filmes / Séries only filters Minha lista. */
+  html:not([data-aba="lista"]) .type-tabs {
     display: none;
   }
 
