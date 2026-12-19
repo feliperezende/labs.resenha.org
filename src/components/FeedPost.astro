@@ -85,6 +85,7 @@ const places = title.whereToWatch.map((item) => ({
   data-year={year}
   data-genres={(title.genres ?? []).join('|')}
   data-countries={(title.country ?? []).join(' ')}
+  data-services={[...new Set(title.whereToWatch.map((item) => item.name))].join('|')}
 >
   {layout === 'hero' ? (
     <>
