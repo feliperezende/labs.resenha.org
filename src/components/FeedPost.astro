@@ -4,6 +4,7 @@ import {
   familySticker,
   formatDate,
   formatRating,
+  imdbPersonUrl,
   imdbUrl,
   kindLabel,
   lengthText,
@@ -168,7 +169,9 @@ const places = title.whereToWatch.map((item) => ({
 
   <div class="card-details" hidden>
     {layout === 'hero' && title.cast.length > 0 && (
-      <p class="detail-line detail-cast">{title.castLabel || 'Elenco'}: {title.cast.join(', ')}</p>
+      <p class="detail-line detail-cast">{title.castLabel || 'Elenco'}: {title.cast.map((name, index) => (
+        <>{index > 0 && ', '}<a class="cast-link" href={imdbPersonUrl(name)} target="_blank" rel="noopener">{name}</a></>
+      ))}</p>
     )}
     {layout === 'hero' && people.map((line) => <p class="detail-line">{line}</p>)}
     {layout === 'row' && (
@@ -176,7 +179,9 @@ const places = title.whereToWatch.map((item) => ({
         {!sameName && <p class="detail-line">{title.titleOriginal}</p>}
         <p class="detail-synopsis">{title.synopsisPt}</p>
         {title.cast.length > 0 && (
-          <p class="detail-line detail-cast">{title.castLabel || 'Elenco'}: {title.cast.join(', ')}</p>
+          <p class="detail-line detail-cast">{title.castLabel || 'Elenco'}: {title.cast.map((name, index) => (
+        <>{index > 0 && ', '}<a class="cast-link" href={imdbPersonUrl(name)} target="_blank" rel="noopener">{name}</a></>
+      ))}</p>
         )}
         {people.map((line) => <p class="detail-line">{line}</p>)}
         <p class="detail-line">

@@ -195,6 +195,11 @@ export function lengthText(title: TitleEntry): string | null {
   return formatRuntime(title.runtimeMinutes);
 }
 
+/** IMDb people search for an exact name. The data has names only, no nm IDs. */
+export function imdbPersonUrl(name: string): string {
+  return `https://www.imdb.com/find/?q=${encodeURIComponent(name)}&s=nm&exact=true`;
+}
+
 export function imdbUrl(imdbId: string): string {
   return `https://www.imdb.com/title/${imdbId}/`;
 }
