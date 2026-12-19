@@ -91,7 +91,7 @@ const weekHideCss = weeks
       }
       var semana = params.get('semana');
       var latest = weekIds[0] || '';
-      if (semana !== 'todas' && weekIds.indexOf(semana) < 0) semana = latest;
+      if (weekIds.indexOf(semana) < 0) semana = latest;
       document.documentElement.dataset.aba = aba;
       document.documentElement.dataset.semana = semana;
       if (aba === 'lista' && (tipo === 'filme' || tipo === 'serie')) document.documentElement.dataset.tipo = tipo;
@@ -117,9 +117,6 @@ const weekHideCss = weeks
           {index === 0 ? 'Esta semana' : weekChip(week.weekOf)}
         </button>
       ))}
-      {weeks.length > 0 && (
-        <button type="button" data-semana="todas" aria-pressed="false">Todas</button>
-      )}
     </div>
   </div>
 
@@ -281,14 +278,13 @@ const weekHideCss = weeks
       var weekButtons = document.querySelectorAll('.week-tabs [data-semana]');
       var WEEK_IDS = Array.prototype.map.call(weekButtons, function (button) {
         var value = button.getAttribute('data-semana');
-        return value && value !== 'todas' ? value : null;
+        return value || null;
       }).filter(Boolean);
       var LATEST = WEEK_IDS[0] || '';
       var MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
       function semanaFromUrl() {
         var value = new URLSearchParams(location.search).get('semana');
-        if (value === 'todas') return 'todas';
         if (value && WEEK_IDS.indexOf(value) >= 0) return value;
         return LATEST;
       }
@@ -339,7 +335,7 @@ const weekHideCss = weeks
 
       function shown(card) {
         var semana = root.dataset.semana;
-        if (semana && semana !== 'todas') {
+        if (semana) {
           var block = card.closest('[data-week]');
           if (block && block.getAttribute('data-week') !== semana) return false;
         }
@@ -396,18 +392,16 @@ const weekHideCss = weeks
 
         document.querySelectorAll('[data-week]').forEach(function (week) {
           var id = week.getAttribute('data-week');
-          var selected = !semana || semana === 'todas' || id === semana;
+          var selected = !semana || id === semana;
           var cards = week.querySelectorAll('article');
           var any = selected && Array.prototype.some.call(cards, tipoShown);
           week.hidden = !selected || (cards.length > 0 && !any);
           var label = week.querySelector('[data-week-label]');
-          // With one week selected the page title already names it.
-          if (label) label.hidden = !selected || !any || semana !== 'todas';
+          // The page title already names the selected week.
+          if (label) label.hidden = true;
         });
 
-        var weekTitle = semana === 'todas'
-          ? 'Todas as semanas'
-          : semana === LATEST ? 'Esta semana' : 'Semana de ' + shortWeek(semana);
+        var weekTitle = semana === LATEST ? 'Esta semana' : 'Semana de ' + shortWeek(semana);
         var title = aba === 'lista' ? 'Minha lista'
           : aba === 'videos' ? 'Vídeos'
           : aba === 'familia' ? 'Família'
