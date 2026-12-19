@@ -1,0 +1,74 @@
+---
+// One trail: an ordered path where each title prepares the next. Progress is
+// the title's own status in filmes.json plus what was marked on this device;
+// the page script decides which step is done, next or still locked.
+import { ageText, posterSrc, startYear, trailerUrl, type TitleEntry } from '../lib/filmes';
+
+interface Step {
+  title: TitleEntry;
+  nota: string;
+}
+
+interface Props {
+  id: string;
+  para: string;
+  nome: string;
+  intro: string;
+  passos: Step[];
+}
+
+const { id, para, nome, intro, passos } = Astro.props;
+
+function who(title: TitleEntry): string | null {
+  const people = title.directors?.length ? title.directors : title.creators ?? [];
+  return people.length ? people.slice(0, 2).join(' e ') : null;
+}
+
+function where(title: TitleEntry): string | null {
+  const names = [...new Set(title.whereToWatch.map((item) => (item.kind === 'theatrical' ? 'Cinemas' : item.name)))];
+  return names.length ? names.slice(0, 2).join(' · ') : null;
+}
+---
+
+<div class="trilha" data-trilha={id}>
+  <header class="trilha-head">
+    <p class="trilha-para">{para}</p>
+    <h2 class="trilha-nome">{nome}</h2>
+    <p class="trilha-intro">{intro}</p>
+    <div class="trilha-progress">
+      <span class="trilha-bar"><span data-trilha-bar></span></span>
+      <span class="trilha-count" data-trilha-count>0 de {passos.length}</span>
+    </div>
+  </header>
+
+  <ol class="trilha-passos">
+    {passos.map(({ title, nota }, index) => {
+      const meta = [startYear(title.year), who(title), ageText(title.ageRating)].filter(Boolean).join(' · ');
+      const place = where(title);
+      return (
+        <li class="passo" data-passo={title.id} data-watched={title.status === 'watched' ? '' : undefined}>
+          <span class="passo-dot" aria-hidden="true">
+            <span class="passo-num">{index + 1}</span>
+            <svg class="passo-check" viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.4" /></svg>
+            <svg class="passo-lock" viewBox="0 0 16 16"><rect x="3.5" y="7.2" width="9" height="6.3" rx="1.4" /><path d="M5.6 7.2V5.4a2.4 2.4 0 0 1 4.8 0v1.8" /></svg>
+          </span>
+          <div class="passo-card">
+            <img class="passo-poster" src={posterSrc(title)} alt="" width="68" height="100" loading="lazy" />
+            <div class="passo-body">
+              <p class="passo-estado" data-passo-estado></p>
+              <h3 class="passo-titulo">{title.titlePt}</h3>
+              {meta && <p class="passo-meta">{meta}</p>}
+              <p class="passo-nota">{nota}</p>
+              <p class="passo-lock-note">Libera quando você terminar o passo {index}.</p>
+              <div class="passo-acoes">
+                {place && <span class="passo-onde">{place}</span>}
+                <a class="passo-link" href={trailerUrl(title)} target="_blank" rel="noopener">▶ Trailer</a>
+                <button type="button" class="passo-toggle" data-passo-toggle>Marcar como visto</button>
+              </div>
+            </div>
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+</div>

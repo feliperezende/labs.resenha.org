@@ -1,6 +1,8 @@
 ---
 import FilmesApp from '../layouts/FilmesApp.astro';
 import FeedPost from '../components/FeedPost.astro';
+import Trilha from '../components/Trilha.astro';
+import trilhasData from '../data/trilhas.json';
 import data from '../data/filmes.json';
 import { withBase } from '../config/site';
 import {
@@ -21,6 +23,17 @@ const allTitles = [...filmes.watchlist, ...filmes.weeks.flatMap((week) => week.p
 const family = familyWeeks(filmes);
 const videos = allVideos(filmes);
 const latestWeek = weeks[0]?.weekOf ?? '';
+
+// Trails reference titles by id; fail the build if one is missing.
+const titlesById = new Map(allTitles.map((title) => [title.id, title]));
+const trilhas = trilhasData.trilhas.map((trilha) => ({
+  ...trilha,
+  passos: trilha.passos.map((passo) => {
+    const title = titlesById.get(passo.titulo);
+    if (!title) throw new Error(`trilhas.json: título ${passo.titulo} não está em filmes.json (${trilha.id})`);
+    return { title, nota: passo.nota };
+  }),
+}));
 
 const listaYears = [...new Set(filmes.watchlist.map((title) => startYear(title.year)).filter(Boolean))]
   .sort((a, b) => b.localeCompare(a));
@@ -92,7 +105,7 @@ const weekHideCss = weeks
     (function () {
       var params = new URLSearchParams(location.search);
       var aba = params.get('aba');
-      if (aba !== 'lista' && aba !== 'familia' && aba !== 'videos') aba = 'semana';
+      if (aba !== 'lista' && aba !== 'trilhas' && aba !== 'familia' && aba !== 'videos') aba = 'semana';
       var tipo = params.get('tipo');
       if (tipo === 'video') {
         aba = 'videos';
@@ -243,6 +256,107 @@ const weekHideCss = weeks
     <p data-empty class="text-mid text-[13px]" hidden>nada com esse filtro.</p>
   </section>
 
+  <section id="trilhas" class="t-fade" data-aba="trilhas">
+    {trilhas.map((trilha) => (
+      <Trilha id={trilha.id} para={trilha.para} nome={trilha.nome} intro={trilha.intro} passos={trilha.passos} />
+    ))}
+  </section>
+
+  <script is:inline>
+    // Trails: a step counts as seen when filmes.json says so or when it was
+    // marked on this device. The first unseen step is "next"; the ones after
+    // it stay locked until it is done.
+    (function () {
+      var KEY = 'tela-quente:visto:';
+
+      function seenHere(id) {
+        try { return localStorage.getItem(KEY + id) === '1'; } catch (error) { return false; }
+      }
+
+      function setSeen(id, on) {
+        try {
+          if (on) localStorage.setItem(KEY + id, '1');
+          else localStorage.removeItem(KEY + id);
+        } catch (error) {
+          // Private mode: the change lasts until the page reloads.
+        }
+      }
+
+      var memory = {};
+
+      function isSeen(passo) {
+        var id = passo.getAttribute('data-passo');
+        if (passo.hasAttribute('data-watched')) return true;
+        if (id in memory) return memory[id];
+        return seenHere(id);
+      }
+
+      function render(unlocked) {
+        document.querySelectorAll('[data-trilha]').forEach(function (trilha) {
+          var passos = trilha.querySelectorAll('[data-passo]');
+          var done = 0;
+          var next = -1;
+          Array.prototype.forEach.call(passos, function (passo, index) {
+            var seen = isSeen(passo);
+            if (seen) done += 1;
+            else if (next < 0) next = index;
+            passo.dataset.state = seen ? 'feito' : 'bloqueado';
+          });
+          if (next >= 0) passos[next].dataset.state = 'proximo';
+
+          Array.prototype.forEach.call(passos, function (passo) {
+            var state = passo.dataset.state;
+            var fixed = passo.hasAttribute('data-watched');
+            var estado = passo.querySelector('[data-passo-estado]');
+            var toggle = passo.querySelector('[data-passo-toggle]');
+            if (estado) estado.textContent = state === 'feito' ? 'Visto' : state === 'proximo' ? 'Próximo passo' : '';
+            if (toggle) {
+              toggle.hidden = state === 'bloqueado' || (state === 'feito' && fixed);
+              toggle.textContent = state === 'feito' ? 'Desmarcar' : 'Marcar como visto';
+            }
+            if (unlocked && passo.getAttribute('data-passo') === unlocked.next && state === 'proximo') {
+              passo.classList.remove('is-unlocked');
+              void passo.offsetWidth;
+              passo.classList.add('is-unlocked');
+            }
+          });
+
+          var total = passos.length;
+          var bar = trilha.querySelector('[data-trilha-bar]');
+          var count = trilha.querySelector('[data-trilha-count]');
+          if (bar) bar.style.width = (total ? Math.round((done / total) * 100) : 0) + '%';
+          if (count) count.textContent = done === total ? 'Trilha completa' : done + ' de ' + total;
+          trilha.classList.toggle('is-complete', done === total);
+        });
+      }
+
+      document.addEventListener('click', function (event) {
+        var button = event.target.closest && event.target.closest('[data-passo-toggle]');
+        if (!button) return;
+        var passo = button.closest('[data-passo]');
+        if (!passo || passo.hasAttribute('data-watched')) return;
+        var id = passo.getAttribute('data-passo');
+        var on = passo.dataset.state !== 'feito';
+        memory[id] = on;
+        setSeen(id, on);
+        var following = passo.nextElementSibling;
+        render(on && following ? { next: following.getAttribute('data-passo') } : null);
+        if (on && following) {
+          following.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+
+      window.addEventListener('storage', function (event) {
+        if (event.key && event.key.indexOf(KEY) === 0) {
+          memory = {};
+          render(null);
+        }
+      });
+
+      render(null);
+    })();
+  </script>
+
   <nav class="aba-bar" data-ptr-ignore aria-label="Coleções">
     <div class="aba-bar-row">
       <span class="aba-indicator" aria-hidden="true"></span>
@@ -257,6 +371,14 @@ const weekHideCss = weeks
           <path d="M7 3.8h10a1 1 0 0 1 1 1V20l-6-3.1L6 20V4.8a1 1 0 0 1 1-1z" />
         </svg>
         <span>Minha lista</span>
+      </a>
+      <a href={`${withBase('/filmes')}?aba=trilhas`} data-aba-link="trilhas">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <path class="aba-line" d="M6.5 18.5h7.2a3.2 3.2 0 0 0 0-6.4h-3.4a3.2 3.2 0 0 1 0-6.4h7.2" />
+          <circle cx="5" cy="18.5" r="2" />
+          <circle cx="19" cy="5.7" r="2" />
+        </svg>
+        <span>Trilhas</span>
       </a>
       <a href={`${withBase('/filmes')}?aba=familia`} data-aba-link="familia">
         <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
@@ -285,7 +407,7 @@ const weekHideCss = weeks
 
       function abaFromUrl() {
         var aba = new URLSearchParams(location.search).get('aba');
-        return aba === 'lista' || aba === 'familia' || aba === 'videos' ? aba : 'semana';
+        return aba === 'lista' || aba === 'trilhas' || aba === 'familia' || aba === 'videos' ? aba : 'semana';
       }
 
       function tipoFromUrl() {
@@ -427,6 +549,7 @@ const weekHideCss = weeks
 
         var weekTitle = semana === LATEST ? 'Esta semana' : 'Semana de ' + shortWeek(semana);
         var title = aba === 'lista' ? 'Minha lista'
+          : aba === 'trilhas' ? 'Trilhas'
           : aba === 'videos' ? 'Vídeos'
           : aba === 'familia' ? 'Família'
           : weekTitle;
@@ -468,7 +591,10 @@ const weekHideCss = weeks
           var n = section
             ? Array.prototype.filter.call(section.querySelectorAll('article'), shown).length
             : 0;
-          if (aba === 'lista') counts.textContent = n === 1 ? '1 título' : n + ' títulos';
+          if (aba === 'trilhas') {
+            var nTrilhas = document.querySelectorAll('[data-trilha]').length;
+            counts.textContent = (nTrilhas === 1 ? '1 trilha' : nTrilhas + ' trilhas') + ' · cada filme prepara o próximo';
+          } else if (aba === 'lista') counts.textContent = n === 1 ? '1 título' : n + ' títulos';
           else if (aba === 'videos') counts.textContent = n === 1 ? '1 vídeo' : n + ' vídeos';
           else counts.textContent = n === 1 ? '1 título' : n + ' títulos';
         }
@@ -1019,14 +1145,15 @@ const weekHideCss = weeks
 
   html[data-aba="semana"] [data-aba]:not([data-aba="semana"]),
   html[data-aba="lista"] [data-aba]:not([data-aba="lista"]),
+  html[data-aba="trilhas"] [data-aba]:not([data-aba="trilhas"]),
   html[data-aba="familia"] [data-aba]:not([data-aba="familia"]),
   html[data-aba="videos"] [data-aba]:not([data-aba="videos"]) {
     display: none;
   }
 
   /* Floating tab dock: a glass capsule with an amber pill that slides to the
-     active tab. Order of links sets the pill offset (semana, lista, familia,
-     videos). */
+     active tab. Order of links sets the pill offset (semana, lista, trilhas,
+     familia, videos). */
   .aba-bar {
     position: fixed;
     z-index: 45;
@@ -1067,7 +1194,7 @@ const weekHideCss = weeks
     top: 6px;
     bottom: 6px;
     left: 6px;
-    width: calc((100% - 12px) / 4);
+    width: calc((100% - 12px) / 5);
     border-radius: 20px;
     background: rgb(228 196 138 / 0.16);
     box-shadow: inset 0 0 0 1px rgb(228 196 138 / 0.22);
@@ -1075,8 +1202,9 @@ const weekHideCss = weeks
   }
 
   html[data-aba="lista"] .aba-indicator { transform: translateX(100%); }
-  html[data-aba="familia"] .aba-indicator { transform: translateX(200%); }
-  html[data-aba="videos"] .aba-indicator { transform: translateX(300%); }
+  html[data-aba="trilhas"] .aba-indicator { transform: translateX(200%); }
+  html[data-aba="familia"] .aba-indicator { transform: translateX(300%); }
+  html[data-aba="videos"] .aba-indicator { transform: translateX(400%); }
 
   .aba-bar a {
     position: relative;
@@ -1138,6 +1266,7 @@ const weekHideCss = weeks
 
   html[data-aba="semana"] .aba-bar [data-aba-link="semana"],
   html[data-aba="lista"] .aba-bar [data-aba-link="lista"],
+  html[data-aba="trilhas"] .aba-bar [data-aba-link="trilhas"],
   html[data-aba="familia"] .aba-bar [data-aba-link="familia"],
   html[data-aba="videos"] .aba-bar [data-aba-link="videos"] {
     color: var(--accent);
@@ -1145,11 +1274,14 @@ const weekHideCss = weeks
 
   html[data-aba="semana"] .aba-bar [data-aba-link="semana"] svg :is(path, circle, rect),
   html[data-aba="lista"] .aba-bar [data-aba-link="lista"] svg :is(path, circle, rect),
+  html[data-aba="trilhas"] .aba-bar [data-aba-link="trilhas"] svg :is(path, circle, rect),
   html[data-aba="familia"] .aba-bar [data-aba-link="familia"] svg :is(path, circle, rect),
   html[data-aba="videos"] .aba-bar [data-aba-link="videos"] svg :is(path, circle, rect) {
     fill: var(--accent);
     stroke: var(--accent);
   }
+
+  html[data-aba="trilhas"] .aba-bar [data-aba-link="trilhas"] svg .aba-line { fill: none; }
 
   html[data-aba="videos"] .aba-bar [data-aba-link="videos"] svg .aba-cut {
     fill: #1c1c21;
@@ -1207,7 +1339,8 @@ const weekHideCss = weeks
   /* Type + week filters, scrolling with the feed. */
   .nav-filters { padding: 14px 0 0; }
 
-  html[data-aba="videos"] .nav-filters { display: none; }
+  html[data-aba="videos"] .nav-filters,
+  html[data-aba="trilhas"] .nav-filters { display: none; }
 
   /* Sections start right under the filters; the page title names them. */
   .app-main > [data-filter-section] {
@@ -1296,6 +1429,7 @@ const weekHideCss = weeks
   }
 
   html[data-aba="lista"] .week-tabs,
+  html[data-aba="trilhas"] .week-tabs,
   html[data-aba="videos"] .week-tabs {
     display: none;
   }
@@ -2060,4 +2194,281 @@ const weekHideCss = weeks
   }
 
   .episode-panel { margin-top: 8px; }
+
+  /* Trilhas: ordered paths where each title prepares the next. */
+  .trilha { margin: 18px 0 34px; }
+  .trilha + .trilha { padding-top: 26px; border-top: 1px solid rgb(255 255 255 / 0.06); }
+
+  .trilha-para {
+    margin: 0 0 6px;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .trilha-nome {
+    margin: 0;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .trilha-intro {
+    margin: 8px 0 0;
+    color: #a1a1aa;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .trilha-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .trilha-bar {
+    flex: 1;
+    height: 4px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.08);
+    overflow: hidden;
+  }
+
+  .trilha-bar > span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: var(--accent);
+    transition: width 420ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .trilha-count {
+    color: #d4d4d8;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .trilha.is-complete .trilha-count { color: var(--accent); }
+
+  .trilha-passos {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+  }
+
+  .passo {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 12px;
+    padding-bottom: 14px;
+  }
+
+  /* The line that links each step to the next. */
+  .passo::before {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 30px;
+    bottom: 2px;
+    width: 2px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  .passo:last-child::before { display: none; }
+  .passo[data-state="feito"]::before { background: rgb(228 196 138 / 0.55); }
+
+  .passo-dot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin-top: 10px;
+    border-radius: 50%;
+    border: 2px solid rgb(255 255 255 / 0.14);
+    background: #09090b;
+    color: #a1a1aa;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .passo-dot svg {
+    display: none;
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .passo[data-state="feito"] .passo-dot {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #1a1407;
+  }
+
+  .passo[data-state="feito"] .passo-num,
+  .passo[data-state="bloqueado"] .passo-num { display: none; }
+  .passo[data-state="feito"] .passo-check,
+  .passo[data-state="bloqueado"] .passo-lock { display: block; }
+
+  .passo[data-state="proximo"] .passo-dot {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 0 0 4px rgb(228 196 138 / 0.14);
+  }
+
+  .passo-card {
+    display: flex;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 16px;
+    background: #131316;
+    border: 1px solid rgb(255 255 255 / 0.06);
+    transition: border-color 200ms ease, background-color 200ms ease, opacity 200ms ease;
+  }
+
+  .passo[data-state="proximo"] .passo-card {
+    border-color: rgb(228 196 138 / 0.4);
+    background: linear-gradient(180deg, rgb(228 196 138 / 0.08), rgb(228 196 138 / 0.02)), #131316;
+  }
+
+  .passo[data-state="bloqueado"] .passo-card { opacity: 0.55; }
+  .passo[data-state="bloqueado"] .passo-poster { filter: grayscale(1) brightness(0.7); }
+
+  .passo-poster {
+    flex: none;
+    width: 68px;
+    height: 100px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: #1c1c21;
+  }
+
+  .passo-body { min-width: 0; flex: 1; }
+
+  .passo-estado {
+    margin: 0 0 3px;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .passo-estado:empty { display: none; }
+  .passo[data-state="feito"] .passo-estado { color: #a1a1aa; }
+
+  .passo-titulo {
+    margin: 0;
+    color: #f4f4f5;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .passo-meta {
+    margin: 3px 0 0;
+    color: #a1a1aa;
+    font-size: 12px;
+  }
+
+  .passo-nota {
+    margin: 8px 0 0;
+    color: #d4d4d8;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .passo-lock-note {
+    display: none;
+    margin: 8px 0 0;
+    color: #a1a1aa;
+    font-size: 12.5px;
+  }
+
+  /* Locked steps keep their secret: title only, the note shows once unlocked. */
+  .passo[data-state="bloqueado"] .passo-nota,
+  .passo[data-state="bloqueado"] .passo-acoes { display: none; }
+  .passo[data-state="bloqueado"] .passo-lock-note { display: block; }
+  .passo[data-state="feito"] .passo-nota { color: #a1a1aa; }
+
+  .passo-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .passo-onde {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #1c1c22;
+    color: #d4d4d8;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .passo-link {
+    color: #ff8a9e;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .passo-toggle {
+    appearance: none;
+    margin-left: auto;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 999px;
+    background: transparent;
+    color: #d4d4d8;
+    padding: 6px 12px;
+    font: 600 12.5px/1.2 "Inter", ui-sans-serif, system-ui, sans-serif;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .passo[data-state="proximo"] .passo-toggle {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #1a1407;
+  }
+
+  .passo-toggle:active { transform: scale(0.96); }
+
+  /* The step that just opened up. */
+  .passo.is-unlocked .passo-card { animation: passo-unlock 900ms cubic-bezier(0.32, 0.72, 0, 1); }
+  .passo.is-unlocked .passo-dot { animation: passo-pop 600ms cubic-bezier(0.32, 0.72, 0, 1); }
+
+  @keyframes passo-unlock {
+    0% { opacity: 0.55; transform: translateY(6px); box-shadow: 0 0 0 0 rgb(228 196 138 / 0.4); }
+    60% { opacity: 1; transform: none; box-shadow: 0 0 0 6px rgb(228 196 138 / 0); }
+  }
+
+  @keyframes passo-pop {
+    0% { transform: scale(0.7); }
+    60% { transform: scale(1.15); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trilha-bar > span,
+    .passo-card { transition: none; }
+    .passo.is-unlocked .passo-card,
+    .passo.is-unlocked .passo-dot { animation: none; }
+  }
 </style>
