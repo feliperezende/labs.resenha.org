@@ -110,6 +110,10 @@ const weekHideCss = weeks
   </script>
 
   <header class="t-fade">
+    <div class="page-hero">
+      <h1 class="page-title" data-page-title>Esta semana</h1>
+      <p class="page-meta"><span id="filmes-counts"></span><span data-page-sub></span></p>
+    </div>
     <div class="story-block">
       <p class="story-kicker">Stories da semana</p>
       <nav class="story-row" aria-label="Stories">
@@ -125,36 +129,15 @@ const weekHideCss = weeks
         ))}
       </nav>
     </div>
-    <div class="feed-tabs" role="group" aria-label="Filtrar por tipo">
+  </header>
+
+  <div class="nav-sticky" data-ptr-ignore>
+    <div class="feed-tabs type-tabs" role="group" aria-label="Filtrar por tipo">
       <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
       <button type="button" data-filter="filme" aria-pressed="false">Filmes</button>
       <button type="button" data-filter="serie" aria-pressed="false">Séries</button>
     </div>
-    <div class="lista-filters" data-ptr-ignore>
-      <label>
-        Ano
-        <select data-lista-ano aria-label="Filtrar por ano">
-          <option value="">Todos</option>
-          {listaYears.map((year) => <option value={year}>{year}</option>)}
-        </select>
-      </label>
-      <label>
-        Gênero
-        <select data-lista-genero aria-label="Filtrar por gênero">
-          <option value="">Todos</option>
-          {listaGenres.map((genre) => <option value={genre}>{genre}</option>)}
-        </select>
-      </label>
-      <label>
-        País
-        <select data-lista-pais aria-label="Filtrar por país">
-          <option value="">Todos</option>
-          {listaCountries.map((country) => <option value={country.code}>{country.label}</option>)}
-        </select>
-      </label>
-      <button type="button" data-lista-clear hidden>Limpar</button>
-    </div>
-    <div class="feed-tabs week-tabs" data-ptr-ignore role="group" aria-label="Filtrar por semana">
+    <div class="feed-tabs week-tabs" role="group" aria-label="Filtrar por semana">
       {weeks.map((week, index) => (
         <button type="button" data-semana={week.weekOf} aria-pressed={index === 0 ? 'true' : 'false'}>
           {index === 0 ? 'Esta semana' : weekChip(week.weekOf)}
@@ -164,12 +147,34 @@ const weekHideCss = weeks
         <button type="button" data-semana="todas" aria-pressed="false">Todas</button>
       )}
     </div>
-  </header>
+  </div>
+
+  <div class="lista-filters" data-ptr-ignore>
+    <label>
+      Ano
+      <select data-lista-ano aria-label="Filtrar por ano">
+        <option value="">Todos</option>
+        {listaYears.map((year) => <option value={year}>{year}</option>)}
+      </select>
+    </label>
+    <label>
+      Gênero
+      <select data-lista-genero aria-label="Filtrar por gênero">
+        <option value="">Todos</option>
+        {listaGenres.map((genre) => <option value={genre}>{genre}</option>)}
+      </select>
+    </label>
+    <label>
+      País
+      <select data-lista-pais aria-label="Filtrar por país">
+        <option value="">Todos</option>
+        {listaCountries.map((country) => <option value={country.code}>{country.label}</option>)}
+      </select>
+    </label>
+    <button type="button" data-lista-clear hidden>Limpar filtros</button>
+  </div>
 
   <section id="minha-lista" class="t-section t-fade" style="animation-delay: 80ms;" data-filter-section data-aba="lista">
-    <div class="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-      <span class="t-label" style="margin-bottom: 0">Minha lista</span>
-    </div>
     {filmes.watchlist.length === 0 ? (
       <p class="text-mid text-[13px]">nada por aqui.</p>
     ) : (
@@ -188,9 +193,6 @@ const weekHideCss = weeks
   </section>
 
   <section id="videos" class="t-section t-fade" style="animation-delay: 120ms;" data-filter-section data-aba="videos">
-    <div class="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-      <span class="t-label" style="margin-bottom: 0">Vídeos</span>
-    </div>
     {videos.length === 0 ? (
       <p class="text-mid text-[13px]">nada por aqui.</p>
     ) : (
@@ -204,9 +206,6 @@ const weekHideCss = weeks
   </section>
 
   <section id="semana" class="t-fade" style="animation-delay: 160ms;" data-filter-section data-aba="semana">
-    <div class="section-head">
-      <span class="t-label">Esta semana</span>
-    </div>
     {weeks.length === 0 ? (
       <p class="text-mid text-[13px]">nenhuma semana ainda.</p>
     ) : (
@@ -244,9 +243,6 @@ const weekHideCss = weeks
   </section>
 
   <section id="familia" class="t-fade" data-filter-section data-aba="familia">
-    <div class="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-      <span class="t-label" style="margin-bottom: 0">Com o Antonio</span>
-    </div>
     {family.length === 0 ? (
       <p class="text-mid text-[13px]">nada por aqui.</p>
     ) : (
@@ -268,6 +264,7 @@ const weekHideCss = weeks
 
   <nav class="aba-bar" data-ptr-ignore aria-label="Coleções">
     <div class="aba-bar-row">
+      <span class="aba-indicator" aria-hidden="true"></span>
       <a href={`${withBase('/filmes')}?aba=semana`} data-aba-link="semana">
         <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
           <path d="M4 10.6 12 4l8 6.6V20a1 1 0 0 1-1 1h-5.2v-5.6h-3.6V21H5a1 1 0 0 1-1-1z" />
@@ -432,8 +429,27 @@ const weekHideCss = weeks
           var any = selected && Array.prototype.some.call(cards, tipoShown);
           week.hidden = !selected || (cards.length > 0 && !any);
           var label = week.querySelector('[data-week-label]');
-          if (label) label.hidden = !selected || !any;
+          // With one week selected the page title already names it.
+          if (label) label.hidden = !selected || !any || semana !== 'todas';
         });
+
+        var weekTitle = semana === 'todas'
+          ? 'Todas as semanas'
+          : semana === LATEST ? 'Esta semana' : 'Semana de ' + shortWeek(semana);
+        var title = aba === 'lista' ? 'Minha lista'
+          : aba === 'videos' ? 'Vídeos'
+          : aba === 'familia' ? 'Família'
+          : weekTitle;
+        var sub = aba === 'familia'
+          ? ' · com o Antonio' + (semana === LATEST ? '' : ' · ' + weekTitle.toLowerCase())
+          : '';
+        var titleEl = document.querySelector('[data-page-title]');
+        var subEl = document.querySelector('[data-page-sub]');
+        var barTitle = document.querySelector('[data-app-title]');
+        if (titleEl) titleEl.textContent = title;
+        if (subEl) subEl.textContent = sub;
+        if (barTitle) barTitle.textContent = title;
+        document.title = title + ' · Filmes';
 
         document.querySelectorAll('[data-filter-section]').forEach(function (section) {
           var cards = section.querySelectorAll('article');
@@ -502,6 +518,44 @@ const weekHideCss = weeks
         return root.dataset.semana || LATEST;
       }
 
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      // Cross-fade the content when switching tabs. The bars keep their own
+      // view-transition names, so they stay put and only the indicator slides.
+      function withTransition(update) {
+        if (!document.startViewTransition || (reduceMotion && reduceMotion.matches)) {
+          update();
+          return;
+        }
+        document.startViewTransition(update);
+      }
+
+      // Top bar shows the compact title once the large one scrolls away; the
+      // tab dock drops its labels while scrolling down and brings them back up.
+      (function () {
+        var hero = document.querySelector('[data-page-title]');
+        if (hero && 'IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            root.classList.toggle('is-scrolled', !entries[0].isIntersecting);
+          }, { rootMargin: '-56px 0px 0px 0px' }).observe(hero);
+        }
+
+        var lastY = window.scrollY;
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () {
+            var y = window.scrollY;
+            var delta = y - lastY;
+            if (y < 80 || delta < -6) root.classList.remove('dock-compact');
+            else if (delta > 6) root.classList.add('dock-compact');
+            if (Math.abs(delta) > 6) lastY = y;
+            ticking = false;
+          });
+        }, { passive: true });
+      })();
+
       buttons.forEach(function (button) {
         button.addEventListener('click', function () {
           var tipo = button.getAttribute('data-filter');
@@ -538,15 +592,23 @@ const weekHideCss = weeks
           var aba = tab.getAttribute('data-aba-link');
           var tipo = root.dataset.tipo || 'todos';
           if (aba === 'videos' || tipo === 'video') tipo = 'todos';
-          commit({
+          var next = {
             aba: aba,
             tipo: tipo,
             semana: keepSemana(),
             ano: root.dataset.ano || '',
             genero: root.dataset.genero || '',
             pais: root.dataset.pais || '',
-          }, 'push');
-          window.scrollTo(0, 0);
+          };
+          // Tapping the active tab again just scrolls back to the top.
+          if (aba === (root.dataset.aba || 'semana')) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          withTransition(function () {
+            commit(next, 'push');
+            window.scrollTo(0, 0);
+          });
         });
       });
 
@@ -824,8 +886,8 @@ const weekHideCss = weeks
   #familia,
   #videos,
   [id^="com-o-filho-"] {
-    scroll-margin-top: 4.5rem;
-    scroll-margin-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    scroll-margin-top: calc(var(--app-bar-h) + 112px);
+    scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
 
   .story-row {
@@ -919,7 +981,8 @@ const weekHideCss = weeks
   }
 
   html[data-variant="feed"] {
-    scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-top: calc(var(--app-bar-h) + 112px);
+    scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
 
   html[data-aba="semana"] [data-aba]:not([data-aba="semana"]),
@@ -929,94 +992,206 @@ const weekHideCss = weeks
     display: none;
   }
 
+  /* Floating tab dock: a glass capsule with an amber pill that slides to the
+     active tab. Order of links sets the pill offset (semana, lista, familia,
+     videos). */
   .aba-bar {
     position: fixed;
     z-index: 45;
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgb(9 9 11 / 0.78);
-    border-top: 1px solid rgb(255 255 255 / 0.08);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding: 0 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    pointer-events: none;
+    view-transition-name: aba-bar;
+  }
+
+  /* Soft fade so cards don't collide with the dock. */
+  .aba-bar::before {
+    content: "";
+    position: absolute;
+    inset: -28px 0 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgb(9 9 11 / 0), rgb(9 9 11 / 0.9) 70%);
   }
 
   .aba-bar-row {
+    position: relative;
     display: flex;
-    max-width: 560px;
+    max-width: 420px;
     margin: 0 auto;
+    padding: 6px;
+    border-radius: 26px;
+    background: rgb(28 28 33 / 0.72);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.06);
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    pointer-events: auto;
   }
 
+  .aba-indicator {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 6px;
+    width: calc((100% - 12px) / 4);
+    border-radius: 20px;
+    background: rgb(228 196 138 / 0.16);
+    box-shadow: inset 0 0 0 1px rgb(228 196 138 / 0.22);
+    transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  html[data-aba="lista"] .aba-indicator { transform: translateX(100%); }
+  html[data-aba="familia"] .aba-indicator { transform: translateX(200%); }
+  html[data-aba="videos"] .aba-indicator { transform: translateX(300%); }
+
   .aba-bar a {
+    position: relative;
     flex: 1 1 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
-    min-height: 50px;
+    gap: 3px;
+    min-height: 52px;
     min-width: 0;
-    padding: 6px 2px 5px;
-    color: #8e8e8e;
+    padding: 6px 2px;
+    border-radius: 20px;
+    color: #8e8e93;
     text-decoration: none;
     font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 600;
     line-height: 1.15;
     letter-spacing: 0.01em;
+    -webkit-tap-highlight-color: transparent;
+    transition: min-height 220ms ease, color 200ms ease;
   }
 
   .aba-bar a span {
     max-width: 100%;
+    max-height: 14px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    transition: max-height 220ms ease, opacity 160ms ease;
   }
 
   .aba-bar svg {
     display: block;
     flex: none;
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     overflow: visible;
+    transition: transform 160ms ease;
   }
+
+  .aba-bar a:active svg { transform: scale(0.88); }
+
+  /* Scrolling down: labels fold away and the dock slims to icons. */
+  html.dock-compact .aba-bar a { min-height: 40px; gap: 0; }
+  html.dock-compact .aba-bar a span { max-height: 0; opacity: 0; }
 
   /* Explicit colors. SVG's default fill is black, and iOS Safari does not
      inherit currentColor into a filled shape the way desktop does. */
   .aba-bar svg :is(path, circle, rect) {
     fill: none;
-    stroke: #8e8e8e;
+    stroke: #8e8e93;
     stroke-width: 1.7;
     stroke-linejoin: round;
     stroke-linecap: round;
+    transition: fill 200ms ease, stroke 200ms ease;
   }
 
   html[data-aba="semana"] .aba-bar [data-aba-link="semana"],
   html[data-aba="lista"] .aba-bar [data-aba-link="lista"],
   html[data-aba="familia"] .aba-bar [data-aba-link="familia"],
   html[data-aba="videos"] .aba-bar [data-aba-link="videos"] {
-    color: #fff;
+    color: var(--accent);
   }
 
   html[data-aba="semana"] .aba-bar [data-aba-link="semana"] svg :is(path, circle, rect),
   html[data-aba="lista"] .aba-bar [data-aba-link="lista"] svg :is(path, circle, rect),
   html[data-aba="familia"] .aba-bar [data-aba-link="familia"] svg :is(path, circle, rect),
   html[data-aba="videos"] .aba-bar [data-aba-link="videos"] svg :is(path, circle, rect) {
-    fill: #fff;
-    stroke: #fff;
+    fill: var(--accent);
+    stroke: var(--accent);
   }
 
   html[data-aba="videos"] .aba-bar [data-aba-link="videos"] svg .aba-cut {
-    fill: #09090b;
+    fill: #1c1c21;
     stroke: none;
+  }
+
+  /* Tab switch: bars hold still (the pill animates live), content fades. */
+  ::view-transition-old(aba-bar),
+  ::view-transition-old(app-bar) { display: none; }
+  ::view-transition-new(aba-bar),
+  ::view-transition-new(app-bar) { animation: none; }
+  ::view-transition-old(root) { animation: 140ms ease-out both vt-out; }
+  ::view-transition-new(root) { animation: 220ms ease-out both vt-in; }
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aba-indicator,
+    .aba-bar a,
+    .aba-bar a span,
+    .aba-bar svg,
+    .aba-bar svg :is(path, circle, rect) { transition: none; }
+  }
+
+  /* Large page title; the compact copy lives in the top bar. */
+  .page-hero { padding: 6px 0 2px; }
+
+  .page-title {
+    margin: 0;
+    color: #fff;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  .page-meta {
+    margin: 6px 0 0;
+    color: #a1a1aa;
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .page-meta:empty { display: none; }
+
+  /* Type + week filters stick under the top bar while the feed scrolls. */
+  .nav-sticky {
+    position: sticky;
+    top: var(--app-bar-h);
+    z-index: 30;
+    margin: 0 -18px;
+    padding: 10px 18px;
+    background: rgb(9 9 11 / 0.72);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border-bottom: 1px solid transparent;
+    transition: border-color 200ms ease;
+  }
+
+  html.is-scrolled .nav-sticky { border-bottom-color: rgb(255 255 255 / 0.08); }
+
+  html[data-aba="videos"] .nav-sticky { display: none; }
+
+  /* Sections start right under the filters; the page title names them. */
+  .app-main > [data-filter-section] {
+    padding: 14px 0 0;
+    border-bottom: 0;
   }
 
   .feed-tabs {
     display: flex;
     flex-wrap: nowrap;
     gap: 8px;
-    margin-top: 14px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -1026,39 +1201,81 @@ const weekHideCss = weeks
   .feed-tabs button {
     appearance: none;
     flex: 0 0 auto;
-    background: #131316;
-    border: 1px solid rgb(255 255 255 / 0.08);
+    background: transparent;
+    border: 1px solid rgb(255 255 255 / 0.1);
     border-radius: 999px;
-    padding: 7px 12px;
+    padding: 7px 13px;
     font: 600 13px/1.2 "Inter", ui-sans-serif, system-ui, sans-serif;
     color: #a1a1aa;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
   }
 
-  .feed-tabs.week-tabs {
-    flex-wrap: nowrap;
-    gap: 8px;
-    margin-top: 10px;
-    overflow-x: auto;
+  /* Segmented control with a sliding thumb (Todos · Filmes · Séries). */
+  .type-tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background: #17171b;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+    overflow: visible;
+  }
+
+  .type-tabs::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc((100% - 16px) / 3);
+    border-radius: 10px;
+    background: #f4f4f5;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+    transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  html[data-tipo="filme"] .type-tabs::before { transform: translateX(calc(100% + 4px)); }
+  html[data-tipo="serie"] .type-tabs::before { transform: translateX(calc(200% + 8px)); }
+
+  .type-tabs button {
+    position: relative;
+    border: 0;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  html:not([data-tipo]) .type-tabs [data-filter="todos"],
+  html[data-tipo="filme"] .type-tabs [data-filter="filme"],
+  html[data-tipo="serie"] .type-tabs [data-filter="serie"] {
+    color: #09090b;
+  }
+
+  .week-tabs {
+    margin: 10px -18px 0;
+    padding: 0 18px;
     overscroll-behavior-x: contain;
-    scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    scroll-padding: 0 18px;
   }
-
-  .feed-tabs.week-tabs::-webkit-scrollbar { display: none; }
-
-  .feed-tabs.week-tabs button { flex: 0 0 auto; }
 
   .week-tabs button[aria-pressed="true"] {
-    color: #09090b;
-    background: #f4f4f5;
-    border-color: #f4f4f5;
-    box-shadow: none;
+    color: #1a1407;
+    background: var(--accent);
+    border-color: var(--accent);
   }
 
   html[data-aba="lista"] .week-tabs,
   html[data-aba="videos"] .week-tabs {
     display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .type-tabs::before,
+    .feed-tabs button { transition: none; }
   }
 
   .lista-filters {
@@ -1103,16 +1320,6 @@ const weekHideCss = weeks
     font: 600 13px/1.2 "Inter", ui-sans-serif, system-ui, sans-serif;
     text-align: left;
     cursor: pointer;
-  }
-
-  html:not([data-tipo]) [data-filter="todos"],
-  html[data-tipo="filme"] [data-filter="filme"],
-  html[data-tipo="serie"] [data-filter="serie"],
-  html[data-tipo="video"] [data-filter="video"] {
-    color: #09090b;
-    background: #f4f4f5;
-    border-color: #f4f4f5;
-    box-shadow: none;
   }
 
   .carousel.is-video { aspect-ratio: 16 / 9; background: #111; }
@@ -1537,7 +1744,7 @@ const weekHideCss = weeks
 
   html[data-aba="lista"] .story-block,
   html[data-aba="videos"] .story-block,
-  html[data-aba="videos"] .feed-tabs:not(.week-tabs) {
+  html[data-aba="videos"] .type-tabs {
     display: none;
   }
 
@@ -1572,30 +1779,6 @@ const weekHideCss = weeks
     color: #a1a1aa;
     font-size: 13px;
     font-weight: 600;
-  }
-
-  .feed-tabs:not(.week-tabs) {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
-    padding: 4px;
-    border-radius: 14px;
-    background: #141418;
-    overflow: visible;
-  }
-
-  .feed-tabs:not(.week-tabs) button {
-    border: 0;
-    background: transparent;
-    border-radius: 10px;
-    text-align: center;
-  }
-
-  html:not([data-tipo]) .feed-tabs:not(.week-tabs) [data-filter="todos"],
-  html[data-tipo="filme"] .feed-tabs:not(.week-tabs) [data-filter="filme"],
-  html[data-tipo="serie"] .feed-tabs:not(.week-tabs) [data-filter="serie"] {
-    background: #f4f4f5;
-    color: #09090b;
   }
 
   .lista-filters select {
