@@ -4,8 +4,8 @@ import { withBase } from '../../config/site';
 export const GET: APIRoute = () => {
   const manifest = {
     id: withBase('/filmes/'),
-    name: 'Filmes',
-    short_name: 'Filmes',
+    name: 'Tela Quente',
+    short_name: 'Tela Quente',
     start_url: `${withBase('/filmes/')}?aba=semana`,
     scope: withBase('/filmes'),
     display: 'standalone',
