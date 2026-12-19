@@ -1,0 +1,100 @@
+{
+  "trilhas": [
+    {
+      "id": "uma-noite",
+      "para": "Para você",
+      "nome": "Uma noite que não acaba",
+      "intro": "Filmes que cabem numa noite só. Cada passo aperta o relógio um pouco mais, até chegar a uma noite inteira sem nenhum corte.",
+      "passos": [
+        {
+          "titulo": "depois-de-horas",
+          "nota": "O ponto de partida: um homem comum, uma saída à toa e Nova York virando labirinto até o amanhecer. Guarde a sensação de não conseguir voltar para casa."
+        },
+        {
+          "titulo": "o-odio",
+          "nota": "Agora a noite tem relógio na tela. Três amigos, 24 horas na periferia de Paris, em preto e branco. O tempo vira personagem."
+        },
+        {
+          "titulo": "vamos-nessa",
+          "nota": "A mesma noite contada por três pontos de vista que se cruzam. Repare como a ordem dos fatos muda o que você sente."
+        },
+        {
+          "titulo": "colateral",
+          "nota": "Uma noite inteira dentro de um táxi em Los Angeles. Michael Mann filmou a madrugada em câmera digital, e a cidade vira cenário e clima."
+        },
+        {
+          "titulo": "bom-comportamento",
+          "nota": "Nova York de novo, uma noite, um plano que dá errado atrás do outro. Parente próximo de Depois de Horas, só que no talo."
+        },
+        {
+          "titulo": "victoria",
+          "nota": "O fim da trilha: uma noite em Berlim filmada num plano só, sem nenhum corte, por mais de duas horas."
+        }
+      ]
+    },
+    {
+      "id": "ninguem-sai",
+      "para": "Para você",
+      "nome": "Ninguém sai da sala",
+      "intro": "Suspense num lugar só. Começa com doze homens conversando numa sala e termina com dois perdendo a cabeça numa ilha.",
+      "passos": [
+        {
+          "titulo": "12-homens-e-uma-sentenca",
+          "nota": "A base de tudo: um júri, uma sala, um voto contra onze. Tensão feita só de diálogo."
+        },
+        {
+          "titulo": "caes-de-aluguel",
+          "nota": "Um assalto que você nunca vê. Quase tudo acontece num galpão, com os ladrões desconfiando uns dos outros."
+        },
+        {
+          "titulo": "os-oito-odiados",
+          "nota": "Tarantino volta à fórmula de Cães de Aluguel, agora numa parada de diligência isolada pela nevasca."
+        },
+        {
+          "titulo": "sala-verde",
+          "nota": "Uma banda punk presa num camarim depois de ver o que não devia. O lugar fechado vira armadilha."
+        },
+        {
+          "titulo": "rua-cloverfield-10",
+          "nota": "Um bunker e uma dúvida que não vai embora: o perigo está lá fora ou aqui dentro?"
+        },
+        {
+          "titulo": "o-farol",
+          "nota": "O fim: dois faroleiros numa ilha, e a sala fechada agora é a própria cabeça."
+        }
+      ]
+    },
+    {
+      "id": "antonio",
+      "para": "Para o Antonio",
+      "nome": "Do desenho ao filme de verdade",
+      "intro": "Uma escada para ver filmes juntos: das músicas que ele já conhece até o primeiro filme com gente de verdade.",
+      "passos": [
+        {
+          "titulo": "galinha-pintadinha",
+          "nota": "Começar pelo conhecido: personagens e músicas que ele já canta, agora numa história mais longa."
+        },
+        {
+          "titulo": "rio-2",
+          "nota": "A primeira aventura com vilão e perigo, ainda cheia de música e bichos. Dirigido pelo brasileiro Carlos Saldanha."
+        },
+        {
+          "titulo": "shrek",
+          "nota": "O humor ganha duas camadas: ele ri das trapalhadas, você ri das piadas com os contos de fadas."
+        },
+        {
+          "titulo": "zootopia-2",
+          "nota": "Uma história de investigação: pistas, suspeitos e uma dupla tentando resolver o caso."
+        },
+        {
+          "titulo": "klaus",
+          "nota": "Mais emoção e um tom mais sério, numa animação desenhada à mão com uma luz que parece 3D. E é Natal."
+        },
+        {
+          "titulo": "esqueceram-de-mim",
+          "nota": "O primeiro filme com gente de verdade: um menino sozinho em casa, armadilhas e Natal. O topo da escada."
+        }
+      ]
+    }
+  ]
+}
