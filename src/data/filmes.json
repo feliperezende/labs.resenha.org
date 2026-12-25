@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updated": "2026-12-18",
+  "updated": "2026-12-25",
   "taste": "documentários true crime, horror, suspense e ação. favoritos: a bruxa de blair, matrix, a odisseia, inception, tarantino, nolan.",
   "watchlist": [
     {
@@ -2776,6 +2776,9 @@
         "Crime",
         "Drama",
         "Mistério"
+      ],
+      "alsoWeeks": [
+        "2026-12-25"
       ]
     },
     {
@@ -3593,6 +3596,230 @@
     }
   ],
   "weeks": [
+    {
+      "weekOf": "2026-12-25",
+      "picks": [
+        {
+          "imdbRating": 7.7,
+          "imdbVotesLabel": null,
+          "poster": null,
+          "synopsisEn": "Showcases more of Cliff Booth's backstory in his new role as a Hollywood fixer.",
+          "cast": [
+            "Brad Pitt",
+            "Elizabeth Debicki",
+            "Scott Caan"
+          ],
+          "directors": [
+            "David Fincher"
+          ],
+          "releaseDate": "2026-12-23",
+          "group": null,
+          "id": "cliff-booth",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "As Novas Desventuras de Cliff Booth",
+          "titleOriginal": "The Further Mis-Adventures of Cliff Booth",
+          "year": 2026,
+          "imdbId": "tt36408401",
+          "runtimeMinutes": 146,
+          "synopsisPt": "Mais do passado de Cliff Booth, agora no papel de intermediário em Hollywood.",
+          "whereToWatch": [
+            {
+              "name": "Netflix",
+              "kind": "stream",
+              "detail": "estreou 23 dez 2026"
+            }
+          ],
+          "reason": "Roteiro de Quentin Tarantino e direção de David Fincher, com Brad Pitt reprisando Cliff Booth.",
+          "imdbFetchedAt": "2026-12-25",
+          "imdbSource": "https://v3-cinemeta.strem.io",
+          "country": [
+            "US"
+          ],
+          "genres": [
+            "Ação",
+            "Comédia",
+            "Crime"
+          ]
+        },
+        {
+          "imdbRating": 6.3,
+          "imdbVotesLabel": null,
+          "poster": null,
+          "synopsisEn": "Rauls delves into the world of digital scams in the outskirts of São Paulo. The series follows the Troop of 7, a group of extroverted, irreverent young people who are super connected to the internet.",
+          "cast": [
+            "Bruno Gagliasso",
+            "Samuel Naor",
+            "Giovanna Cremonezi"
+          ],
+          "directors": [],
+          "releaseDate": "2026-12-09",
+          "group": null,
+          "id": "rauls",
+          "kind": "series",
+          "type": "series",
+          "seasons": 1,
+          "episodes": 8,
+          "seasonEpisodes": [
+            8
+          ],
+          "titlePt": "Rauls",
+          "titleOriginal": "Rauls",
+          "aka": [
+            "Grifters"
+          ],
+          "year": 2026,
+          "imdbId": "tt52075430",
+          "runtimeLabel": "51–60 min",
+          "synopsisPt": "A série entra no mundo dos golpes digitais na periferia de São Paulo e acompanha a Tropa dos 7, jovens conectados e irreverentes.",
+          "whereToWatch": [
+            {
+              "name": "Netflix",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Série policial brasileira sobre golpes digitais e engenharia social em São Paulo.",
+          "imdbFetchedAt": "2026-12-25",
+          "imdbSource": "https://v3-cinemeta.strem.io",
+          "country": [
+            "BR"
+          ],
+          "genres": [
+            "Crime",
+            "Suspense"
+          ]
+        },
+        {
+          "imdbRating": 6.2,
+          "imdbVotesLabel": null,
+          "poster": null,
+          "synopsisEn": "A former soldier and his unlikely partner become the targets of a ruthless cartel while racing to complete a critical medical delivery and save the life of a little girl.",
+          "cast": [
+            "Alan Ritchson",
+            "Owen Wilson",
+            "Rodrigo Santoro"
+          ],
+          "directors": [
+            "Scott Waugh"
+          ],
+          "releaseDate": "2026-09-11",
+          "group": null,
+          "id": "tres-horas-para-viver",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Três Horas Para Viver",
+          "titleOriginal": "Runner",
+          "year": 2026,
+          "imdbId": "tt31349844",
+          "runtimeMinutes": 98,
+          "synopsisPt": "Um ex-soldado e um parceiro improvável viram alvo de um cartel enquanto correm para fazer uma entrega médica e salvar a vida de uma menina.",
+          "whereToWatch": [
+            {
+              "name": "Prime Video",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Ação e suspense de corrida contra o tempo com Alan Ritchson, Owen Wilson e Rodrigo Santoro.",
+          "imdbFetchedAt": "2026-12-25",
+          "imdbSource": "https://v3-cinemeta.strem.io",
+          "country": [
+            "AU",
+            "US",
+            "GB"
+          ],
+          "genres": [
+            "Ação",
+            "Comédia",
+            "Suspense"
+          ]
+        },
+        {
+          "imdbRating": null,
+          "imdbVotesLabel": null,
+          "poster": null,
+          "synopsisEn": "Plot unknown.",
+          "cast": [
+            "Arabella Stanton",
+            "Dominic McLaughlin",
+            "Alastair Stout"
+          ],
+          "directors": [],
+          "releaseDate": "2026-12-25",
+          "group": "familia",
+          "id": "harry-potter-pedra-filosofal",
+          "kind": "series",
+          "type": "series",
+          "seasons": 1,
+          "episodes": 8,
+          "seasonEpisodes": [
+            8
+          ],
+          "titlePt": "Harry Potter e a Pedra Filosofal",
+          "titleOriginal": "Harry Potter",
+          "year": "2026–",
+          "imdbId": "tt13918446",
+          "runtimeLabel": "62–66 min",
+          "synopsisPt": "Nova série da HBO que começa a saga de Harry Potter pela Pedra Filosofal.",
+          "whereToWatch": [
+            {
+              "name": "HBO Max",
+              "kind": "stream",
+              "detail": "estreou 25 dez 2026; episódios 1 e 2 disponíveis"
+            }
+          ],
+          "reason": "Nova série da HBO com trilha de Hans Zimmer para começar a saga com o Antonio.",
+          "familyFriendly": true,
+          "country": [
+            "US",
+            "GB"
+          ],
+          "genres": [
+            "Aventura",
+            "Drama",
+            "Fantasia"
+          ]
+        },
+        {
+          "imdbRating": null,
+          "imdbVotesLabel": null,
+          "poster": null,
+          "synopsisEn": "Follow the journey of three jaguars in the Pantanal region.",
+          "cast": [
+            "Fernanda Torres"
+          ],
+          "directors": [
+            "Lawrence Wahba"
+          ],
+          "releaseDate": null,
+          "group": "familia",
+          "id": "marcha-das-oncas",
+          "kind": "documentary",
+          "type": "movie",
+          "titlePt": "Marcha das Onças",
+          "titleOriginal": "March of the Jaguars",
+          "year": 2026,
+          "imdbId": "tt37042061",
+          "runtimeMinutes": 75,
+          "synopsisPt": "Acompanha a jornada de três onças no Pantanal.",
+          "whereToWatch": [
+            {
+              "name": "Netflix",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Documentário brasileiro narrado por Fernanda Torres sobre dois irmãos onças-pintadas no Pantanal.",
+          "familyFriendly": true,
+          "castLabel": "com",
+          "country": [
+            "BR",
+            "FR"
+          ],
+          "genres": [
+            "Documentário"
+          ]
+        }
+      ]
+    },
     {
       "weekOf": "2026-12-18",
       "picks": [
