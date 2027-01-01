@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updated": "2026-12-25",
+  "updated": "2027-01-01",
   "taste": "documentários true crime, horror, suspense e ação. favoritos: a bruxa de blair, matrix, a odisseia, inception, tarantino, nolan.",
   "watchlist": [
     {
@@ -1969,6 +1969,9 @@
         "Crime",
         "Drama",
         "Mistério"
+      ],
+      "alsoWeeks": [
+        "2027-01-01"
       ]
     },
     {
@@ -3596,6 +3599,249 @@
     }
   ],
   "weeks": [
+    {
+      "weekOf": "2027-01-01",
+      "picks": [
+        {
+          "imdbRating": 7.5,
+          "imdbVotesLabel": null,
+          "poster": null,
+          "synopsisEn": "A man walks into a police station with a confession, but soon reveals a larger scheme that sets off a twisted game connected to an impossible murder.",
+          "cast": [
+            "Eduard Fernández",
+            "Mario Casas",
+            "Blanca Suárez"
+          ],
+          "directors": [
+            "Oriol Paulo"
+          ],
+          "releaseDate": "2026-12-11",
+          "group": null,
+          "id": "em-nome-de-outro",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Em Nome de Outro",
+          "titleOriginal": "En nombre de otro",
+          "aka": [
+            "Proxies"
+          ],
+          "year": 2026,
+          "imdbId": "tt38973703",
+          "runtimeMinutes": 129,
+          "synopsisPt": "Na véspera de Natal, um homem confessa assassinatos numa delegacia, e a história ameaça desmontar um crime que todos davam como resolvido.",
+          "country": [
+            "ES"
+          ],
+          "whereToWatch": [
+            {
+              "name": "Netflix",
+              "kind": "stream"
+            }
+          ],
+          "reason": "Thriller espanhol cheio de reviravoltas, do diretor de Um Contratempo.",
+          "genres": [
+            "Mistério",
+            "Suspense",
+            "Crime"
+          ],
+          "imdbFetchedAt": "2027-01-01",
+          "imdbSource": "https://cinemeta-live.strem.io"
+        },
+        {
+          "imdbRating": null,
+          "imdbVotesLabel": null,
+          "poster": null,
+          "synopsisEn": "After a tragic accident, a desperate man turns to his estranged twin brother and sister-in-law for help, only to set off a devastating chain of events.",
+          "cast": [
+            "Jamie Dornan",
+            "Mackenzie Davis",
+            "Iain De Caestecker",
+            "Gary Lewis"
+          ],
+          "directors": [
+            "Jeremy Lovering"
+          ],
+          "releaseDate": "2027-01-01",
+          "group": null,
+          "id": "o-gemeo",
+          "kind": "miniseries",
+          "type": "series",
+          "seasons": 1,
+          "episodes": 6,
+          "seasonEpisodes": [
+            6
+          ],
+          "titlePt": "O Gêmeo",
+          "titleOriginal": "The Twin",
+          "aka": [
+            "The Undertow"
+          ],
+          "year": 2027,
+          "imdbId": "tt30495117",
+          "runtimeLabel": "37–47 min",
+          "synopsisPt": "Após um trágico acidente, um homem desesperado recorre ao irmão gêmeo distante e à cunhada, desencadeando uma série de acontecimentos devastadores.",
+          "country": [
+            "GB",
+            "US"
+          ],
+          "genres": [
+            "Crime",
+            "Drama",
+            "Suspense"
+          ],
+          "whereToWatch": [
+            {
+              "name": "Netflix",
+              "kind": "stream",
+              "detail": "estreou 1 jan 2027"
+            }
+          ],
+          "reason": "Minissérie de suspense psicológico com Jamie Dornan como dois irmãos gêmeos."
+        },
+        {
+          "imdbRating": 7.4,
+          "imdbVotesLabel": null,
+          "poster": null,
+          "synopsisEn": "Dr. Victor Frankenstein, a brilliant but egotistical scientist, brings a creature to life in a monstrous experiment that ultimately leads to the undoing of both the creator and his tragic creation.",
+          "cast": [
+            "Oscar Isaac",
+            "Jacob Elordi",
+            "Mia Goth"
+          ],
+          "directors": [
+            "Guillermo del Toro"
+          ],
+          "releaseDate": "2025-11-07",
+          "group": null,
+          "id": "frankenstein-versao-estendida",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Frankenstein: Renascimento – Versão Estendida",
+          "titleOriginal": "Frankenstein (Extended Cut)",
+          "aka": [
+            "Frankenstein: The Reborn Cut"
+          ],
+          "year": 2025,
+          "imdbId": "tt1312221",
+          "runtimeMinutes": 158,
+          "ageRating": "18",
+          "synopsisPt": "O cientista Victor Frankenstein dá vida a uma criatura numa experiência monstruosa, e a criação acaba por desfazer tanto o criador quanto a criatura.",
+          "country": [
+            "US",
+            "MX"
+          ],
+          "whereToWatch": [
+            {
+              "name": "Netflix",
+              "kind": "stream",
+              "detail": "versão estendida, estreou 1 jan 2027"
+            }
+          ],
+          "reason": "Terror gótico de Guillermo del Toro, agora em versão estendida com uns 8 minutos a mais.",
+          "imdbFetchedAt": "2027-01-01",
+          "imdbSource": "https://v3-cinemeta.strem.io",
+          "genres": [
+            "Drama",
+            "Fantasia",
+            "Terror"
+          ]
+        },
+        {
+          "imdbRating": 6.3,
+          "imdbVotesLabel": null,
+          "poster": null,
+          "synopsisEn": "Follows the Minions in 1920s Hollywood as they search for frightening creatures for their monster movie, partner with a green creature, and must save the planet after unleashing monsters.",
+          "cast": [
+            "Pierre Coffin",
+            "Trey Parker",
+            "Allison Janney"
+          ],
+          "directors": [
+            "Pierre Coffin"
+          ],
+          "releaseDate": "2026-07-01",
+          "group": "familia",
+          "id": "minions-e-monstros",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Minions & Monstros",
+          "titleOriginal": "Minions & Monsters",
+          "year": 2026,
+          "imdbId": "tt32890033",
+          "runtimeMinutes": 90,
+          "ageRating": "10",
+          "synopsisPt": "Os Minions, na Hollywood dos anos 1920, procuram criaturas assustadoras para o filme de monstro que querem fazer.",
+          "country": [
+            "US"
+          ],
+          "castLabel": "vozes",
+          "whereToWatch": [
+            {
+              "name": "HBO Max",
+              "kind": "stream",
+              "detail": "desde 1 jan 2027"
+            }
+          ],
+          "reason": "Os Minions na Hollywood dos anos 1920 tentam fazer um filme de terror.",
+          "familyFriendly": true,
+          "imdbFetchedAt": "2027-01-01",
+          "imdbSource": "https://v3-cinemeta.strem.io",
+          "genres": [
+            "Animação",
+            "Aventura",
+            "Comédia"
+          ]
+        },
+        {
+          "imdbRating": 5.5,
+          "imdbVotesLabel": null,
+          "poster": null,
+          "synopsisEn": "Red faces his greatest challenge yet—surviving fatherhood… while saving the world.",
+          "cast": [
+            "Jason Sudeikis",
+            "Josh Gad",
+            "Rachel Bloom"
+          ],
+          "directors": [
+            "John Rice"
+          ],
+          "releaseDate": "2026-12-23",
+          "group": "familia",
+          "id": "angry-birds-3",
+          "kind": "film",
+          "type": "movie",
+          "titlePt": "Angry Birds 3: O Filme",
+          "titleOriginal": "The Angry Birds Movie 3",
+          "year": 2026,
+          "imdbId": "tt32557122",
+          "runtimeMinutes": 98,
+          "synopsisPt": "Red enfrenta o maior desafio até agora: a paternidade, enquanto tenta salvar o mundo.",
+          "castLabel": "vozes",
+          "whereToWatch": [
+            {
+              "name": "Cinemas",
+              "kind": "theatrical",
+              "detail": "em cartaz no Brasil desde 1 jan 2027; sessões dubladas"
+            }
+          ],
+          "reason": "Animação de estreia nos cinemas, com sessões dubladas, para assistir com o Antonio.",
+          "familyFriendly": true,
+          "country": [
+            "US",
+            "FI",
+            "HK"
+          ],
+          "genres": [
+            "Animação",
+            "Aventura",
+            "Comédia"
+          ],
+          "ageRating": "6",
+          "imdbFetchedAt": "2027-01-01",
+          "imdbSource": "https://www.imdb.com/"
+        }
+      ]
+    },
     {
       "weekOf": "2026-12-25",
       "picks": [
